@@ -91,6 +91,7 @@
 <main>
   <div class="langbar"><a href="#en">English ↓</a><a href="/just-right/">딱 맞춰! 하러 가기</a><a href="/">게임 목록</a></div>
   <p class="updated">2026년 10월 27일 · 한판고 · 수치는 <a href="/just-right/">딱 맞춰!</a>의 실제 판정 식(막대는 삼각파, 게이지는 톱니파, 한 바퀴 1,100~2,300ms, 목표 자리 18~82%)을 그대로 가져와 라운드 20만 개씩 직접 돌린 결과입니다</p>
+  <p class="updated">2026년 11월 29일 덧붙임 — 게임의 판 짜기 함수에 2027년 날짜 365개를 넣어 오늘의 도전 1,095라운드를 미리 재고, 라운드가 갈수록 빨라지는 규칙과 게이지가 0으로 돌아가는 함정을 더했습니다</p>
 
   <section>
     <h2>몇 퍼센트부터가 실력일까</h2>
@@ -144,7 +145,39 @@
         <tr><td>2,300ms</td><td>가장자리(18%·82%)</td><td>±94ms</td><td>±189ms</td></tr>
       </tbody>
     </table>
-    <p>가장 어려운 경우는 가장 빠른 판의 가운데 목표를 막대로 맞추는 것으로, 앞뒤 27.5ms입니다. 눈 한 번 깜빡이는 시간보다 훨씬 짧습니다. 반대로 같은 속도라면 목표가 가장자리에 있는 편이 허용 폭이 약 <strong>1.6배</strong> 넓습니다. 가장자리일수록 날 수 있는 최대 오차가 커서 눈금이 넉넉해지기 때문입니다.</p>
+    <p>이 표 안에서 가장 어려운 경우는 1,100ms 판의 가운데 목표를 막대로 맞추는 것으로, 앞뒤 27.5ms입니다. 눈 한 번 깜빡이는 시간보다 훨씬 짧습니다. 그런데 둘째·셋째 라운드는 이보다 빠른 판이 나와서, 실제로는 이보다 좁은 라운드도 있습니다(아래에서 다룹니다). 반대로 같은 속도라면 목표가 가장자리에 있는 편이 허용 폭이 약 <strong>1.6배</strong> 넓습니다. 가장자리일수록 날 수 있는 최대 오차가 커서 눈금이 넉넉해지기 때문입니다.</p>
+  </section>
+
+  <section>
+    <h2>라운드가 갈수록 빨라진다</h2>
+    <p>위 표의 1,100~2,300ms는 게임이 처음 고르는 범위입니다. 판 짜기 함수를 읽어 보면 둘째 라운드는 고른 값에서 168ms를, 셋째 라운드는 336ms를 뺍니다(범위 1,200ms의 14%씩). 그래서 첫 라운드는 1,100~2,300ms, 둘째는 932~2,132ms, 셋째는 764~1,964ms 사이에서 나옵니다. 세 라운드의 목표 자리와 문제 유형은 매번 새로 뽑지만, 속도만은 뒤로 갈수록 한 칸씩 빨라지도록 짜여 있습니다.</p>
+  </section>
+
+  <section>
+    <h2>2027년 오늘의 도전 365판을 미리 재 보니</h2>
+    <p>오늘의 도전은 날짜만으로 세 라운드가 정해집니다. 그래서 게임 코드의 판 짜기 함수에 2027년 날짜를 그대로 넣으면 1월 1일(#132)부터 12월 31일(#496)까지 1,095라운드를 미리 볼 수 있습니다. 90% 허용 폭은 위 표와 같은 식으로 계산했습니다.</p>
+    <table>
+      <thead><tr><th>라운드</th><th>한 바퀴 평균</th><th>가장 빠른 판</th><th>1,100ms보다 빠른 판</th><th>90% 허용 폭 평균</th></tr></thead>
+      <tbody>
+        <tr><td>첫째</td><td>1,703ms</td><td>1,110ms</td><td>0번</td><td>±84.8ms</td></tr>
+        <tr><td>둘째</td><td>1,510ms</td><td>938ms</td><td>59번</td><td>±77.6ms</td></tr>
+        <tr><td>셋째</td><td>1,379ms</td><td>770ms</td><td>98번</td><td>±67.2ms</td></tr>
+      </tbody>
+    </table>
+    <p>1,100ms보다 빠른 판이 하나라도 든 날은 133일로, 1년의 36%입니다. 가장 빠듯한 라운드는 7월 25일 셋째 라운드입니다. 한 바퀴 771ms짜리 막대가 거의 한가운데(49.9%)에 목표를 두어, 90%를 받으려면 앞뒤 19.3ms 안에 눌러야 합니다. 위 표의 27.5ms보다 좁은 라운드가 1년에 22번 나옵니다. 그래서 같은 손이라도 셋째 라운드 점수가 가장 낮기 쉽습니다. 늘 200ms 늦게 누르는 가상 플레이어의 평균은 첫째 72.6%, 둘째 69.8%, 셋째 65.4%로 내려갑니다.</p>
+    <p>세 라운드가 모두 막대인 날은 48일, 모두 게이지인 날은 56일이고, 나머지 261일은 섞여 나옵니다. 세 라운드 평균 허용 폭이 가장 좁은 날은 1월 5일(막대 셋, 셋째 라운드 798ms, 평균 ±38.9ms)입니다. 가장 넓은 날은 3월 15일(게이지 셋, 평균 ±131.8ms)로, 두 날의 차이가 세 배가 넘습니다. 1년 평균은 ±76.5ms입니다. 요일별 평균은 ±74.7~77.8ms로 사실상 같아서, 주말이라고 쉬운 문제가 나오지는 않습니다. 새해 첫날(#132)은 게이지 둘과 막대 하나로 평균 ±98.3ms인 쉬운 편입니다. 성탄절(#490)은 둘째 라운드가 965ms짜리 막대여서 ±55.4ms로 빠듯한 편입니다. 아무렇게나 누를 때의 점수도 날마다 52.2%(4월 5일)에서 58.6%(2월 19일)까지 다릅니다. 1년 평균은 56.6%로, 맨 위의 56.7%와 맞습니다.</p>
+  </section>
+
+  <section>
+    <h2>게이지가 다시 0으로 떨어지는 함정</h2>
+    <p>게이지는 끝까지 차면 0부터 다시 오릅니다. 목표가 오른쪽 끝(80% 이상)에 있고 한 바퀴가 빠르면, 목표를 지난 뒤 게이지가 리셋되기까지 남는 시간이 200ms도 안 됩니다. 이때 늦게 누르면 오차가 조금 커지는 데서 그치지 않습니다. 게이지가 이미 0 근처에서 다시 시작해 정확도가 거의 0이 됩니다. 2027년에는 이런 라운드가 네 번 있습니다.</p>
+    <ul>
+      <li>2월 23일 셋째 라운드: 한 바퀴 788ms, 목표 80.9%, 남는 시간 151ms</li>
+      <li>8월 24일 셋째 라운드: 남는 시간 175ms</li>
+      <li>4월 3일 셋째 라운드: 남는 시간 189ms</li>
+      <li>5월 5일 둘째 라운드: 남는 시간 194ms</li>
+    </ul>
+    <p>2월 23일 라운드에서는 150ms 늦게 눌러도 76.5%를 받지만, 200ms 늦게 누르면 7.7%로 떨어집니다. 막대는 끝에서 방향을 바꿔 되돌아오므로 이런 절벽이 없습니다. 4월 3일은 이 함정에 가운데 목표 막대 두 개까지 겹친 날입니다. 늘 200ms 늦게 누르는 플레이어의 세 라운드 평균이 25.3%로, 1년 중 가장 낮습니다.</p>
   </section>
 
   <section>
@@ -154,6 +187,8 @@
       <li><strong>자기 지연만큼 일찍 누른다</strong>: 늘 200ms 늦는 막대 플레이어가 그만큼 앞당기면 63.4%가 거의 100%로 돌아옵니다. 내 반응이 어느 정도인지는 <a href="/read/reaction-time-average/">반응속도 평균 읽을거리</a>에서 가늠해 보세요.</li>
       <li><strong>막대는 한 바퀴를 보고 리듬부터 익힌다</strong>: 막대는 같은 시간 어긋남이 두 배로 벌어지니, 첫 바퀴는 흘려보내고 두 번째 바퀴에서 박자를 맞추는 편이 낫습니다.</li>
       <li><strong>가운데 목표를 가장 조심한다</strong>: 가장자리 목표는 허용 폭이 넓으니 서두르지 않아도 되고, 가운데 목표는 같은 속도에서 가장 빠듯합니다.</li>
+      <li><strong>셋째 라운드는 한 템포 일찍 준비한다</strong>: 셋째 라운드는 평균 324ms 더 빨리 돌아, 첫 라운드와 같은 박자로 누르면 늦습니다.</li>
+      <li><strong>오른쪽 끝 게이지는 늦느니 일찍 누른다</strong>: 목표가 80%를 넘는 빠른 게이지는 조금만 늦어도 0으로 넘어가 버립니다. 일찍 눌러 생기는 오차가 훨씬 작습니다.</li>
     </ul>
     <p>가상 플레이어는 지연이 늘 같고 흔들림은 정규분포를 따른다고 가정했습니다. 사람은 이보다 들쭉날쭉하니 절대 숫자보다 위의 비교를 읽어 주세요. 매일 자정에 열리는 오늘의 도전은 모두가 같은 세 라운드를 받으니, 같은 문제에서 내 평균 정확도를 견주기 좋습니다.</p>
     <p><a class="cta" href="/just-right/">▶ 딱 맞춰! 한판</a></p>
@@ -164,6 +199,7 @@
   <div lang="en">
   <h2 id="en" class="en-title">Just Right accuracy math: random presses already score 57%</h2>
   <p class="updated">27 October 2026 · Hanpango · figures use the actual scoring formulas of <a href="/just-right/">Just Right</a> (triangle wave for the bar, sawtooth for the gauge, one pass of 1,100 to 2,300 ms, target at 18% to 82% of the track) run on 200,000 rounds per cell</p>
+  <p class="updated">Added 29 November 2026 — the game's plan builder run on all 365 dates of 2027 (1,095 daily rounds), the rule that makes later rounds faster, and the gauge reset trap</p>
 
   <section>
     <h2>What score counts as skill?</h2>
@@ -186,8 +222,24 @@
   </section>
 
   <section>
+    <h2>Each round is faster than the last</h2>
+    <p>The 1,100 to 2,300 ms above is only the range the game first draws from. The plan builder then subtracts 168 ms in the second round and 336 ms in the third (14% of the 1,200 ms range each time). So round one runs between 1,100 and 2,300 ms, round two between 932 and 2,132 ms, and round three between 764 and 1,964 ms.</p>
+  </section>
+
+  <section>
+    <h2>All 365 daily challenges of 2027, measured in advance</h2>
+    <p>Only the date decides the daily challenge, so feeding the 2027 dates into the game's own plan builder shows all 1,095 rounds, from 1 January (#132) to 31 December (#496). Average pass time is 1,703 ms in round one, 1,510 ms in round two and 1,379 ms in round three. The fastest passes are 1,110, 938 and 770 ms. Passes quicker than 1,100 ms appear 0, 59 and 98 times. The average 90% window shrinks from ±84.8 to ±77.6 to ±67.2 ms. On 133 days (36% of the year) at least one round is faster than 1,100 ms. The tightest is round three on 25 July: a 771 ms bar with the target at 49.9%, leaving ±19.3 ms for 90%, and 22 rounds in the year are tighter than the 27.5 ms in the table above. A player who is always 200 ms late averages 72.6%, 69.8% and 65.4% across the three rounds.</p>
+    <p>All three rounds are bars on 48 days and gauges on 56 days; the other 261 days mix them. The tightest day is 5 January (three bars, average window ±38.9 ms) and the most generous is 15 March (three gauges, ±131.8 ms). The yearly average is ±76.5 ms, and weekdays barely differ (±74.7 to ±77.8 ms), so weekends are not easier. New Year's Day (#132) is on the easy side at ±98.3 ms, while Christmas (#490) is tight at ±55.4 ms because round two is a 965 ms bar. Random pressing scores between 52.2% (5 April) and 58.6% (19 February), averaging 56.6%, in line with the 56.7% above.</p>
+  </section>
+
+  <section>
+    <h2>The gauge reset trap</h2>
+    <p>The gauge starts again from zero once it fills. With the target near the right end (above 80%) on a fast pass, less than 200 ms remain between the target and the reset, and a late press lands on a gauge that has already restarted, scoring close to zero. 2027 has four such rounds: round three on 23 February (788 ms pass, target 80.9%, 151 ms of room), round three on 24 August (175 ms), round three on 3 April (189 ms) and round two on 5 May (194 ms). On 23 February a press 150 ms late still scores 76.5%, but 200 ms late scores 7.7%. The bar turns around at the ends, so it has no such cliff. On 3 April this trap meets two bars with central targets, and a player who is always 200 ms late averages 25.3%, the lowest of the year.</p>
+  </section>
+
+  <section>
     <h2>So play like this</h2>
-    <p>Do not celebrate 60%; random pressing gets 56.7%. Press as early as your own delay, since a bar player who is always 200 ms late would jump from 63.4% back to nearly 100% by moving the press forward by that amount. On the bar, let the first pass go and learn the rhythm on the second. Be most careful when the target sits in the middle, where the window is narrowest. The simulated player has a fixed delay and normal jitter; real people vary more, so read the comparisons rather than the absolute numbers.</p>
+    <p>Do not celebrate 60%; random pressing gets 56.7%. Press as early as your own delay, since a bar player who is always 200 ms late would jump from 63.4% back to nearly 100% by moving the press forward by that amount. On the bar, let the first pass go and learn the rhythm on the second. Be most careful when the target sits in the middle, where the window is narrowest. Get ready a beat earlier in round three, which runs 324 ms faster on average. On a fast gauge with the target past 80%, press early rather than late: a late press falls off the reset cliff. The simulated player has a fixed delay and normal jitter; real people vary more, so read the comparisons rather than the absolute numbers.</p>
     <p><a class="cta" href="/just-right/">▶ Play Just Right</a></p>
   </section>
   </div>
