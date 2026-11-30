@@ -92,6 +92,7 @@
 <main>
   <div class="langbar"><a href="#en">English ↓</a><a href="/dolryeo/">돌려 맞춰 하러 가기</a><a href="/">게임 목록</a></div>
   <p class="updated">2026년 10월 31일 · 한판고 · 수치는 <a href="/dolryeo/">돌려 맞춰</a>의 실제 판 만들기 코드로 2026년 8월 23일(1번 판)부터 365일치 오늘의 판을 만들어 직접 센 결과입니다</p>
+  <p class="updated">2026년 12월 1일 덧붙임 — 같은 판 만들기 코드에 2027년 날짜 365개를 넣어 1월 1일(#132)부터 12월 31일(#496)까지 오늘의 판을 미리 만들고, 최소 회전을 전수 탐색으로 다시 셌습니다</p>
 
   <section>
     <h2>최소 회전은 보통 몇 번일까</h2>
@@ -125,6 +126,25 @@
   <section>
     <h2>자물쇠 조각이 답의 단서다</h2>
     <p>365일 모두 자물쇠 조각이 하나 이상 있었습니다. 3×3은 평균 1.00개, 4×4는 평균 2.31개입니다. 자물쇠 조각은 처음부터 맞는 방향으로 고정되어 있어서 <strong>길이 그 조각을 어느 쪽으로 지나가는지를 그대로 알려 줍니다</strong>. 자물쇠 조각의 이웃은 그 조각과 입이 마주 열려야 하니 방향이 거의 정해지고, 정해진 이웃의 이웃도 같은 방식으로 이어집니다.</p>
+  </section>
+
+  <section>
+    <h2>2027년 오늘의 판 365개를 미리 세어 보니</h2>
+    <p>판은 날짜 하나로 정해지니, 게임 코드의 판 만들기 함수에 2027년 날짜를 그대로 넣으면 한 해치 판을 미리 볼 수 있습니다. 위에서 센 첫 365일(2026년 8월 23일부터)과 나란히 놓았습니다.</p>
+    <table>
+      <tr><th>항목</th><th>첫 365일</th><th>2027년</th></tr>
+      <tr><td>3×3 / 4×4 일수</td><td>193 / 172일</td><td>181 / 184일</td></tr>
+      <tr><td>최소 회전 평균 3×3</td><td>6.89번</td><td>6.81번</td></tr>
+      <tr><td>최소 회전 평균 4×4</td><td>8.81번</td><td>8.67번</td></tr>
+      <tr><td>전체 평균</td><td>7.79번</td><td>7.75번</td></tr>
+      <tr><td>5번 이하인 날</td><td>97일</td><td>92일</td></tr>
+      <tr><td>10번 이상인 날</td><td>106일</td><td>103일</td></tr>
+      <tr><td>가장 어려운 날</td><td>17번</td><td>19번</td></tr>
+      <tr><td>합보다 적게 끝나는 날</td><td>1일</td><td>0일</td></tr>
+    </table>
+    <p>2027년에는 4×4가 3×3보다 사흘 많고, 4×4가 여드레 연달아 나오는 구간도 있습니다. 그래도 평균은 거의 그대로라 위의 기준(3×3은 7번 안팎, 4×4는 8~9번 안팎)을 그대로 쓰면 됩니다. 돌려야 하는 굽은 조각 1,631개는 0·1·2·3번이 408·412·403·408개로 평균 1.50번, 곧은 조각 758개는 0·1번이 372·386개로 평균 0.51번이라 어림 공식도 맞습니다(3×3 어림 6.7번·실제 6.81번, 4×4 어림 8.8번·실제 8.67번).</p>
+    <p>가장 어려운 날은 <strong>12월 29일(#494) 4×4, 최소 19번</strong>입니다. 이날은 자유 조각 9개 가운데 굽은 조각 5개가 모두 세 번, 곧은 조각 4개가 모두 한 번을 돌아야 맞는 자리에 흩어졌습니다. 조각마다 나올 수 있는 가장 큰 회전이 한꺼번에 나온 판이라 이날의 19번은 더 줄일 방법이 없습니다. 그다음은 1월 29일(#160) 4×4의 17번입니다. 반대로 한 번만 돌리면 끝나는 날이 여덟 번 있고, 10월 6·7·8일은 사흘 연달아 1번짜리 판입니다.</p>
+    <p>2027년에는 최소 회전이 흩어진 조각을 처음 모양으로 돌려놓는 회전의 합보다 적은 날이 <strong>하루도 없습니다</strong>. 입구에서 출구까지 한 줄을 그려 놓고 조각을 그 줄에 맞추는 방법이 365일 내내 최소 회전과 같다는 뜻입니다.</p>
   </section>
 
   <section>
@@ -163,6 +183,12 @@
   <section>
     <h2>Locked pieces are clues</h2>
     <p>Every one of the 365 boards had at least one locked piece. A locked piece is fixed in its correct direction, so it tells you exactly how the path passes through it, and its neighbours must open toward it, which fixes them in turn.</p>
+  </section>
+
+  <section>
+    <h2>The 2027 boards, counted in advance</h2>
+    <p>Added 1 December 2026. Because the board depends only on the date, feeding the 365 dates of 2027 into the same generator shows every daily board from 1 January (#132) to 31 December (#496). 2027 has 181 days of 3×3 and 184 of 4×4, including a run of eight 4×4 days in a row. The minimum averages <strong>6.81 turns on 3×3 and 8.67 on 4×4</strong> (7.75 overall, against 7.79 for the first 365 days); 92 days need 5 turns or fewer and 103 days need 10 or more. Among 1,631 curved pieces that need turning, 0 / 1 / 2 / 3 turns occur 408 / 412 / 403 / 408 times (1.50 on average), and 758 straight pieces split 372 / 386 (0.51), so the rule of thumb still holds.</p>
+    <p>The hardest board is <strong>29 December (#494), a 4×4 needing 19 turns</strong>. All five of its free curved pieces need three turns and all four straight pieces need one, the largest cost each piece can have, so 19 cannot be beaten that day. Next is 29 January (#160) at 17. Eight days need a single turn, including 6, 7 and 8 October in a row. And on no day in 2027 is the minimum smaller than the turns needed to return every scattered piece to its original shape, so drawing the one line and turning each piece to match it is always the fewest.</p>
   </section>
 
   <section>
