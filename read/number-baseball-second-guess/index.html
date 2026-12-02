@@ -91,6 +91,7 @@
 <main>
   <div class="langbar"><a href="#en">English ↓</a><a href="/number-baseball/">숫자야구 하러 가기</a><a href="/">게임 목록</a></div>
   <p class="updated">2026년 10월 9일 · 한판고 · 모든 수치는 5,040가지 답과 5,040가지 둘째 수를 하나도 빠짐없이 맞대어 직접 센 값입니다</p>
+  <p class="updated">2026년 12월 3일 덧붙임 — <a href="/number-baseball/">숫자야구</a>의 실제 답 뽑기 코드에 2027년 날짜 365개를 넣어 1월 1일(#132)부터 12월 31일(#496)까지 오늘의 답을 미리 뽑고, 아래 표의 방식 그대로 끝까지 풀어 다시 셌습니다</p>
 
   <section>
     <h2>결론부터 — 둘째 수는 첫 대답을 보고 고른다</h2>
@@ -148,6 +149,39 @@
   </section>
 
   <section>
+    <h2>2027년 오늘의 답 365개에 대 보니</h2>
+    <p>오늘의 답은 날짜 하나로 정해집니다. 그래서 게임 코드의 답 뽑기 함수에 2027년 날짜를 넣으면 한 해치 답을 미리 뽑을 수 있습니다. 같은 계산을 다시 돌려 위 표와 평균(5.30번·5.44번, 8번짜리 9835)이 그대로 나오는 것을 먼저 확인한 뒤, 2027년 답 365개를 0123 으로 시작해 끝까지 풀었습니다. 그날의 재미를 빼앗지 않도록 날짜별 답과 첫 대답은 적지 않고, 횟수만 적습니다.</p>
+    <table>
+      <thead><tr><th>첫 대답</th><th>2027년</th><th>기대 일수</th></tr></thead>
+      <tbody>
+        <tr><td>1볼</td><td>100일</td><td>104.3일</td></tr>
+        <tr><td>2볼</td><td>92일</td><td>91.3일</td></tr>
+        <tr><td>1S 1볼</td><td>45일</td><td>52.1일</td></tr>
+        <tr><td>1S</td><td>40일</td><td>34.8일</td></tr>
+        <tr><td>아웃</td><td>30일</td><td>26.1일</td></tr>
+        <tr><td>2S</td><td>18일</td><td>13.0일</td></tr>
+        <tr><td>3볼</td><td>16일</td><td>19.1일</td></tr>
+        <tr><td>1S 2볼</td><td>14일</td><td>15.6일</td></tr>
+        <tr><td>2S 1볼</td><td>4일</td><td>5.2일</td></tr>
+        <tr><td>4볼 · 2S 2볼</td><td>2일 · 2일</td><td>0.7 · 0.4일</td></tr>
+        <tr><td>3S · 4S</td><td>1일 · 1일</td><td>1.7 · 0.1일</td></tr>
+        <tr><td>1S 3볼</td><td>0일</td><td>0.6일</td></tr>
+      </tbody>
+    </table>
+    <p>「기대 일수」는 5,040가지 답 가운데 그 대답이 나오는 비율에 365를 곱한 값입니다. 1볼과 2볼이 합쳐 192일로 한 해의 절반이 넘습니다. 둘 다 후보가 천 개 넘게 남는 대답이고, 둘째 수를 4567 로 두면 최악이 504개인 대답이라, 2027년에는 규칙 네 줄 가운데 셋째 줄(볼만 나오면 옛 숫자를 다른 자리로 옮긴다)을 가장 자주 쓰게 됩니다. 첫 수 0123 이 그대로 정답인 날도 하루 있습니다.</p>
+    <table>
+      <thead><tr><th>둘째 수</th><th>평균</th><th>4번 안</th><th>7번 걸린 날</th><th>최대</th></tr></thead>
+      <tbody>
+        <tr><td>대답 보고 고름</td><td>5.36번</td><td>38일</td><td>4일</td><td>7번</td></tr>
+        <tr><td>늘 4567</td><td>5.46번</td><td>24일</td><td>13일</td><td>7번</td></tr>
+      </tbody>
+    </table>
+    <p>한 해를 합치면 대답을 보고 고르는 쪽이 1,958번, 늘 4567 을 넣는 쪽이 1,994번으로 <strong>36번 적게 둡니다</strong>. 날마다 견주면 대답 보고 고르는 쪽이 빠른 날이 98일, 늦은 날이 66일, 같은 날이 201일입니다. 차이는 대부분 한 번이고(빠른 날 86일·늦은 날 57일), 두 번 넘게 차이 나는 날은 빠른 쪽 12일·늦은 쪽 9일입니다. 9월 7일(#381)은 대답 보고 고르면 셋째 수에 끝나지만 4567 고정이면 6번이 걸리고, 거꾸로 9월 30일(#404)은 대답 보고 고르면 7번, 4567 고정이면 5번입니다. 평균이 앞선다고 해서 매일 앞서는 것은 아닙니다.</p>
+    <p>위에서 8번까지 간 9835 는 2027년 답에 없습니다. 그래서 대답을 보고 고르는 쪽도 <strong>한 해 내내 7번을 넘지 않습니다</strong>. 7번 걸리는 날은 3월 18일(#208)·4월 5일(#226)·6월 5일(#287)·9월 30일(#404) 나흘이고, 3월 18일은 4567 고정으로도 7번입니다. 4567 고정은 7번 걸리는 날이 13일입니다. 어느 쪽이든 열 번 제한에 닿는 날은 없습니다.</p>
+    <p>아웃이 나오는 30일은 두 방식의 둘째 수가 똑같이 4567 이라 횟수도 같습니다(평균 5.17번). 반대로 첫 대답에서 네 숫자를 다 찾은 날(4볼 2일·2스트라이크 2볼 2일)은 대답을 보고 고르면 네 날 모두 4번, 4567 고정이면 모두 5번입니다. 이미 네 숫자를 아는데 새 숫자 넷을 넣으면 그 한 번이 고스란히 버려지기 때문입니다. 답은 날짜 문자열로만 뽑혀 달이나 요일에 따른 규칙은 없습니다. 달마다 평균은 5.23번(10월)에서 5.53번(6월)까지 흔들리고, 6월(5.53번 대 5.40번)과 11월(5.47번 대 5.43번)은 오히려 4567 고정이 조금 빨랐습니다. 한 달 30일 남짓은 그 정도로 흔들리는 작은 표본입니다.</p>
+  </section>
+
+  <section>
     <h2>실제 판에서는 이렇게</h2>
     <p>첫 수는 0123 을 넣고, 대답이 나오면 위 규칙 네 줄 가운데 하나를 고릅니다. 셋째 수부터는 지금까지의 대답과 어긋나지 않는 후보를 종이에 적어 두고, 그중 하나를 넣는 것이 사람에게는 가장 실수가 적습니다. 아웃이 나오면 <a href="/number-baseball/">한판고 숫자야구</a> 화면 자판에서 그 네 숫자가 꺼지니 남은 숫자만 보면 됩니다. 오늘의 문제는 자정에 새로 열리고 모두가 같은 답을 풀기 때문에, 이 표대로 몇 번 만에 맞혔는지 친구와 견주어 보셔도 좋습니다.</p>
     <p><a class="cta" href="/number-baseball/">숫자야구 하러 가기 →</a></p>
@@ -167,6 +201,12 @@
   <section>
     <h2>Four rules and the final count</h2>
     <p>After an out, play four new digits (4567). With any strike, keep the first two digits in place and add two new ones (0145); with two strikes, play 0245. With balls only, move old digits to new slots and fill the rest with new digits: 1456 after one ball, 1245 after three, 1204 after two. When all four digits are found, sort out the order with 0231, 0134 or 0214. Played to the end, the adaptive second guess averages 5.30 guesses with one answer (9835) needing eight; always playing 4567 averages 5.44 and never needs more than seven.</p>
+  </section>
+
+  <section>
+    <h2>The 2027 daily answers, counted in advance</h2>
+    <p>Added 3 December 2026. The daily answer depends only on the date, so feeding the 365 dates of 2027 into the game's own answer generator gives every answer from 1 January (#132) to 31 December (#496). We first re-ran the calculation above and got the same table and averages, then solved all 365 answers from an opening of 0123. Answers and replies are not listed by date so as not to spoil the day. One ball comes back on 100 days and two balls on 92, more than half the year, against 104.3 and 91.3 expected from the 5,040 answers; an out comes back on 30 days, and on one day 0123 itself is the answer.</p>
+    <p>Over the year the adaptive second guess uses <strong>1,958 guesses against 1,994</strong> for always playing 4567 (5.36 against 5.46 on average). Day by day it is faster on 98 days, slower on 66 and level on 201, so a better average does not mean winning every day: on 7 September (#381) it finishes in three while 4567 needs six, and on 30 September (#404) it needs seven while 4567 needs five. Because 9835 is not a 2027 answer, the adaptive method never needs more than seven guesses that year (four days: 18 March, 5 April, 5 June and 30 September), against thirteen seven-guess days for 4567. On the four days when the first reply already finds all four digits, the adaptive guess finishes in four and 4567 in five, since four new digits waste a turn. Monthly averages wander between 5.23 and 5.53 with no calendar pattern; the answers are drawn from the date string alone.</p>
   </section>
   </div>
 </main>
