@@ -91,6 +91,7 @@
 <main>
   <div class="langbar"><a href="#en">English ↓</a><a href="/memory/">기억력 카드 하러 가기</a><a href="/">게임 목록</a></div>
   <p class="updated">2026년 10월 13일 · 한판고 · 바깥 연구는 출처를 밝혔고, 뒤집기 수는 기억력 카드와 같은 판 크기·같은 섞기 방식으로 판을 만들어 판마다 끝까지 풀어 센 값입니다(완벽 기억 난이도마다 10만 판, 기억 한계 실험 보통 판 2만 판씩)</p>
+  <p class="updated">2026년 12월 5일 덧붙임 — <a href="/memory/">기억력 카드</a>의 실제 판 짜기 코드에 2027년 날짜 365개를 넣어 1월 1일(#132)부터 12월 31일(#496)까지 오늘의 판을 미리 만들고, 아래 표의 방식 그대로 판마다 3,000번씩 풀어 다시 셌습니다</p>
 
   <section>
     <h2>결론부터 — 보통 판은 32번 안팎이면 잘한 것이다</h2>
@@ -136,6 +137,14 @@
   </section>
 
   <section>
+    <h2>2027년 오늘의 판 365개 — 쉬운 날은 판이 아니라 여는 순서가 만든다</h2>
+    <p>오늘의 도전은 날짜 하나로 판 전체가 정해집니다. 그래서 게임 코드의 판 짜기 함수에 2027년 날짜를 넣으면 한 해치 판을 미리 만들 수 있습니다. 먼저 같은 계산으로 위 표가 다시 나오는지 확인했습니다. 아무렇게나 섞은 판 2만 개를 다시 풀면 완벽 기억 31.3번, 기억 2장 70.8번·4장 40.3번·6장 33.2번·8장 31.5번으로, 표와 0.2번 안쪽에서 같습니다.</p>
+    <p>그다음 2027년 판마다 3,000번씩, 아직 기억에 없는 카드 가운데 아무 자리나 여는 사람에게 풀게 했습니다. 완벽하게 기억하는 사람의 날짜별 평균은 가장 낮은 날(3월 2일)이 31.14번, 가장 높은 날(10월 28일)이 31.34번으로 차이가 0.2번입니다. 날짜별 평균이 흩어진 정도(0.027번)는 같은 판을 3,000번 풀 때 우연만으로 생기는 흔들림(0.028번)과 크기가 같습니다. 6장만 기억하는 사람도 33.06~33.37번이고, 흩어짐 0.053번 대 우연 0.056번으로 마찬가지입니다. 곧 <strong>2027년에는 판 자체가 쉬운 날도 어려운 날도 없습니다</strong>.</p>
+    <p>대신 같은 날 안에서는 기록이 크게 갈립니다. 완벽하게 기억해도 28번 이하가 6.1%, 30번이 36.0%, 32번이 47.5%, 34번 이상이 10.4%입니다. 6장만 기억하면 30번 이하가 23.0%, 36번 이상이 23.8%로 폭이 두 배쯤 넓어집니다. 짝이 맞을 때마다 두 장씩 지워지므로 기록은 언제나 짝수입니다.</p>
+    <p>여는 순서를 정해 두면 이야기가 달라집니다. <a href="/memory/">기억력 카드</a> 게임 페이지 해설에 적었듯 첫 줄부터 차례로 여는 사람은 같은 판이면 언제나 같은 기록이 나오고, 2027년에는 28·30·32·34번 네 가지가 날짜에 따라 정해집니다(30번 이하 152일, 34번 39일). 그러니 친구와 같은 날 기록이 다르다면 판이 아니라 여는 순서와 기억이 달랐던 것이고, 어제보다 기록이 나빴다면 오늘 판이 어려웠다기보다 오늘 판이 내 여는 순서와 맞지 않았던 것입니다. 6장 기억 기준으로 한 판의 기록은 평균에서 3번쯤 오르내리지만 일주일 평균은 1번 남짓만 흔들리니, 실력이 늘었는지는 하루치보다 일주일 평균으로 보는 편이 정확합니다.</p>
+  </section>
+
+  <section>
     <h2>기록을 줄이는 순서</h2>
     <ul>
       <li><strong>아는 짝이 있으면 그것부터 지운다.</strong> 두 장의 자리를 모두 안다면 다른 카드를 열기 전에 바로 맞춥니다. 판에 남은 카드가 줄수록 기억할 것도 줄어듭니다.</li>
@@ -160,6 +169,11 @@
   <section>
     <h2>Eight cards of memory are enough</h2>
     <p>A simulated player who remembers only the last k cards seen averaged 71.0 flips on a normal board with k = 2, 40.2 with 4, 33.2 with 6 and 31.4 with 8, virtually the same as perfect memory. Matched cards leave the board, so old memories rarely matter. Clear known pairs first, open an unseen card first each turn, remember positions row by row, and tap on without waiting for mismatches to turn back.</p>
+  </section>
+
+  <section>
+    <h2>No easy days in 2027 — only easy openings</h2>
+    <p>Added 5 December 2026. We fed the game's own board builder all 365 dates of 2027 (#132 to #496) and played each board 3,000 times, opening a random unremembered card each time. With perfect memory the daily averages run from 31.14 (2 March) to 31.34 (28 October); their spread (0.027) matches pure chance (0.028), and a six-card memory gives the same picture (33.06 to 33.37). No board is easier than another. Within a day, though, perfect memory still lands on 28 or fewer 6.1% of the time and on 34 or more 10.4%. A player who always opens row by row gets one fixed score per board, 28, 30, 32 or 34, so a bad day usually means the board did not suit your opening order. Judge progress by a weekly average, not a single day.</p>
   </section>
   </div>
 </main>
