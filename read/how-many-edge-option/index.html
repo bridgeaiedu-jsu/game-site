@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="naver-site-verification" content="cc9b9670830e2fd1aaded9260c9147b2e0cfce38" />
+<meta name="naver-site-verification" content="15647470492d71996663997e5087b0e3908fb3c3" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몇 개였지 잘 맞히는 법 — 끝에 놓인 보기가 가운데보다 잘 맞는다 | How Many Were There Strategy — 한판고</title>
+<meta name="description" content="순간 기억력 테스트처럼 보이는 몇 개였지는 어떻게 해야 잘 맞힐까. 판 짜기 코드를 그대로 돌려 2027년 365판 2,920라운드에 어림 모형을 대어 보니, 어림이 15% 흔들리는 사람은 하루 8라운드 중 평균 4.41개를 맞혔고 정답이 끝 보기일 때(68.9~71.6%)가 가운데 보기일 때(40.5%)보다 1.7배 잘 맞았습니다. 10% 적게 보는 습관은 점수를 3.93개로 깎았습니다.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="몇 개였지 잘 맞히는 법 — 끝에 놓인 보기가 가운데보다 잘 맞는다 | How Many Were There Strategy — 한판고">
+<meta property="og:description" content="순간 기억력 테스트처럼 보이는 몇 개였지는 어떻게 해야 잘 맞힐까. 판 짜기 코드를 그대로 돌려 2027년 365판 2,920라운드에 어림 모형을 대어 보니, 어림이 15% 흔들리는 사람은 하루 8라운드 중 평균 4.41개를 맞혔고 정답이 끝 보기일 때(68.9~71.6%)가 가운데 보기일 때(40.5%)보다 1.7배 잘 맞았습니다. 10% 적게 보는 습관은 점수를 3.93개로 깎았습니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hanpango.com/read/how-many-edge-option/">
+<meta property="og:image" content="https://hanpango.com/og-home.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://hanpango.com/read/how-many-edge-option/">
+<!-- ADSENSE — 사이트 코드(2026-08-25 삽입 · pub-3063332867911744) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3063332867911744" crossorigin="anonymous"></script>
+<!-- GA4 — 측정 ID G-40KLN4QMCD · IP 익명화. 개인정보(닉네임 등)는 보내지 않고,
+     광고 노출·클릭은 재지 않는다(애드센스 정책). -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-40KLN4QMCD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-40KLN4QMCD', { anonymize_ip: true });
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  /* ── 색 토큰 ─────────────────────────────────────────────────────────────
+     라이트(흰 캔버스)가 기본이다. 다크는 바로 아래 @media 에서 ★같은 이름의 값만
+     바꿔 끼운다 — HTML 마크업은 두 테마가 완전히 동일하다.
+     --sig 시그니처(칠·테두리) · --sig-ink 글자용 어두운 변형 · --on-sig 시그니처 면 위 글자 */
+  :root{
+    --bg:#ffffff; --panel:#f6f7f9; --panel2:#eceff3; --line:#e5e7eb;
+    --text:#111827; --muted:#6b7280; --muted-2:#4b5563;
+    --sig:#2563eb; --sig-ink:#1d4ed8; --sig-soft:#dbeafe; --on-sig:#ffffff;
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f0d2e; --panel:#1e1b4b; --panel2:#2a2766; --line:#3b3784;
+      --text:#f1f0ff; --muted:#a5a1d8; --muted-2:#c9c6ec;
+      --sig:#f59e0b; --sig-ink:#fbbf24; --sig-soft:#2a2766; --on-sig:#1a1633;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;}
+  body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;line-height:1.7;font-size:.95rem}
+  header{width:100%;max-width:720px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 6px}
+  header a.home{color:var(--sig-ink);text-decoration:none;font-size:.85rem;white-space:nowrap}
+  h1{font-size:1.25rem;margin:0}
+  main{width:100%;max-width:720px;padding:6px 16px 24px}
+  .langbar{display:flex;gap:8px;margin:4px 0 14px;font-size:.8rem;flex-wrap:wrap}
+  .langbar a{color:var(--muted-2);text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+  .updated{color:var(--muted);font-size:.78rem;margin:0 0 16px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+  h2{font-size:1.02rem;margin:0 0 8px;color:var(--sig-ink)}
+  p{margin:0 0 10px}
+  ul{margin:0 0 10px;padding-left:20px}
+  li{margin:0 0 6px}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.85em}
+  a{color:var(--sig-ink);word-break:break-word}
+  .cta{display:inline-block;background:var(--sig);color:var(--on-sig);font-weight:700;text-decoration:none;border-radius:10px;padding:9px 16px;margin-top:4px}
+  hr.split{border:0;border-top:1px solid var(--line);margin:26px 0 18px}
+  footer{width:100%;max-width:720px;color:var(--muted);font-size:.72rem;padding:0 16px calc(20px + var(--safe-b));text-align:center;line-height:2}
+  footer a{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:.88rem}
+  th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+  th{color:var(--muted-2);font-weight:600}
+  td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+  pre.board{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem;line-height:1.35;overflow-x:auto;margin:4px 0 10px}
+  .en-title{font-size:1.25rem;margin:0 0 10px;color:var(--text)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>몇 개였지 잘 맞히는 법 — 끝에 놓인 보기가 가운데보다 잘 맞는다</h1>
+  <a class="home" href="/read/">← 읽을거리</a>
+</header>
+
+<main>
+  <div class="langbar"><a href="#en">English ↓</a><a href="/how-many/">몇 개였지 하러 가기</a><a href="/">게임 목록</a></div>
+  <p class="updated">2026년 12월 7일 · 한판고 · 수치는 <a href="/how-many/">몇 개였지</a>의 판 짜기 코드를 그대로 돌려 2027년 오늘의 도전 365판(#132~#496, 2,920라운드)을 모두 만들고, 그 판에 어림 모형을 대어 확률로 계산한 결과입니다</p>
+
+  <section>
+    <h2>잠깐 본 개수는 일정한 비율로 흔들린다</h2>
+    <p>몇 개였지는 도형 무리를 1.2초에서 0.5초 동안 보여 주고 사라진 뒤 보기 넷 중에서 개수를 고르는 게임입니다. 흔히 순간 기억력 테스트라고 부르지만, 실제로 재는 것은 개수를 <strong>어림하는 정밀도</strong>입니다. 사람의 수량 어림은 개수가 클수록 흔들림도 그만큼 커진다고 알려져 있습니다. 10개를 보고 9~11개쯤으로 느끼는 사람은 20개를 보면 18~22개쯤으로 느낍니다. 흔들리는 폭이 개수에 비례한다는 뜻입니다.</p>
+    <p>그래서 가상 플레이어 하나를 세웠습니다. 실제 개수에서 일정 비율(표준편차)만큼 흔들린 값을 떠올리고, 보기 넷 가운데 그 값과 가장 가까운 것을 고릅니다. 흔들림 폭을 8%에서 30%까지 바꾸어 가며 2027년 365판에 대어 보았습니다. 무작위로 여러 번 돌린 것이 아니라 라운드마다 맞힐 확률을 직접 계산해 더했습니다.</p>
+    <table>
+      <tr><th>어림의 흔들림</th><th>하루 평균(8라운드 중)</th><th>8개 다 맞히는 날(1년 기대)</th></tr>
+      <tr><td>8%</td><td>6.04개</td><td>37.9일</td></tr>
+      <tr><td>10%</td><td>5.41개</td><td>15.8일</td></tr>
+      <tr><td>12%</td><td>4.93개</td><td>7.5일</td></tr>
+      <tr><td>15%</td><td>4.41개</td><td>3.0일</td></tr>
+      <tr><td>20%</td><td>3.83개</td><td>1.0일</td></tr>
+      <tr><td>25%</td><td>3.47개</td><td>0.4일</td></tr>
+      <tr><td>30%</td><td>3.23개</td><td>0.2일</td></tr>
+      <tr><td>보지 않고 찍기</td><td>2.00개</td><td>0.006일</td></tr>
+    </table>
+    <p>흔들림을 15%에서 10%로 줄이면 하루 한 개를 더 맞히고, 8개를 모두 맞히는 날은 1년에 3일에서 16일로 늘어납니다. 반대로 흔들림이 30%까지 커지면 찍기보다 겨우 1.2개 낫습니다. 이 게임에서 점수를 올리는 길은 결국 어림을 조금 더 촘촘하게 만드는 것이고, 아래의 세 가지 사실이 그 방법을 알려 줍니다.</p>
+  </section>
+
+  <section>
+    <h2>끝 보기는 가운데 보기보다 1.7배 잘 맞는다</h2>
+    <p>보기 넷은 같은 간격으로 늘어선 수입니다. 정답이 그중 가장 작은 수인 라운드가 681개, 둘째 724개, 셋째 772개, 가장 큰 수인 라운드가 743개로 거의 고르게 나뉘었습니다. 그런데 흔들림 15%인 플레이어의 정답률은 자리에 따라 크게 달랐습니다.</p>
+    <table>
+      <tr><th>정답의 자리(값 순서)</th><th>라운드 수</th><th>정답률(흔들림 15%)</th></tr>
+      <tr><td>가장 작은 보기</td><td>681</td><td>68.9%</td></tr>
+      <tr><td>둘째로 작은 보기</td><td>724</td><td>40.5%</td></tr>
+      <tr><td>셋째로 작은 보기</td><td>772</td><td>40.5%</td></tr>
+      <tr><td>가장 큰 보기</td><td>743</td><td>71.6%</td></tr>
+    </table>
+    <p>이유는 간단합니다. 가운데 보기는 위아래 양쪽에 이웃이 있어서 어림이 조금만 흔들려도 옆 보기로 넘어갑니다. 끝 보기는 이웃이 한쪽뿐이라 바깥으로 아무리 멀리 흔들려도 여전히 그 보기를 고르게 됩니다. 그러니 <strong>내 어림이 보기 넷의 범위를 벗어나면 망설이지 말고 가까운 끝 보기를 고르세요.</strong> 그 판단은 대부분 맞습니다. 정말 어려운 순간은 어림이 가운데 두 보기 사이에 걸렸을 때이고, 그때가 맞히고 못 맞히는 차이가 생기는 자리입니다.</p>
+  </section>
+
+  <section>
+    <h2>개수마다 보기 간격이 다르다</h2>
+    <p>보기 간격은 개수를 8로 나누어 올림한 값입니다. 그래서 같은 라운드 안에서도 개수에 따라 보기 사이가 넓기도 하고 좁기도 합니다. 개수 대비 간격이 가장 좁은 것은 8개·16개·24개로 12.5%이고, 가장 넓은 것은 9개로 22.2%입니다. 흔들림 15%인 플레이어가 정답이 가운데 보기일 때 맞힐 확률은 8·16·24개에서 32.5%, 9개에서 54.7%였습니다. 2,920라운드 가운데 가장 빡빡한 세 개수가 나온 라운드는 326개(11.2%)로 8개 119번, 16개 116번, 24개 91번이었습니다.</p>
+    <p>이 때문에 모형에서는 첫 라운드(정답률 57.0%)가 둘째 라운드(62.4%)보다 어렵게 나옵니다. 첫 라운드의 7개·8개는 보기 간격이 1이라 비율로는 촘촘하기 때문입니다. 다만 첫 라운드는 7~9개를 1.2초 동안 보여 주므로, 묶어서 셀 수 있다면 어림보다 세는 쪽이 정확합니다. 이 모형은 순수하게 어림만 하는 사람을 가정했고, 보여 주는 시간이 짧아질수록 실제 흔들림이 커지는 효과는 넣지 않았습니다. 뒤쪽 라운드의 실제 정답률은 표보다 낮을 가능성이 큽니다.</p>
+  </section>
+
+  <section>
+    <h2>적게 보는 습관이 가장 비싸다</h2>
+    <p>짧게 보여 준 점 무리를 실제보다 적게 어림하는 경향은 여러 실험에서 보고되었습니다(예: Izard &amp; Dehaene, 2008). 그래서 흔들림 15%인 플레이어가 늘 10% 적게 느낀다고 해 보았습니다. 하루 평균이 4.41개에서 3.93개로 줄었습니다. 20% 적게 느끼면 2.84개로, 보지 않고 찍기(2.00개)와 큰 차이가 없어집니다. 흔들림보다 한쪽으로 치우친 습관이 점수를 더 깎습니다.</p>
+    <p>좋은 소식은 치우침은 고칠 수 있다는 것입니다. 10% 적게 느끼는 사람이 그만큼 키워서 고르면 4.41개로 그대로 돌아옵니다. 몇 판을 해 보고 정답이 늘 내 어림보다 컸다면, 다음부터는 같은 느낌일 때 한 칸 큰 보기를 고르세요. 결과 화면이 정답을 보여 주니 내 치우침이 어느 쪽인지 금방 알 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2>쉬운 날과 어려운 날이 있다</h2>
+    <p>같은 흔들림 15%라도 날짜에 따라 기대 점수가 3.10개에서 5.55개까지 벌어졌습니다. 가장 어려운 날은 12월 9일(#474)과 4월 17일(#238), 가장 쉬운 날은 8월 10일(#353)과 3월 3일(#193)이었습니다. 빡빡한 개수와 가운데 보기가 몰린 날은 누구에게나 어렵습니다. 그래서 오늘 점수가 어제보다 낮다고 실력이 떨어졌다고 볼 필요는 없습니다. 같은 날 친구와 견주는 것이 공정합니다. 모두가 같은 판을 받기 때문입니다.</p>
+    <ul>
+      <li><strong>어림이 범위를 벗어나면 끝 보기</strong>: 끝 보기의 정답률은 가운데의 1.7배입니다.</li>
+      <li><strong>가운데 두 보기 사이에서 망설일 때가 승부처</strong>: 무리의 넓이와 빽빽한 정도를 함께 떠올려 보세요.</li>
+      <li><strong>내 치우침을 알고 보정한다</strong>: 정답이 늘 내 어림보다 컸다면 한 칸 크게 고릅니다.</li>
+      <li><strong>첫 라운드는 셀 수 있으면 센다</strong>: 7·8개는 보기가 촘촘해 어림만으로는 손해입니다.</li>
+    </ul>
+    <p><a class="cta" href="/how-many/">▶ 몇 개였지 한판</a></p>
+  </section>
+
+  <hr class="split">
+
+  <div lang="en">
+  <h2 id="en" class="en-title">How Many Were There strategy: the edge options are easier than the middle ones</h2>
+  <p class="updated">7 December 2026 · Hanpango · figures come from running the actual <a href="/how-many/">How Many Were There</a> board builder for all 365 daily runs of 2027 (#132 to #496, 2,920 rounds) and scoring them with an estimation model, computed as exact probabilities</p>
+
+  <section>
+    <h2>A model player who estimates with proportional noise</h2>
+    <p>Quantity estimates wobble in proportion to the quantity: someone who sees 10 as 9 to 11 sees 20 as roughly 18 to 22. Our model player perceives the true count with a fixed relative noise and picks the option closest to that impression. With 15% noise the player averages <strong>4.41 of 8 rounds</strong> a day; 10% noise gives 5.41 and turns a perfect 8 of 8 from 3 days a year into 16, while 30% noise scores 3.23, barely above the 2.00 of blind guessing.</p>
+  </section>
+
+  <section>
+    <h2>Edges, spacing and bias</h2>
+    <p>The answer is the smallest option in 681 rounds, the second in 724, the third in 772 and the largest in 743, yet the 15% player gets the edge cases right 68.9% and 71.6% of the time against 40.5% for both middle positions, because an edge option has a neighbour on one side only. <strong>If your impression falls outside the four options, take the nearest edge.</strong> Option spacing is the count divided by eight, rounded up, so 8, 16 and 24 are the tightest at 12.5% (326 rounds, 11.2%) and 9 the loosest at 22.2%. Underestimating by 10% drops the daily average from 4.41 to 3.93 and by 20% to 2.84, while correcting a known bias restores 4.41. Day difficulty ranges from 3.10 to 5.55 expected rounds, so compare scores with friends on the same day.</p>
+    <p><a class="cta" href="/how-many/">▶ Play How Many Were There</a></p>
+  </section>
+  </div>
+</main>
+
+<footer>
+  <a href="/">게임 목록</a> · <a href="/read/">읽을거리</a> · <a href="/about/">소개</a> · <a href="/privacy/">개인정보 처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/contact/">문의</a>
+</footer>
+
+</body>
+</html>
