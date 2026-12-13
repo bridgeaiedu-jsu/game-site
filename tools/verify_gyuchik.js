@@ -333,6 +333,29 @@ function run(htmlPath){
   }
   ok('보기 넷이 서로 다르고 정답이 정확히 하나다', optBad.length === 0, optBad.slice(0, 3).join(', '));
 
+  /* ⑬ 보기 모양만으로 맞힐 수 없다(2026-12-14 추가).
+     예전 출제는 오답 셋이 모두 정답에서 한 값씩만 어긋나, 「다른 셋과 가장 닮은 보기」를 고르면
+     예시를 안 보고도 2027년 1,825문제를 100% 맞혔다. 1년치를 그 꾀로 풀어 적중률이 35% 이하인지 잰다.
+     ★양성 대조: 정답에서 한 값씩만 바꾼 보기 넷을 넣으면 이 꾀가 맞혀야 한다. */
+  const centroidPick = q => {
+    const sc = q.options.map(x => q.options.reduce((t, o) => t + (o.count !== x.count) + (o.pos !== x.pos) + (o.shape !== x.shape), 0));
+    const mn = Math.min(...sc);
+    const best = sc.map((v, i) => (v === mn ? i : -1)).filter(i => i >= 0);
+    return best.includes(q.answer) ? 1 / best.length : 0;
+  };
+  {
+    const r = { count: 3, pos: 2, shape: 1 };
+    const star = { answer: 0, options: [r, { ...r, count: 4 }, { ...r, pos: 3 }, { ...r, shape: 2 }] };
+    ok('보기 모양 꾀 계기가 실제로 반응한다(양성 대조 — 한 값씩만 바꾼 오답)', centroidPick(star) === 1);
+  }
+  let cHit = 0, cN = 0;
+  for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2028, 0, 1); t += 86400000){
+    const d = new Date(t).toISOString().slice(0, 10);
+    for (const q of A.roundFor(d).items){ cHit += centroidPick(q); cN++; }
+  }
+  ok('보기 모양만으로는 맞힐 수 없다(가장 닮은 보기 고르기 적중 35% 이하, 2027년 1년치)', cN > 0 && cHit / cN <= 0.35,
+     `${(cHit / cN * 100).toFixed(1)}% / ${cN}문제`);
+
   /* ④ 제품의 정답 = 내가 규칙군으로 따로 이어 본 다음 칸 */
   const ansBad = [];
   for (let i = 0; i < rounds.length; i++){
@@ -471,6 +494,8 @@ const MUTATIONS = [
   { name: 'wrong-ends-round', why: '틀리면 판이 끝난다', catches: '틀려도 판이 끝나지 않고, 한 문제에 제출은 한 번이다',
     apply: s => s.replace('if (st.picks[i]) return { ok: false, why: \'already\' };',
                           'if (st.picks[i]) return { ok: false, why: \'already\' };\n  if (idx !== q.answer) st.over = true;') },
+  { name: 'one-off-wrongs', why: '정답을 늘 가운데에 두고 오답을 한 값씩만 바꾼다(12/14 이전 결함)', catches: '보기 모양만으로는 맞힐 수 없다(가장 닮은 보기 고르기 적중 35% 이하, 2027년 1년치)',
+    apply: s => s.replace('const slot = Math.floor(rng() * 4);', 'const slot = (Math.floor(rng() * 4), 0);') },
   { name: 'seven-day-overlap', why: '목록을 짚는 자리를 날마다 옮기지 않는다', catches: '이어지는 7일의 문제가 겹치지 않는다',
     apply: s => s.replace('const base = dayNumber(key) * 2;', 'const base = 0;') },
 ];
