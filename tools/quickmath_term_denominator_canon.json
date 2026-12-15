@@ -242,13 +242,6 @@
       "why": "★상호 은폐 — 이 검사에는 ★홀로 판정을 짊어지는 항이 하나도 없다. 한 항씩 지우면 겨냥이 그대로 잡히고(m-practice-locked-after-daily rc=0), 한 항씩 지우는 감사 방법은 이 자리를 ★원리적으로 못 본다. 비공허성은 ★군 증명으로만 서 있다 — 판정식 전체를 true 로 바꾸면 m-practice-locked-after-daily rc=3. ★중복 관측이 아니다: 수용이 아니라 ★미결로 센다."
     },
     {
-      "check": "오답이면 그 보기 하나만 잠긴다(동적)",
-      "term": "afterMiss.length === 1",
-      "class": "sibling",
-      "route": "sibling(형제 항이 홀로 짊어진다 — 추가 처방 불요)",
-      "why": "★중복 관측(형제) — 이 항을 지워도 겨냥 변이가 그대로 잡힌다(m-miss-locks-all rc=0, m-next-question-stays-locked rc=0, m-miss-locks-other rc=0). 판정은 같은 검사의 항 \"afterMiss[0] === wrong\" 가 ★홀로 짊어진다. 안전한 분모 0 이다."
-    },
-    {
       "check": "오답 잠금 전에 포커스를 옮긴다(정적)",
       "term": "f >= 0",
       "class": "sibling",

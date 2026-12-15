@@ -46,8 +46,8 @@
     "m-wrong-delta-zero": {
       "expect": "caught-by",
       "target": "보기 넷 중 정답은 정확히 하나",
-      "why": "오답 후보의 차이 목록에 0 을 넣는다 — 오답 자리에 정답이 들어가 보기에 정답이 둘이 된다",
-      "payload_sha256": "c0a874072060a0b60e8ec32d9d64592e3f80c50a0d4900dbe33ac7ca36c6c150"
+      "why": "오답 간격 후보에 0 을 넣는다 — 보기 넷이 모두 정답과 같아져 정답이 넷이 된다",
+      "payload_sha256": "f1f909911efd41762f538fae1108a866648d29552b08bb634726aa325950f4d2"
     },
     "m-penalty-wrong-amount": {
       "expect": "caught-by",
@@ -322,6 +322,12 @@
       "target": "하루 경계는 KST 다",
       "why": "하루 경계를 KST 에서 ★사용자 로컬로 되돌린다 — 공개 문구가 약속한 '전 세계 같은 문제' 가 깨진다",
       "payload_sha256": "021341da623cf011968395f25b1b2c5f89b1a0bca54a887b23696a7bb36e9d69"
+    },
+    "m-answer-always-second": {
+      "expect": "caught-by",
+      "target": "보기 모양만으로는 맞힐 수 없다",
+      "why": "정답을 언제나 두 번째로 작은 보기에 앉힌다 — 식을 안 보고 「두 번째로 작은 수」만 눌러도 다 맞는다",
+      "payload_sha256": "9d20d37740c7bc3850f15a44d1d5bfb9f9d584c360a50fa8b08f9aa02706d74f"
     }
   },
   "_payload_why": "★payload_sha256 = 검사기 소스의 ★뮤테이션 항목 블록 전체(이름·why·target·apply) 해시다(줄끝 정규화). ★계산은 러너가 검사기 소스를 직접 읽어 한다 — 검사기에게 묻지 않는다(2026-09-08 R4 F9: 검사기가 자기 지문을 계산하던 때는 훼손자가 같은 파일에서 세 곳(검사 본문·payload·해시 함수)을 고쳐 '37/37 일치' 라는 거짓 안심 문장을 받아 냈다). 값을 손으로 옮겨 적지 마라 — 갈리면 러너가 rc=2 로 멈춘다."

@@ -6,11 +6,11 @@
 <meta name="naver-site-verification" content="15647470492d71996663997e5087b0e3908fb3c3" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>암산 빨리하는 법 — 4지선다 셈은 끝자리부터 보라: 문제 122만 개로 센 비율 | Mental math faster: check the last digit first — 한판고</title>
-<meta name="description" content="암산을 빨리하려면 보기 고르는 순서부터 바꾸세요. 한판고 빠른 셈의 문제 생성 코드를 그대로 돌려 문제 1,221,900개를 만들고, 끝자리만으로 정답이 갈리는 비율(구구단 100%·두 자리 34.9%)과 십의 자리까지 봐야 하는 경우를 셌습니다.">
+<meta name="description" content="암산을 빨리하려면 보기 고르는 순서부터 바꾸세요. 한판고 빠른 셈의 문제 생성 코드를 그대로 돌려 문제 1,221,900개를 만들고, 끝자리만으로 정답이 갈리는 비율(한 자리·구구단 100%·두 자리 75.9%)과 십의 자리까지 봐야 하는 경우를 셌습니다.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="암산 빨리하는 법 — 4지선다 셈은 끝자리부터 보라: 문제 122만 개로 센 비율 | Mental math faster: check the last digit first — 한판고">
-<meta property="og:description" content="암산을 빨리하려면 보기 고르는 순서부터 바꾸세요. 한판고 빠른 셈의 문제 생성 코드를 그대로 돌려 문제 1,221,900개를 만들고, 끝자리만으로 정답이 갈리는 비율(구구단 100%·두 자리 34.9%)과 십의 자리까지 봐야 하는 경우를 셌습니다.">
+<meta property="og:description" content="암산을 빨리하려면 보기 고르는 순서부터 바꾸세요. 한판고 빠른 셈의 문제 생성 코드를 그대로 돌려 문제 1,221,900개를 만들고, 끝자리만으로 정답이 갈리는 비율(한 자리·구구단 100%·두 자리 75.9%)과 십의 자리까지 봐야 하는 경우를 셌습니다.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hanpango.com/read/mental-math-last-digit/">
 <meta property="og:image" content="https://hanpango.com/og-home.webp">
@@ -91,14 +91,14 @@
 
 <main>
   <div class="langbar"><a href="#en">English ↓</a><a href="/quick-math/">빠른 셈 하러 가기</a><a href="/">게임 목록</a></div>
-  <p class="updated">2026년 10월 18일 · 11월 11일 보강 · 한판고 · 수치는 빠른 셈의 문제·오답 생성 코드를 그대로 돌려 만든 2만 365판(문제 1,221,900개)과 2027년 365일치 오늘의 도전 판에서 센 값입니다</p>
+  <p class="updated">2026년 10월 18일 · 11월 11일 보강 · 12월 16일 보기 짜는 방식이 바뀌어 수치를 전부 다시 셈 · 한판고 · 수치는 빠른 셈의 문제·오답 생성 코드를 그대로 돌려 만든 2만 365판(문제 1,221,900개)과 2027년 365일치 오늘의 도전 판에서 센 값입니다</p>
 
   <section>
     <h2>결론부터 — 보기는 끝자리부터 대조하세요</h2>
     <p>한판고 <a href="/quick-math/">빠른 셈</a>은 30초 동안 4지선다 암산을 몇 개 푸는지 겨루는 게임입니다. 보기를 고를 때는 답을 끝까지 계산하지 않아도 됩니다. 정답을 네 보기 중에서 가려낼 만큼만 알면 됩니다. 게임이 문제와 오답 보기를 만드는 코드를 그대로 돌려 2만 365판을 만들고, 어느 자리만 알면 정답이 하나로 갈리는지 셌습니다.</p>
     <ul>
-      <li><strong>13번째 문제부터 나오는 구구단 곱셈·나눗셈은 끝자리만으로 100% 갈립니다.</strong> 오답이 정답에서 1~8(7 제외)만큼 떨어진 값이라, 끝자리가 정답과 같은 오답이 하나도 없습니다.</li>
-      <li><strong>두 자리 덧셈·뺄셈(6~12번)은 끝자리만으로 갈리는 경우가 34.9%입니다.</strong> 나머지 65.1%는 끝자리가 같은 오답이 섞여 있어 십의 자리까지 봐야 합니다. 끝자리와 십의 자리를 둘 다 보면 언제나 하나로 갈립니다.</li>
+      <li><strong>한 자리 문제(1~5번)와 13번째부터의 구구단 곱셈·나눗셈은 끝자리만으로 100% 갈립니다.</strong> 보기 넷이 1이나 2 간격으로 늘어서서 네 끝자리가 모두 다릅니다.</li>
+      <li><strong>두 자리 덧셈·뺄셈(6~12번)은 끝자리만으로 갈리는 경우가 75.9%입니다.</strong> 나머지 24.1%는 보기 넷이 10씩 벌어져 끝자리가 모두 같으니 십의 자리를 봐야 합니다. 끝자리와 십의 자리를 둘 다 보면 언제나 하나로 갈립니다.</li>
       <li><strong>정답 자리는 1~4번이 정확히 25.0%씩입니다.</strong> 어느 번호를 찍어도 유리하지 않고, 아무거나 누르면 평균 1.5번 틀려 4.5초를 잃습니다.</li>
     </ul>
   </section>
@@ -108,10 +108,10 @@
     <table>
       <thead><tr><th>구간</th><th>끝자리만</th><th>십의 자리만</th><th>둘 다</th></tr></thead>
       <tbody>
-        <tr><td>1~5번 한 자리 ±</td><td>43.0%</td><td>10.4%</td><td>100%</td></tr>
-        <tr><td>6~12번 두 자리 ±</td><td>34.9%</td><td>21.9%</td><td>100%</td></tr>
-        <tr><td>13번~ 곱셈 ×</td><td>100%</td><td>4.7%</td><td>100%</td></tr>
-        <tr><td>13번~ 나눗셈 ÷</td><td>100%</td><td>2.6%</td><td>100%</td></tr>
+        <tr><td>1~5번 한 자리 ±</td><td>100%</td><td>4.0%</td><td>100%</td></tr>
+        <tr><td>6~12번 두 자리 ±</td><td>75.9%</td><td>29.5%</td><td>100%</td></tr>
+        <tr><td>13번~ 곱셈 ×</td><td>100%</td><td>6.5%</td><td>100%</td></tr>
+        <tr><td>13번~ 나눗셈 ÷</td><td>100%</td><td>4.7%</td><td>100%</td></tr>
       </tbody>
     </table>
     <p>「끝자리만」은 정답의 일의 자리만 알아도 네 보기 중 정답이 하나로 정해지는 비율입니다. 「십의 자리만」은 십의 자리만 알 때의 비율입니다. 한 자리 문제에서 십의 자리가 약한 이유는 단순합니다. 답이 0~18이라 보기 대부분의 십의 자리가 0이나 1로 같습니다.</p>
@@ -119,59 +119,59 @@
 
   <section>
     <h2>왜 그럴까 — 오답은 이렇게 만들어진다</h2>
-    <p>빠른 셈의 오답은 아무 숫자가 아니라 정답 근처에서 뽑힙니다. 덧셈·뺄셈 문제의 오답은 정답에서 <strong>±1·±2·±3·±9·±10·±11·±20</strong>만큼 떨어진 값 열네 가지 중 셋입니다. 두 자리 문제에서 이 열네 가지는 각각 7% 안팎으로 고르게 나옵니다.</p>
+    <p>빠른 셈의 보기 넷은 <strong>같은 간격으로 늘어선 네 수</strong>이고, 정답이 그중 몇 번째로 작은 수인지는 문제마다 고르게 바뀝니다. 그래서 「가운데 보기」나 「두 번째로 작은 보기」를 고르는 요령은 통하지 않습니다. 간격은 세 가지입니다.</p>
     <ul>
-      <li><strong>±1·±2·±3</strong>은 끝자리가 달라 끝자리로 걸러집니다. 십의 자리는 대개 정답과 같습니다.</li>
-      <li><strong>±10·±20</strong>은 끝자리가 정답과 똑같아 끝자리로는 못 거릅니다. 대신 십의 자리가 다릅니다.</li>
-      <li><strong>±9·±11</strong>은 끝자리와 십의 자리가 둘 다 달라 어느 쪽으로도 걸러집니다.</li>
+      <li><strong>간격 1·2</strong> — 네 끝자리가 모두 달라 끝자리 하나로 갈립니다. 한 자리 문제와 구구단은 언제나 이 간격입니다.</li>
+      <li><strong>간격 10</strong> — 두 자리 덧셈·뺄셈에서 정답이 30 이상일 때만 나옵니다. 네 끝자리가 똑같아 끝자리로는 못 거르고 십의 자리로 갈립니다.</li>
     </ul>
-    <p>곱셈·나눗셈의 오답은 정답에서 ±1~±6과 ±8만큼 떨어진 값입니다. 10의 배수만큼 떨어진 오답이 없으니 끝자리가 정답과 겹칠 수 없습니다. 7 × 8이 나오면 「끝자리 6」만 떠올리고 6으로 끝나는 보기를 누르면 됩니다.</p>
+    <p>7 × 8이 나오면 「끝자리 6」만 떠올리고 6으로 끝나는 보기를 누르면 됩니다. 두 자리 문제에서 끝자리가 넷 다 같다면 그 판은 10 간격이니 바로 십의 자리로 넘어가세요.</p>
+    <p>이 방식은 12월 16일에 바뀌었습니다. 그 전에는 오답 셋을 모두 정답에서 ±몇 떨어진 값으로 뽑아 정답이 늘 보기의 가운데쯤에 앉았고, 식을 보지 않고 두 번째로 작은 보기만 눌러도 45% 안팎이 맞았습니다. 지금은 같은 꾀가 찍기와 비슷한 25~29%에 머뭅니다.</p>
   </section>
 
   <section>
     <h2>순서를 바꾸면 얼마나 빨라지나</h2>
-    <p>두 자리 덧셈·뺄셈에서 「끝자리를 먼저 대조하고, 같은 끝자리가 둘 이상이면 십의 자리를 본다」고 하면 문제당 평균 <strong>1.65번</strong> 대조로 끝납니다. 「십의 자리를 먼저 보고, 겹치면 끝자리를 본다」고 하면 <strong>1.78번</strong>입니다. 한 자리 문제에서는 차이가 더 커서 1.58번 대 1.90번입니다.</p>
-    <p>예를 들어 47 + 38의 보기가 85·95·82·76이라면, 7 + 8의 끝자리 5로 85와 95가 남고, 40 + 30에 받아올림 1을 더한 십의 자리 8로 85가 정해집니다. 덧셈을 끝까지 하지 않아도 됩니다. 머릿속 계산은 큰 자리부터 하는 편이 편해도, <strong>보기와 맞춰 볼 때는 끝자리가 먼저</strong>입니다.</p>
+    <p>두 자리 덧셈·뺄셈에서 「끝자리를 먼저 대조하고, 같은 끝자리가 둘 이상이면 십의 자리를 본다」고 하면 문제당 평균 <strong>1.24번</strong> 대조로 끝납니다. 「십의 자리를 먼저 보고, 겹치면 끝자리를 본다」고 하면 <strong>1.71번</strong>입니다. 한 자리 문제에서는 차이가 더 커서 1.00번 대 1.96번입니다.</p>
+    <p>예를 들어 47 + 38의 보기가 83·85·87·89라면 7 + 8의 끝자리 5 하나로 85가 정해집니다. 보기가 75·85·95·105처럼 끝자리가 모두 같다면, 40 + 30에 받아올림 1을 더한 십의 자리 8로 85를 고릅니다. 덧셈을 끝까지 하지 않아도 됩니다. 머릿속 계산은 큰 자리부터 하는 편이 편해도, <strong>보기와 맞춰 볼 때는 끝자리가 먼저</strong>입니다.</p>
   </section>
 
   <section>
     <h2>한 자리 구간 — 크기 어림은 거의 쓸모가 없다</h2>
-    <p>처음 다섯 문제는 1~9 두 수의 덧셈·뺄셈입니다. 같은 2만 365판에서 이 구간 문제 101,825개를 따로 보니 정답 평균은 6.47이었고, 정답이 10 이상인 두 자리 수는 27.6%였습니다. 뺄셈 가운데 11.0%는 같은 수끼리 빼는 문제라 정답이 0입니다. 8 − 8처럼 보이면 계산하지 말고 0을 찾으면 됩니다.</p>
-    <p>보기의 자릿수, 곧 한 자리냐 두 자리냐만 보고 정답을 고를 수 있는 경우는 5.4%에 그쳤습니다. 오답 후보 열네 가지 가운데 여섯 가지가 정답에서 1~3만큼 떨어진 값이라, 네 보기의 크기가 서로 비슷하게 붙어 있습니다. 이 구간에서도 결국 끝자리를 맞춰 보는 편이 빠릅니다.</p>
+    <p>처음 다섯 문제는 1~9 두 수의 덧셈·뺄셈입니다. 같은 2만 365판에서 이 구간 문제 101,825개를 따로 보니 정답 평균은 6.48이었고, 정답이 10 이상인 두 자리 수는 27.7%였습니다. 뺄셈 가운데 10.9%는 같은 수끼리 빼는 문제라 정답이 0입니다. 8 − 8처럼 보이면 계산하지 말고 0을 찾으면 됩니다.</p>
+    <p>보기의 자릿수, 곧 한 자리냐 두 자리냐만 보고 정답을 고를 수 있는 경우는 3.9%에 그쳤습니다. 네 보기가 1이나 2 간격으로 붙어 있어 크기가 서로 비슷합니다. 대신 끝자리가 넷 다 달라, 이 구간은 끝자리 하나만 맞추면 언제나 끝납니다.</p>
   </section>
 
   <section>
     <h2>두 자리 구간 — 받아올림은 절반 가까이 나온다</h2>
-    <p>6번부터 12번까지는 10~99 두 수의 덧셈·뺄셈입니다. 이 구간 문제 142,555개 중 덧셈의 45.0%에서 일의 자리 합이 10을 넘어 받아올림이 생겼고, 뺄셈의 40.0%에서는 받아내림이 필요했습니다. 덧셈 정답이 100을 넘는 세 자리 수인 경우도 59.7%로 절반이 넘습니다.</p>
+    <p>6번부터 12번까지는 10~99 두 수의 덧셈·뺄셈입니다. 이 구간 문제 142,555개 중 덧셈의 45.1%에서 일의 자리 합이 10을 넘어 받아올림이 생겼고, 뺄셈의 39.8%에서는 받아내림이 필요했습니다. 덧셈 정답이 100을 넘는 세 자리 수인 경우도 60.3%로 절반이 넘습니다.</p>
     <p>끝자리부터 대조하는 순서가 여기서 한 번 더 이득을 봅니다. 일의 자리 두 수를 더하는 그 순간에 받아올림이 있는지도 함께 드러나기 때문입니다. 64 + 52라면 4 + 2 = 6이라 받아올림이 없고, 십의 자리는 6 + 5 = 11에서 1, 백의 자리도 1이라 116입니다. 큰 자리부터 계산하면 받아올림을 나중에 고쳐야 해서 한 번 더 손이 갑니다.</p>
-    <p>이 구간에서도 자릿수만으로 갈리는 문제는 1.1%뿐이었습니다. 정답이 100 근처일 때 ±10·±20 오답이 두 자리와 세 자리를 넘나드는 정도입니다.</p>
+    <p>이 구간에서도 자릿수만으로 갈리는 문제는 1.8%뿐이었습니다. 정답이 100 근처일 때 10 간격 보기가 두 자리와 세 자리를 넘나드는 정도입니다.</p>
   </section>
 
   <section>
     <h2>구구단 구간 — 오답도 구구단에 나오는 수다</h2>
-    <p>13번째 문제부터는 2~9 구구단 안의 곱셈과 나눗셈이 반씩 나옵니다. 곱셈 오답 가운데 45.9%는 그 자체로 구구단 결과에 있는 수였습니다. 7 × 8의 보기에 54(6 × 9)나 48(6 × 8)이 끼어 있는 식입니다. 나눗셈 오답은 57.4%가 2~9 사이 한 자리 수라 몫처럼 보입니다. 이 구간 문제의 87.5%에는 이렇게 그럴듯해 보이는 오답이 적어도 하나 들어 있습니다.</p>
+    <p>13번째 문제부터는 2~9 구구단 안의 곱셈과 나눗셈이 반씩 나옵니다. 곱셈 오답 가운데 44.3%는 그 자체로 구구단 결과에 있는 수였습니다. 7 × 8의 보기에 54(6 × 9)나 58이 끼어 있는 식입니다. 나눗셈 오답은 72.4%가 2~9 사이 한 자리 수라 몫처럼 보입니다. 이 구간 문제의 88.2%에는 이렇게 그럴듯해 보이는 오답이 적어도 하나 들어 있습니다.</p>
     <p>그래서 눈에 익은 수를 고르는 방식은 위험합니다. 익숙하다는 느낌은 오답에도 똑같이 듭니다. 끝자리 하나를 정확히 떠올려 맞추는 쪽이 확실합니다.</p>
-    <p>곱셈 정답으로 나오는 수는 모두 31가지였습니다. 12·18·24는 곱하는 두 수의 짝이 네 가지씩 있어 곱셈 문제의 6.2~6.3%를 차지했고, 16과 36은 4.7%씩이었습니다. 반대로 4·9·25·81은 1.5~1.6%로 드뭅니다. 자주 나오는 12·18·24의 짝부터 손에 익혀 두면 평균적으로 가장 많은 문제를 덮습니다.</p>
+    <p>곱셈 정답으로 나오는 수는 모두 31가지였습니다. 12·18·24는 곱하는 두 수의 짝이 네 가지씩 있어 곱셈 문제의 6.2~6.3%를 차지했고, 16과 36은 4.7~4.8%였습니다. 반대로 4·9·25·49·64·81은 1.5~1.6%로 드뭅니다. 자주 나오는 12·18·24의 짝부터 손에 익혀 두면 평균적으로 가장 많은 문제를 덮습니다.</p>
   </section>
 
   <section>
     <h2>같은 문제가 한 판에 또 나온다</h2>
-    <p>구구단 구간의 식은 곱셈 64가지와 나눗셈 64가지뿐이라 한 판 안에서 겹치기 쉽습니다. 13번부터 30번까지 열여덟 문제만 봐도 같은 식이 두 번 이상 나온 판이 71.0%였고, 한 판에 평균 1.14번 겹쳤습니다. 앞에서 한 번 푼 식이 다시 보이면 계산 없이 그때 고른 끝자리를 그대로 누르면 됩니다. 판이 끝난 뒤 문제 목록을 훑어보면 어떤 식이 되풀이됐는지 바로 확인할 수 있습니다.</p>
+    <p>구구단 구간의 식은 곱셈 64가지와 나눗셈 64가지뿐이라 한 판 안에서 겹치기 쉽습니다. 13번부터 30번까지 열여덟 문제만 봐도 같은 식이 두 번 이상 나온 판이 71.1%였고, 한 판에 평균 1.14번 겹쳤습니다. 앞에서 한 번 푼 식이 다시 보이면 계산 없이 그때 고른 끝자리를 그대로 누르면 됩니다. 판이 끝난 뒤 문제 목록을 훑어보면 어떤 식이 되풀이됐는지 바로 확인할 수 있습니다.</p>
   </section>
 
   <section>
     <h2>2027년 오늘의 도전 — 받아올림이 몰린 날</h2>
-    <p>오늘의 도전은 날짜로 판이 정해지므로 앞날의 판도 미리 셀 수 있습니다. 2027년 1월 1일부터 12월 31일까지 365판에서 6~12번 일곱 문제 가운데 받아올림이나 받아내림이 있는 문제를 셌더니 평균 2.99개였습니다. 가장 흔한 날은 세 개인 날로 115일이었습니다.</p>
-    <p>일곱 문제 모두에 받아올림·받아내림이 걸린 날은 3월 14일 하루뿐이었습니다. 하나도 없는 날은 2월 9일, 4월 20일, 4월 26일, 6월 20일, 11월 23일의 닷새였습니다. 같은 실력이라도 두 자리 구간에서 쓰는 시간이 날마다 조금씩 달라지는 셈이라, 하루 기록이 낮게 나왔다고 실력이 줄었다고 볼 필요는 없습니다.</p>
+    <p>오늘의 도전은 날짜로 판이 정해지므로 앞날의 판도 미리 셀 수 있습니다. 2027년 1월 1일부터 12월 31일까지 365판에서 6~12번 일곱 문제 가운데 받아올림이나 받아내림이 있는 문제를 셌더니 평균 3.01개였습니다. 가장 흔한 날은 세 개인 날로 89일이었습니다.</p>
+    <p>일곱 문제 모두에 받아올림·받아내림이 걸린 날은 12월 7일 하루뿐이었습니다. 하나도 없는 날은 4월 28일, 5월 15일, 5월 31일, 6월 28일, 7월 5일, 7월 6일, 12월 4일, 12월 9일, 12월 21일의 아흐레였습니다. 같은 실력이라도 두 자리 구간에서 쓰는 시간이 날마다 조금씩 달라지는 셈이라, 하루 기록이 낮게 나왔다고 실력이 줄었다고 볼 필요는 없습니다.</p>
   </section>
 
   <section>
     <h2>30초 안에 더 푸는 습관</h2>
     <ul>
-      <li><strong>찍지 않는다.</strong> 틀리면 3초가 깎이고 정답 자리는 네 칸이 똑같이 25%입니다. 아무거나 누르면 평균 4.5초를 잃는데, 쉬운 문제 두세 개를 풀 시간입니다.</li>
-      <li><strong>곱셈은 구구단 끝자리만 외운다.</strong> 13번째 문제부터는 끝자리 하나로 언제나 정답이 갈립니다.</li>
+      <li><strong>찍지 않는다.</strong> 틀리면 3초가 깎이고 정답 자리는 네 칸이 똑같이 25%이며, 가운데 보기를 고르는 꾀도 통하지 않습니다. 아무거나 누르면 평균 4.5초를 잃는데, 쉬운 문제 두세 개를 풀 시간입니다.</li>
+      <li><strong>곱셈은 구구단 끝자리만 외운다.</strong> 한 자리 문제와 13번째부터의 구구단은 끝자리 하나로 언제나 정답이 갈립니다.</li>
       <li><strong>나눗셈은 몫이 2~9 한 자리다.</strong> 32 ÷ 4라면 「4 곱하기 몇이 32」만 떠올리면 됩니다.</li>
-      <li><strong>끝자리가 같은 보기 두 개가 보이면</strong> 그 둘은 10이나 20 차이입니다. 십의 자리만 확인하세요.</li>
+      <li><strong>보기 넷의 끝자리가 모두 같으면</strong> 10 간격 판입니다. 십의 자리만 확인하세요.</li>
     </ul>
     <p><a class="cta" href="/quick-math/">빠른 셈 하러 가기 →</a></p>
   </section>
@@ -180,16 +180,16 @@
 
   <div lang="en">
   <h2 id="en" class="en-title">Mental math faster: check the last digit first</h2>
-  <p class="updated">18 October 2026 · Hanpango · Figures come from running Quick Math's own question and wrong-answer code over 20,365 rounds (1,221,900 questions)</p>
+  <p class="updated">18 October 2026 · recounted 16 December 2026 after the options changed · Hanpango · Figures come from running Quick Math's own question and wrong-answer code over 20,365 rounds (1,221,900 questions)</p>
 
   <section>
     <h2>Which digit decides the answer</h2>
-    <p>Quick Math gives you thirty seconds of four-choice arithmetic. You never need the full answer, only enough of it to pick one option out of four. From the thirteenth question on, times-table multiplication and division are always settled by the last digit alone (100%), because the wrong options sit 1 to 8 away from the answer (never 7) and never a multiple of ten. For two-digit addition and subtraction (questions 6 to 12) the last digit settles it 34.9% of the time; otherwise a wrong option 10 or 20 away shares the last digit and the tens digit decides. Checking the last digit first takes 1.65 comparisons per question on average, against 1.78 when starting from the tens.</p>
+    <p>Quick Math gives you thirty seconds of four-choice arithmetic. You never need the full answer, only enough of it to pick one option out of four. The four options are evenly spaced numbers, and where the answer falls among them changes evenly from question to question, so picking the middle option gains nothing. Single-digit questions and the times-table questions from the thirteenth on use a spacing of 1 or 2, so all four last digits differ and the last digit alone settles it (100%). For two-digit addition and subtraction (questions 6 to 12) the last digit settles it 75.9% of the time; the rest are spaced by 10, all four options end in the same digit, and the tens digit decides. Checking the last digit first takes 1.24 comparisons per question on average, against 1.71 when starting from the tens.</p>
   </section>
 
   <section>
     <h2>Habits that add questions</h2>
-    <p>The correct answer sits in each of the four positions exactly 25.0% of the time, so there is no lucky slot, and tapping at random costs 1.5 misses or 4.5 seconds per question on average. Learn the last digits of the times tables, remember that division always gives a single-digit answer from 2 to 9, and when two options end in the same digit, look only at their tens.</p>
+    <p>The correct answer sits in each of the four positions exactly 25.0% of the time, so there is no lucky slot, and tapping at random costs 1.5 misses or 4.5 seconds per question on average. Learn the last digits of the times tables, remember that division always gives a single-digit answer from 2 to 9, and when all four options end in the same digit, look only at the tens.</p>
   </section>
   </div>
 </main>

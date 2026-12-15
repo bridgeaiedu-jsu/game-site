@@ -170,7 +170,12 @@ const MUTATIONS = {
   'm-wrong-delta-zero': {
     why: '오답 후보의 차이 목록에 0 을 넣는다 — 오답 자리에 정답이 들어가 보기에 정답이 둘이 된다',
     target: '보기 넷 중 정답은 정확히 하나',
-    apply: s => s.replace('  const deltas = mul ? [1, -1,', '  const deltas = mul ? [0, 1, -1,')
+    apply: s => s.replace('  const deltas = mul ? [1, 2] : [1, 2, 10];', '  const deltas = mul ? [0, 1, 2] : [0, 1, 2, 10];')
+  },
+  'm-answer-always-second': {
+    why: '정답을 언제나 두 번째로 작은 보기에 앉힌다 — 식을 안 보고 「두 번째로 작은 수」만 눌러도 다 맞는다(2026-12-16 이전 결함의 극단형)',
+    target: '보기 모양만으로는 맞힐 수 없다',
+    apply: s => s.replace('  let k = Math.floor(rng() * 4);', '  let k = 1; rng();')
   },
   'm-penalty-wrong-amount': {
     why: '오답 벌점을 3초가 아니라 1초로 바꾼다',
@@ -826,6 +831,34 @@ check('보기 넷 중 정답은 정확히 하나', () => {
     });
   }
   return { ok: bad.length === 0, note: bad.length ? (bad.length + '건 · ' + bad.slice(0, 3).join(' / ')) : '2,400문 전량 통과' };
+});
+
+/* ── ⑦-2 보기 모양만으로는 맞힐 수 없다(2026-12-16) ─────────────────────────
+   예전에는 오답 셋이 모두 정답에서 ±몇 떨어진 값이라 정답이 늘 보기의 가운데에 앉았다 — 식을 안 보고
+   「두 번째로 작은 보기」만 눌러도 45%, 두 자리 문제는 65% 가 보기만으로 풀렸다(찍기 25%).
+   ★이 검사는 제품 함수를 빌리지 않고 덱에서 ★보기 넷과 정답만 읽어 두 가지 꾀를 직접 대어 본다:
+   ①한 순위만 고르기(가장 작은~가장 큰, 구간별 최댓값) ②나머지 셋과 거리 합이 가장 작은 보기.
+   상한 35% — 찍기 25% 에 표본(160판 × 60문 = 9,600문, 한 자리 구간 800문)의 흔들림을 얹은 값이다. ─────────────────────────── */
+check('보기 모양만으로는 맞힐 수 없다', () => {
+  const T = { 1: { n: 0, rank: [0, 0, 0, 0], mid: 0 }, 2: { n: 0, rank: [0, 0, 0, 0], mid: 0 }, 3: { n: 0, rank: [0, 0, 0, 0], mid: 0 } };
+  for (let s = 0; s < 160; s++) {
+    const W = makeWorld({ today: new Date(2026, 0, 2 + s * 3) }); startDaily(W); must(W, 's' + s);
+    deckOf(W).forEach(q => {
+      const t = T[q.tier]; if (!t) return; t.n++;
+      const sorted = q.cells.slice().sort((x, y) => x - y);
+      t.rank[sorted.indexOf(q.ans)]++;
+      let best = 0, bd = Infinity;
+      q.cells.forEach((v, i) => { const d = q.cells.reduce((a, w) => a + Math.abs(w - v), 0); if (d < bd) { bd = d; best = i; } });
+      if (q.cells[best] === q.ans) t.mid++;
+    });
+  }
+  const CAP = 0.35, parts = [], bad = [];
+  [1, 2, 3].forEach(k => {
+    const t = T[k]; const rmax = Math.max.apply(null, t.rank) / t.n, mid = t.mid / t.n;
+    parts.push('구간' + k + ' ' + t.n + '문 · 한 순위 최대 ' + (rmax * 100).toFixed(1) + '% · 가운데 보기 ' + (mid * 100).toFixed(1) + '%');
+    if (!(t.n > 0) || rmax > CAP || mid > CAP) bad.push('구간' + k);
+  });
+  return { ok: bad.length === 0, note: (bad.length ? '★상한 35% 넘음 ' + bad.join(',') + ' · ' : '') + parts.join(' / ') };
 });
 
 /* ── ⑧ 오답 벌점은 정확히 3초 ─────────────────────────────────────────── */
