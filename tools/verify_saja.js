@@ -307,6 +307,18 @@ function run(htmlPath){
   const sc = S.scoreOf([true, false, true, true, false, false, false, false, false, false]);
   ok('점수는 맞힌 개수이고 감점이 없다', sc === 3, `scoreOf=${sc}`);
   ok('0점이 바닥이다', S.scoreOf(new Array(10).fill(false)) === 0);
+
+  /* ⑩ 바퀴마다 방향이 바뀐다 — 2026-12-19 부터 네 바퀴(52일) 안에 모든 성어가 세 방향을 지난다.
+     ★왜: 한 바퀴 13일 × 고정 유형 차례라 성어마다 방향이 하나로 굳어 있었다(2027년 130개 전부). */
+  const dayStr = (t) => new Date(t).toISOString().slice(0, 10);
+  const dirs = new Map(); const T0 = Date.UTC(2026, 11, 19);
+  for (let d = 0; d < 52; d++) for (const q of S.roundFor(dayStr(T0 + d * 86400000))){
+    if (!dirs.has(q.id)) dirs.set(q.id, new Set()); dirs.get(q.id).add(q.type); }
+  const stuck = [...dirs].filter(([, s]) => s.size < 3).map(([id]) => id);
+  ok('네 바퀴 안에 모든 성어가 세 방향으로 나온다', dirs.size === 130 && !stuck.length, `성어 ${dirs.size} · 덜 나온 것 ${stuck.length}`);
+  /* 지난 날짜는 얼린다 — 12-18 과 그 13일 전은 같은 성어가 같은 자리에 있다(첫 에폭엔 turn 이 없다). */
+  const dayIds = (k) => S.roundFor(k).map(q => q.id).join();
+  ok('지난 날짜의 판은 바뀌지 않는다', dayIds("2026-12-18") === dayIds("2026-12-05") && dayIds("2026-12-19") !== dayIds("2026-12-06"));
 }
 
 /* ───────────────────────── 자기시험(탐지력) ───────────────────────── */
@@ -328,6 +340,12 @@ const MUTATIONS = [
   { name: 'dup-in-round', why: '한 판에 같은 성어가 두 번 나오게 한다',
     catches: '한 판에 같은 성어가 두 번 나오지 않는다',
     apply: s => s.replace('const idxs = dailyIndices(key);', 'const idxs = dailyIndices(key); idxs[1] = idxs[0];') },
+  { name: 'no-turn', why: '바퀴마다 자리를 미는 값을 0 으로 만든다',
+    catches: '네 바퀴 안에 모든 성어가 세 방향으로 나온다',
+    apply: s => s.replace('cycle:130, turn:3}', 'cycle:130, turn:0}') },
+  { name: 'turn-past', why: '첫 에폭에도 turn 을 넣어 지난 날짜를 바꾼다',
+    catches: '지난 날짜의 판은 바뀌지 않는다',
+    apply: s => s.replace('{fromDay:0, cycle:130}', '{fromDay:0, cycle:130, turn:3}') },
   { name: 'two-answers', why: '보기 넷 가운데 정답을 둘로 만든다',
     catches: '보기는 넷이고 서로 다르며 정답이 정확히 하나다',
     apply: s => s.replace('return { t: src[p], ok: p === 0 };', 'return { t: src[p], ok: p === 0 || p === 1 };') },
