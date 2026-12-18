@@ -6,11 +6,11 @@
 <meta name="naver-site-verification" content="15647470492d71996663997e5087b0e3908fb3c3" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한붓그리기 원리 — 홀수점이 0개나 2개면 그릴 수 있고, 칸 잇기는 체스판 색으로 본다 | One-Stroke Drawing: the Odd-Point Rule and the Checkerboard Rule — 한판고</title>
-<meta name="description" content="한붓그리기가 되는지 안 되는지는 선이 홀수 개 모이는 점의 수로 바로 알 수 있습니다. 칸을 잇는 한붓 퍼즐은 체스판 색으로 봅니다. 한판고 한붓 배달 10년치 3,650판을 게임 코드로 돌려 확인한 규칙과 요령입니다.">
+<meta name="description" content="한붓그리기가 되는지 안 되는지는 선이 홀수 개 모이는 점의 수로 바로 알 수 있습니다. 칸을 잇는 한붓 퍼즐은 체스판 색으로 봅니다. 한판고 한붓 배달 10년치 3,650판과 2027년 365판을 게임 코드로 돌려 확인한 규칙과 요령입니다.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="한붓그리기 원리 — 홀수점이 0개나 2개면 그릴 수 있고, 칸 잇기는 체스판 색으로 본다 | One-Stroke Drawing: the Odd-Point Rule and the Checkerboard Rule — 한판고">
-<meta property="og:description" content="한붓그리기가 되는지 안 되는지는 선이 홀수 개 모이는 점의 수로 바로 알 수 있습니다. 칸을 잇는 한붓 퍼즐은 체스판 색으로 봅니다. 한판고 한붓 배달 10년치 3,650판을 게임 코드로 돌려 확인한 규칙과 요령입니다.">
+<meta property="og:description" content="한붓그리기가 되는지 안 되는지는 선이 홀수 개 모이는 점의 수로 바로 알 수 있습니다. 칸을 잇는 한붓 퍼즐은 체스판 색으로 봅니다. 한판고 한붓 배달 10년치 3,650판과 2027년 365판을 게임 코드로 돌려 확인한 규칙과 요령입니다.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hanpango.com/read/one-stroke-drawing/">
 <meta property="og:image" content="https://hanpango.com/og-home.webp">
@@ -90,7 +90,7 @@
 
 <main>
   <div class="langbar"><a href="#en">English ↓</a><a href="/hanbut/">한붓 배달 하러 가기</a><a href="/">게임 목록</a></div>
-  <p class="updated">2026년 10월 16일 · 한판고 · 한붓 배달 수치는 게임에 들어 있는 판 만들기 코드를 그대로 돌려, 2026년 8월 23일부터 10년치 오늘의 판 3,650개를 만들고 센 값입니다</p>
+  <p class="updated">2026년 10월 16일, 12월 19일 보강 · 한판고 · 한붓 배달 수치는 게임에 들어 있는 판 만들기 코드를 그대로 돌려, 2026년 8월 23일부터 10년치 오늘의 판 3,650개를 만들고 센 값이고, 고르는 법 비교는 2027년 365판에서 가능한 걸음을 빠짐없이 따진 값입니다</p>
 
   <section>
     <h2>결론부터 — 세어 보면 그려 보기 전에 안다</h2>
@@ -105,11 +105,17 @@
       <thead><tr><th>그림</th><th>홀수점</th><th>결과</th></tr></thead>
       <tbody>
         <tr><td>원, 사각형, 별 모양</td><td>0개</td><td>어디서 시작해도 됨, 제자리로 돌아옴</td></tr>
+        <tr><td>날 일(日) 자 — 네모 두 칸</td><td>2개</td><td>가운데 줄의 양 끝 중 하나에서 시작</td></tr>
+        <tr><td>오각형 안에 별을 그려 넣은 그림</td><td>0개</td><td>어디서 시작해도 됨</td></tr>
         <tr><td>대각선 두 줄을 그은 사각형 위에 지붕을 얹은 집</td><td>2개</td><td>아래 두 모서리 중 하나에서 시작</td></tr>
+        <tr><td>대각선 두 줄을 그은 사각형(지붕 없음)</td><td>4개</td><td>한 획으로는 안 됨, 두 획</td></tr>
+        <tr><td>밭 전(田) 자 — 네모 네 칸</td><td>4개</td><td>한 획으로는 안 됨, 두 획</td></tr>
+        <tr><td>3×3 바둑판 — 네모 아홉 칸</td><td>8개</td><td>네 획</td></tr>
         <tr><td>쾨니히스베르크 다리 일곱 개</td><td>4개</td><td>그릴 수 없음</td></tr>
       </tbody>
     </table>
     <p>홀수점이 2개일 때는 <strong>반드시 홀수점 하나에서 시작해 다른 홀수점에서 끝나야</strong> 합니다. 지붕 있는 집을 지붕 꼭대기에서 시작하면 아무리 해도 안 되는 이유가 여기 있습니다. 홀수점이 4개면 펜을 한 번 떼고 두 획으로, 6개면 세 획으로 그려야 합니다. 홀수점 수를 둘로 나눈 값이 필요한 획 수입니다. 1736년 수학자 오일러가 쾨니히스베르크 다리 문제를 이 방법으로 풀었습니다.</p>
+    <p>표에서 재미있는 짝은 대각선을 그은 사각형입니다. 지붕이 없을 때는 네 모서리 모두 선이 3개씩 모여 안 되는 그림인데, 위쪽 두 모서리에 지붕 선을 하나씩 얹으면 그 둘이 4개가 되어 홀수점이 아래 두 곳만 남습니다. <strong>선을 더 그렸는데 오히려 그릴 수 있게 되는</strong> 경우입니다. 안 되는 그림을 만났을 때 홀수점 둘을 잇는 선 하나를 더하면 홀수점이 두 개씩 줄어든다고 기억하면 됩니다. 표의 그림들은 시작점마다 모든 순서를 컴퓨터로 시도해, 한 획으로 되는지와 어디서 시작해야 하는지를 다시 확인했습니다.</p>
   </section>
 
   <section>
@@ -120,6 +126,7 @@
       <li><strong>그래서 「최단보다 한 칸 더」는 나올 수 없습니다.</strong> 어떤 길로 가든 걸음 수의 홀짝은 같으므로, 최단 대비 추가 칸수는 0, 2, 4처럼 늘 짝수입니다. 결과가 「추가 2칸」이었다면 한 번만 덜 돌아가면 최단이라는 뜻입니다.</li>
       <li><strong>막힌 판을 미리 알아봅니다.</strong> 남은 칸을 모두 지나야 하는 퍼즐이라면, 남은 두 색의 칸 수가 둘 이상 차이 날 때 그 판은 어떻게 해도 끝나지 않습니다. 두 색을 번갈아 밟으니 한 색이 둘 이상 남을 수 없기 때문입니다.</li>
     </ul>
+    <p>벽이 없는 5×5 판 25칸을 한 번씩 모두 지나는 놀이로 이 규칙을 확인해 볼 수 있습니다. 체스판처럼 칠하면 모서리 색이 13칸, 다른 색이 12칸입니다. 25칸을 번갈아 밟으려면 많은 색에서 시작해 많은 색에서 끝나야 하므로, <strong>모서리와 색이 다른 12칸에서는 절대로 완성되지 않습니다.</strong> 모든 길을 세어 보면 실제로 그 12칸에서는 0가지이고, 나머지는 모서리에서 824가지, 가장자리 한가운데 칸에서 496가지, 정중앙에서 456가지입니다. 종이에 5×5 칸을 그려 친구에게 모서리 바로 옆 칸에서 시작해 보라고 하면, 아무리 잘하는 사람도 풀 수 없는 문제가 됩니다.</p>
   </section>
 
   <section>
@@ -139,6 +146,43 @@
   </section>
 
   <section>
+    <h2>실제 판으로 보기 — 가까운 배달부터 가면 막히는 날</h2>
+    <p>2026년 9월 3일에 열렸던 오늘의 배달 12번 판입니다. 숫자는 최단 11칸으로 끝내는 길을 밟는 순서대로 적은 것입니다.</p>
+    <table>
+      <tbody>
+        <tr><td style="text-align:center;border:1px solid var(--line);width:20%;"></td><td style="text-align:center;border:1px solid var(--line);width:20%;background:var(--panel2);color:var(--muted-2)">벽</td><td style="text-align:center;border:1px solid var(--line);width:20%;background:var(--panel2);color:var(--muted-2)">벽</td><td style="text-align:center;border:1px solid var(--line);width:20%;"></td><td style="text-align:center;border:1px solid var(--line);width:20%;"></td></tr>
+        <tr><td style="text-align:center;border:1px solid var(--line);width:20%;">②</td><td style="text-align:center;border:1px solid var(--line);width:20%;">③</td><td style="text-align:center;border:1px solid var(--line);width:20%;">④</td><td style="text-align:center;border:1px solid var(--line);width:20%;"></td><td style="text-align:center;border:1px solid var(--line);width:20%;background:var(--panel2);color:var(--muted-2)">벽</td></tr>
+        <tr><td style="text-align:center;border:1px solid var(--line);width:20%;">① 출발</td><td style="text-align:center;border:1px solid var(--line);width:20%;background:var(--panel2);color:var(--muted-2)">벽</td><td style="text-align:center;border:1px solid var(--line);width:20%;">⑤</td><td style="text-align:center;border:1px solid var(--line);width:20%;">⑫ 출구</td><td style="text-align:center;border:1px solid var(--line);width:20%;"></td></tr>
+        <tr><td style="text-align:center;border:1px solid var(--line);width:20%;background:var(--panel2);color:var(--muted-2)">벽</td><td style="text-align:center;border:1px solid var(--line);width:20%;">⑦</td><td style="text-align:center;border:1px solid var(--line);width:20%;">⑥</td><td style="text-align:center;border:1px solid var(--line);width:20%;">⑪</td><td style="text-align:center;border:1px solid var(--line);width:20%;"></td></tr>
+        <tr><td style="text-align:center;border:1px solid var(--line);width:20%;"></td><td style="text-align:center;border:1px solid var(--line);width:20%;">⑧ 배달</td><td style="text-align:center;border:1px solid var(--line);width:20%;">⑨ 배달</td><td style="text-align:center;border:1px solid var(--line);width:20%;">⑩</td><td style="text-align:center;border:1px solid var(--line);width:20%;"></td></tr>
+      </tbody>
+    </table>
+    <p>출발에서 ⑥까지는 벽 때문에 거의 외길입니다. 갈림은 ⑥에서 생깁니다. 바로 아래 ⑨ 자리에 배달 지점이 붙어 있으니 손이 먼저 그리로 갑니다. 그런데 그 칸을 지나 왼쪽 배달 지점 ⑧로 가면, 거기서 이어지는 칸은 위와 왼쪽뿐이고 두 쪽 모두 한 칸 뒤가 벽이거나 이미 지난 칸입니다. 출구로 돌아갈 길이 없습니다. <strong>한 칸 떨어진 배달을 두고 두 칸 돌아 먼 배달부터</strong> 들러야 마지막에 출구 쪽으로 나오게 됩니다. 막다른 구석에 있는 배달을 먼저, 출구로 가는 길목에 있는 배달을 나중에 두면 이런 판이 풀립니다.</p>
+  </section>
+
+  <section>
+    <h2>어떤 요령이 얼마나 통할까 — 2027년 365판으로 비교</h2>
+    <p>요령이 정말 도움이 되는지 보려고, 2027년 오늘의 배달 365판에서 되돌리기 없이 한 번에 끝낼 확률을 구했습니다. 갈 수 있는 칸이 여럿이면 똑같은 확률로 고른다고 놓고, 가능한 걸음을 빠짐없이 따졌습니다.</p>
+    <table>
+      <thead><tr><th>고르는 법</th><th>한 번에 완주</th><th>최단으로 완주</th></tr></thead>
+      <tbody>
+        <tr><td>아무 칸이나</td><td>7.4%</td><td>2.1%</td></tr>
+        <tr><td>출구만 마지막까지 아껴 둠</td><td>9.6%</td><td>2.6%</td></tr>
+        <tr><td>남은 배달·출구가 끊기는 칸은 피함</td><td>39.7%</td><td>10.1%</td></tr>
+        <tr><td>위에 더해, 남은 배달에 드나들 칸이 둘 남는지 확인</td><td>53.1%</td><td>13.2%</td></tr>
+        <tr><td>가장 가까운 배달부터 곧장, 마지막에 출구로</td><td>66.6%</td><td>60.9%</td></tr>
+        <tr><td>가장 먼 배달부터 곧장, 마지막에 출구로</td><td>43.6%</td><td>36.4%</td></tr>
+      </tbody>
+    </table>
+    <p>오른쪽 열은 전체 시도 가운데 최단 칸수로 끝난 비율입니다. 읽을 만한 대목이 셋 있습니다.</p>
+    <ul>
+      <li><strong>판이 끊기는지만 봐도 다섯 배 넘게 달라집니다.</strong> 출구를 아끼는 것만으로는 7.4%가 9.6%가 될 뿐이지만, 한 걸음 놓기 전에 남은 곳들이 아직 이어져 있는지 보면 39.7%가 됩니다.</li>
+      <li><strong>가까운 배달부터는 좋은 첫 시도이지만 정답은 아닙니다.</strong> 365일 가운데 185일은 이 방법만으로 항상 완주하지만, 57일은 이 방법으로는 어떻게 가도 막힙니다. 막히면 조금씩 고치기보다 배달 순서를 통째로 바꿔 보는 편이 빠릅니다.</li>
+      <li><strong>첫걸음에서 이미 끝나는 판이 있습니다.</strong> 365판의 첫걸음 후보 968개 가운데 248개(25.6%)는 밟는 순간 완주할 길이 사라집니다. 그런 첫걸음이 하나라도 섞인 날이 165일입니다. 중간에서 계속 막히면 되돌리기를 출발 칸까지 해서 다른 쪽으로 나가 보세요.</li>
+    </ul>
+  </section>
+
+  <section>
     <h2>한붓 퍼즐을 빨리 푸는 습관</h2>
     <ul>
       <li><strong>그리기 전에 센다.</strong> 선을 잇는 그림이면 홀수점부터, 칸을 잇는 판이면 출발과 출구의 색부터 봅니다.</li>
@@ -153,7 +197,7 @@
 
   <div lang="en">
   <h2 id="en" class="en-title">One-stroke drawing: the odd-point rule and the checkerboard rule</h2>
-  <p class="updated">16 October 2026 · Hanpango · One-Stroke Delivery figures come from running the game's own board generator for ten years of daily boards (3,650 boards from 23 August 2026)</p>
+  <p class="updated">16 October 2026, expanded 19 December 2026 · Hanpango · One-Stroke Delivery figures come from running the game's own board generator for ten years of daily boards (3,650 boards from 23 August 2026)</p>
 
   <section>
     <h2>Count the odd points before you draw</h2>
@@ -163,6 +207,12 @@
   <section>
     <h2>Cell puzzles: colour the board like a chessboard</h2>
     <p>In One-Stroke Delivery you link cells, not lines. Each step changes colour, so if the start and exit share a colour every route has an even length, otherwise an odd one. That held for all 3,650 boards (54.4% had start and exit on the same colour), and it means your extra moves over the shortest route are always 0, 2, 4 and so on, never 1. Shortest routes ran from 8 to 13 cells (average 9.27); 60.8% of boards had a delivery point with only two open neighbours, which fixes a piece of the route for free, and only 24.1% had a single shortest route. Count first, fill the forced cells, never split the board in two, and step on the exit last.</p>
+    <p>An empty 5×5 grid shows the same idea: 13 cells share the corner colour and 12 do not, so a walk through all 25 cells can never begin on one of those 12. Counting every route gives 824 from each corner, 456 from the centre and none from those twelve.</p>
+  </section>
+
+  <section>
+    <h2>Which habit helps most? All 365 boards of 2027</h2>
+    <p>We worked out the exact chance of finishing without an undo when every allowed step is equally likely. Stepping anywhere finishes 7.4% of the time; saving the exit for last, 9.6%; refusing any step that cuts off a remaining delivery or the exit, 39.7%; also checking that each remaining delivery keeps two open sides, 53.1%. Heading straight for the nearest delivery each time finishes 66.6%, and 60.9% by a shortest route, against 43.6% for farthest first. Nearest first is still no guarantee: it always works on 185 days and never works on 57. When it fails, change the whole delivery order rather than patching the end. And look hard at the first step: of 968 possible first steps, 248 (25.6%) already make the board impossible.</p>
   </section>
   </div>
 </main>
