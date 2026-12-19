@@ -385,6 +385,11 @@
       "kind": "검증기(출제 결정론·유형 비율·보기 계약·은행 무결성)"
     },
     {
+      "file": "tools/verify_nonsense.js",
+      "game": "nonsense",
+      "kind": "검증기(은행 무결성·지난 판 동결·은행 전체 출제·묶음 되풀이 0·문제 간격·보기 계약)"
+    },
+    {
       "file": "tools/verify_hanbut.js",
       "game": "hanbut",
       "kind": "검증기(판 결정론·해답 존재·최단 대조·걸음 규칙·되돌리기)"
