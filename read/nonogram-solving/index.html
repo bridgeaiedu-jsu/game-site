@@ -90,7 +90,7 @@
 
 <main>
   <div class="langbar"><a href="#en">English ↓</a><a href="/nonogram/">노노그램 하러 가기</a><a href="/">게임 목록</a></div>
-  <p class="updated">2026년 10월 12일 · 한판고 · 역사는 출처를 밝혔고, 줄마다 확정되는 칸 수와 난이도별 통계는 한판고 노노그램의 판 생성·추론 코드를 그대로 돌려 센 값입니다(난이도마다 300판, 오늘의 도전은 2026년 8월 23일~10월 12일 51일치)</p>
+  <p class="updated">2026년 10월 12일 · 12월 21일 보강 · 한판고 · 역사는 출처를 밝혔고, 줄마다 확정되는 칸 수와 난이도별 통계는 한판고 노노그램의 판 생성·추론 코드를 그대로 돌려 센 값입니다(난이도마다 300판, 오늘의 도전은 2026년 8월 23일~10월 12일 51일치, 보강한 절은 2027년 365일치와 난이도마다 300판)</p>
 
   <section>
     <h2>결론부터 — 찍지 말고 「겹치는 칸」부터 칠한다</h2>
@@ -142,6 +142,48 @@
   </section>
 
   <section>
+    <h2>✕를 안 적으면 365판 가운데 12판만 끝난다</h2>
+    <p>「빈칸 표시는 귀찮으니 칠할 칸만 찾겠다」고 하면 어떻게 될까요. 2027년 오늘의 도전 365판을 같은 추론 코드로 풀되, 빈칸으로 밝혀진 칸은 적지 않고 칠할 칸만 적게 해 보았습니다.</p>
+    <table>
+      <thead><tr><th>10×10</th><th>✕도 적을 때</th><th>칠할 칸만 적을 때 끝까지 칠한 판</th><th>멈췄을 때 칠해 둔 비율</th></tr></thead>
+      <tbody>
+        <tr><td>오늘의 도전 365판</td><td>365판 모두 완성</td><td>12판</td><td>평균 79%</td></tr>
+        <tr><td>쉬움 300판</td><td>300판 모두 완성</td><td>43판</td><td>평균 91%</td></tr>
+        <tr><td>어려움 300판</td><td>300판 모두 완성</td><td>0판</td><td>평균 46%</td></tr>
+      </tbody>
+    </table>
+    <p>쉬움에서는 ✕ 없이도 거의 다 칠하게 되니 습관이 들지 않습니다. 그러다 어려움에 가면 절반도 못 가서 막힙니다. 찍고 싶어지는 순간이 오면 새 줄을 찾기 전에 <strong>이미 빈칸으로 정해진 자리를 ✕로 적었는지</strong>부터 보세요.</p>
+  </section>
+
+  <section>
+    <h2>어느 줄부터 볼까 — 여유 2까지만 먼저</h2>
+    <p>같은 365판의 가로·세로 7,300줄을 여유별로 나누어, 빈 판에서 그 줄 하나만 보고 정해지는 칸을 셌습니다.</p>
+    <table>
+      <thead><tr><th>줄의 여유</th><th>한 판에 몇 줄</th><th>한 줄에서 바로 정해지는 칸</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>3.2줄</td><td>10칸 전부</td></tr>
+        <tr><td>1</td><td>3.3줄</td><td>평균 3.8칸</td></tr>
+        <tr><td>2</td><td>4.3줄</td><td>평균 1.9칸</td></tr>
+        <tr><td>3~4</td><td>5.8줄</td><td>평균 0.3칸</td></tr>
+        <tr><td>5 이상</td><td>3.3줄</td><td>0칸</td></tr>
+      </tbody>
+    </table>
+    <p>여유 3부터는 처음에 봐도 얻는 것이 거의 없습니다. 스무 줄을 차례로 다 훑지 말고 여유 0·1·2인 줄 열한 줄쯤만 먼저 칠한 뒤, 거기서 나온 칸을 가로지르는 줄로 넘어가는 편이 빠릅니다.</p>
+  </section>
+
+  <section>
+    <h2>한판고 판에서만 통하는 지름길 — 좌우 대칭</h2>
+    <p>한판고 노노그램은 그림처럼 보이도록 왼쪽 절반을 만들고 거울처럼 뒤집어 오른쪽을 채웁니다. 자유 모드도 오늘의 도전도 모두 그렇습니다. 그래서 가로줄 숫자는 앞에서 읽으나 뒤에서 읽으나 같고, 여기서 세 가지가 따라 나옵니다.</p>
+    <ul>
+      <li><strong>숫자가 하나뿐인 가로줄은 한가운데입니다.</strong> 「6」은 보통 2칸만 정해지지만, 대칭이면 왼쪽 2칸을 비우고 가운데 6칸을 칠하는 한 가지뿐입니다.</li>
+      <li><strong>숫자가 홀수 개면 가운데 두 칸은 칠, 짝수 개면 빈칸입니다.</strong> 365판의 가로줄 3,650개에서 예외가 하나도 없었습니다.</li>
+      <li><strong>세로줄은 왼쪽 다섯 개만 풀면 됩니다.</strong> 오른쪽 다섯 개는 거울에 비친 같은 줄입니다.</li>
+    </ul>
+    <p>효과는 큽니다. 빈 판에서 가로줄만 한 번 훑을 때 정해지는 칸이 평균 30칸에서 66칸으로 늘고, 열 줄 가운데 4~5줄은 숫자만 보고 줄 전체가 나옵니다. 판을 끝내는 데 드는 훑기도 오늘의 도전은 3.5번에서 2.8번으로, 어려움은 5.5번에서 3.5번으로 줄었습니다.</p>
+    <p>지난 12월 20일 판으로 해 보겠습니다. 가로줄 숫자는 위에서부터 「2 2」「2 4 2」「1 2 1」「1 2 2 1」「6」「10」「2 2」「1 1」「1 2 2 1」「4 4」였습니다. 대칭을 쓰면 2·4·5·6·9·10째 줄, 모두 여섯 줄이 세로줄을 한 번도 보지 않고 끝납니다. 남은 네 줄도 놓을 자리가 서너 가지로 줄어듭니다. 다른 사이트의 노노그램은 대칭이 아닌 판이 많으니, 거기서는 앞의 기본기로 푸세요.</p>
+  </section>
+
+  <section>
     <h2>누가 만들었나 — 그리고 왜 찍기 없는 판이 귀한가</h2>
     <p>이 퍼즐은 일본의 그래픽 편집자 이시다 논이 1987년 도쿄의 한 그림 대회에서 우승한 것을 계기로 떠올려 1988년 「창문 그림 퍼즐(Window Art Puzzles)」이라는 이름으로 처음 발표했고, 퍼즐 작가 니시오 데쓰야도 비슷한 시기에 따로 같은 퍼즐을 냈습니다. 「노노그램」이라는 이름은 영국의 퍼즐 수집가 제임스 달게티가 이시다의 이름 「논」과 다이어그램의 「그램」을 붙여 만들었고, 1990년부터 영국 선데이 텔레그래프에 실렸습니다(<a href="https://www.puzzlemuseum.com/griddler/gridhist.htm" rel="noopener">The Puzzle Museum</a>, <a href="https://en.wikipedia.org/wiki/Nonogram" rel="noopener">Wikipedia</a>). 한국에서는 네모로직, 네모네모 로직으로 더 많이 불립니다.</p>
     <p>아무 그림이나 숫자로 바꾸면 답이 여러 개이거나, 찍지 않고는 못 푸는 판이 쉽게 나옵니다. 노노그램에 답이 있는지 가리는 문제는 컴퓨터로도 어려운 부류(NP-완전)로 알려져 있습니다(Ueda·Nagao 1996). 한판고는 그래서 줄 추론만으로 끝까지 풀리는 판만 내고, 다른 방법으로 답이 정확히 하나인지 한 번 더 셉니다.</p>
@@ -152,7 +194,7 @@
 
   <div lang="en">
   <h2 id="en" class="en-title">How to solve a nonogram</h2>
-  <p class="updated">12 October 2026 · Hanpango · history is cited; per-line counts and difficulty statistics come from running Hanpango Nonogram's own generator and line solver (300 boards per level, plus the 51 daily boards from 23 August to 12 October 2026)</p>
+  <p class="updated">12 October 2026, expanded 21 December 2026 · Hanpango · history is cited; per-line counts and difficulty statistics come from running Hanpango Nonogram's own generator and line solver (300 boards per level, plus the 51 daily boards from 23 August to 12 October 2026)</p>
 
   <section>
     <h2>Start with the overlap</h2>
@@ -163,6 +205,11 @@
     <h2>What the numbers say</h2>
     <p>On 10×10 boards the first row-and-column overlap pass fixes 62% of cells on easy, 44% on normal and only 19% on hard, which needs 5 to 11 passes (average 5.7, counting the final pass that finds nothing new). The daily board is 10×10 normal; 30 of its first 51 days finished in 3 passes. Nonograms were devised by Non Ishida in 1987 and independently by Tetsuya Nishio; James Dalgety coined the name, and The Sunday Telegraph has run them since 1990 (<a href="https://www.puzzlemuseum.com/griddler/gridhist.htm" rel="noopener">The Puzzle Museum</a>). Deciding whether a nonogram has a solution is NP-complete (Ueda and Nagao, 1996).</p>
   </section>
+  <section>
+    <h2>Mark the blanks, pick tight lines, use the mirror</h2>
+    <p>We re-solved all 365 daily boards of 2027 while recording only filled cells and never the blanks: just 12 boards could be completed, and the rest stalled with 79% of the picture on average (on hard, 0 of 300, stalling at 46%). Lines with slack 0, 1 and 2 give 10, 3.8 and 1.9 cells at first sight; from slack 3 up they give almost nothing, so skip them at the start. Every Hanpango board is also left-right symmetric: a row with a single clue is centred, a row with an odd number of clues has its two middle cells filled, and an even number leaves them blank, with no exception in 3,650 rows. Using the mirror, the first look at the rows settles 66 cells instead of 30, and hard boards finish in 3.5 passes instead of 5.5. Other sites often use asymmetric boards, so keep the basic method there.</p>
+  </section>
+
   </div>
 </main>
 
