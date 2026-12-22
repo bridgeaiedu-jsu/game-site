@@ -6,11 +6,11 @@
 <meta name="naver-site-verification" content="15647470492d71996663997e5087b0e3908fb3c3" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>10초 맞추기 잘하는 법 — 오차를 줄이는 세기 방식과 정확도 계산 | How to Win the 10-Second Game — 한판고</title>
-<meta name="description" content="10초 맞추기는 손이 아니라 속으로 세는 박자가 오차를 만듭니다. 목표별 정확도 99%·95% 구간, 세면 왜 더 고르게 맞는지(Hinton·Rao 2004), 박자를 고정하는 법, 오늘의 도전 목표 50일치 분포까지 한판고 10초 감각 코드로 계산했습니다.">
+<meta name="description" content="10초 맞추기는 손이 아니라 속으로 세는 박자가 오차를 만듭니다. 목표별 정확도 99%·95% 구간, 세면 왜 더 고르게 맞는지(Hinton·Rao 2004), 박자를 고정하는 법, 박자가 틀린 사람과 손이 흔들리는 사람의 차이, 2027년 365일의 도전 목표까지 한판고 10초 감각 코드로 계산했습니다.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="10초 맞추기 잘하는 법 — 오차를 줄이는 세기 방식과 정확도 계산 | How to Win the 10-Second Game — 한판고">
-<meta property="og:description" content="10초 맞추기는 손이 아니라 속으로 세는 박자가 오차를 만듭니다. 목표별 정확도 99%·95% 구간, 세면 왜 더 고르게 맞는지(Hinton·Rao 2004), 박자를 고정하는 법, 오늘의 도전 목표 50일치 분포까지 한판고 10초 감각 코드로 계산했습니다.">
+<meta property="og:description" content="10초 맞추기는 손이 아니라 속으로 세는 박자가 오차를 만듭니다. 목표별 정확도 99%·95% 구간, 세면 왜 더 고르게 맞는지(Hinton·Rao 2004), 박자를 고정하는 법, 박자가 틀린 사람과 손이 흔들리는 사람의 차이, 2027년 365일의 도전 목표까지 한판고 10초 감각 코드로 계산했습니다.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hanpango.com/read/ten-second-timing/">
 <meta property="og:image" content="https://hanpango.com/og-home.webp">
@@ -90,7 +90,7 @@
 
 <main>
   <div class="langbar"><a href="#en">English ↓</a><a href="/tensec/">10초 감각 하러 가기</a><a href="/">게임 목록</a></div>
-  <p class="updated">2026년 10월 11일 · 한판고 · 바깥 연구는 출처를 밝혔고, 정확도 구간과 오늘의 도전 목표는 10초 감각 게임의 판정·출제 코드를 그대로 돌려 센 값입니다(2026년 8월 23일~10월 11일, 50일)</p>
+  <p class="updated">2026년 10월 11일 처음 씀 · 2026년 12월 23일 보강(박자와 흔들림 비교, 2027년 365일 목표) · 한판고 · 바깥 연구는 출처를 밝혔고, 정확도 구간과 오늘의 도전 목표는 10초 감각 게임의 판정·출제 코드를 그대로 돌려 센 값입니다</p>
 
   <section>
     <h2>결론부터 — 오차는 「얼마나 빨리 세나」에서 나온다</h2>
@@ -112,6 +112,23 @@
     </table>
     <p>결과 화면에서 평균 정확도가 95% 이상이면 좋은 소리가, 그보다 낮으면 아쉬운 소리가 납니다. 목표의 두 배 넘게 지나서 누르면 정확도는 0%에서 멈춥니다. 오차는 소수 둘째 자리까지 보여 주므로, 0.005초보다 작게 빗나가면 화면에는 0.00초로 나옵니다.</p>
     <p>표를 거꾸로 읽으면 연습 순서가 보입니다. 세는 박자가 일정하게 5% 어긋난 사람은 3초에서도 15초에서도 정확도가 똑같이 95%입니다. 박자 자체가 틀렸다면 목표를 바꿔도 정확도는 그대로라는 뜻입니다. 반대로 짧은 목표에서만 정확도가 유난히 낮다면 박자보다 <strong>시작과 끝을 누르는 손의 흔들림</strong>을 의심해 볼 만합니다. 3초에서는 그 0.1초가 3.3%p나 되기 때문입니다.</p>
+  </section>
+
+  <section>
+    <h2>박자가 틀린 사람과 손이 흔들리는 사람은 결과가 다르다</h2>
+    <p>같은 「평균 95%대」라도 까닭이 다르면 고칠 곳이 다릅니다. 게임의 정확도 식에 가상의 사람 넷을 넣고 목표마다 20만 판씩 시켜 보았습니다. 1초를 한 번 셀 때마다 그 길이가 조금씩 흔들린다고 두고, 흔들림의 크기(표준편차)와 박자 자체의 치우침만 바꾼 계산입니다. 실제 이용자의 기록이 아닙니다.</p>
+    <table>
+      <thead><tr><th>가상의 사람</th><th>3초</th><th>7초</th><th>10초</th><th>15초</th></tr></thead>
+      <tbody>
+        <tr><td>박자 정확 · 한 박 흔들림 5%</td><td>97.7%</td><td>98.5%</td><td>98.7%</td><td>99.0%</td></tr>
+        <tr><td>박자 정확 · 한 박 흔들림 10%</td><td>95.4%</td><td>97.0%</td><td>97.5%</td><td>97.9%</td></tr>
+        <tr><td>2% 느린 박자 · 한 박 흔들림 5%</td><td>97.2%</td><td>97.7%</td><td>97.8%</td><td>97.9%</td></tr>
+        <tr><td>5% 빠른 박자 · 한 박 흔들림 5%</td><td>94.9%</td><td>95.0%</td><td>95.0%</td><td>95.0%</td></tr>
+      </tbody>
+    </table>
+    <p>박자가 맞는 사람은 <strong>목표가 길수록 정확도가 올라갑니다</strong>. 빨리 센 한 박과 늦게 센 한 박이 서로 지워지기 때문입니다. 박자가 치우친 사람은 네 칸이 거의 똑같습니다. 치우침은 지워지지 않고 그대로 쌓이기 때문입니다.</p>
+    <p>정확도 99% 이상이 나온 판만 세면 차이가 더 벌어집니다. 박자가 맞고 흔들림이 5%인 사람은 10초에서 47.2%, 15초에서 56.1%가 99%를 넘었습니다. 흔들림은 같은데 박자만 5% 빠른 사람은 10초에서 0.6%, 15초에서 0.1%였습니다. 연습을 많이 해도 99%가 도무지 안 나온다면, 손보다 박자의 길이부터 의심할 일입니다.</p>
+    <p>내가 어느 쪽인지는 자유 모드에서 <strong>3초 다섯 판, 15초 다섯 판</strong>이면 가늠할 수 있습니다. 15초의 정확도가 뚜렷이 높으면 박자는 맞는 편이니 3초에서 누르는 순간을 다듬으면 됩니다. 두 목표의 정확도가 비슷하고 늘 「빨랐습니다」만 나온다면 한 박을 조금 길게 잡으세요.</p>
   </section>
 
   <section>
@@ -143,6 +160,19 @@
       </tbody>
     </table>
     <p>하루 세 판에 재는 시간은 합쳐서 평균 26.2초입니다. 기록은 세 판의 <strong>평균 오차(초)</strong>라는 점을 알아 두면 좋습니다. 박자가 5% 어긋난 사람이라도 3·7·10초가 나온 날은 평균 오차가 0.33초, 7·10·15초가 나온 날은 0.53초입니다. 실력이 같아도 목표가 긴 날은 오차 숫자가 커지니, 날짜가 다른 기록끼리 견줄 때는 <strong>정확도(%)</strong>를 보는 편이 공정합니다. 같은 날 친구와 견줄 때는 목표가 같으니 오차를 그대로 비교하면 됩니다.</p>
+    <h3>2027년 365일을 미리 돌려 보면</h3>
+    <p>같은 코드로 2027년 1월 1일부터 12월 31일까지 돌려 보았습니다. 스물네 가지 순서가 한 해 동안 모두 나오지만 고르지는 않습니다. 가장 잦은 순서는 15→10→3초로 26일, 가장 드문 순서는 10→15→3초로 7일입니다.</p>
+    <table>
+      <thead><tr><th>목표</th><th>나오는 날</th><th>첫 판</th><th>마지막 판</th></tr></thead>
+      <tbody>
+        <tr><td>3초</td><td>267일</td><td>97일</td><td>84일</td></tr>
+        <tr><td>7초</td><td>269일</td><td>87일</td><td>86일</td></tr>
+        <tr><td>10초</td><td>271일</td><td>78일</td><td>99일</td></tr>
+        <tr><td>15초</td><td>288일</td><td>103일</td><td>96일</td></tr>
+      </tbody>
+    </table>
+    <p>눈여겨볼 것은 15초입니다. 나오는 날이 288일로 가장 많고, 첫 판에 오는 날도 103일로 가장 많습니다. 11월 27일부터 12월 15일까지는 열아흐레 내리 15초가 들어 있습니다. 하루 도전만 하는 분이라면 <strong>15초를 먼저 익혀 두는 편</strong>이 한 해 동안 가장 자주 쓰입니다. 10초가 빠지는 날은 94일이고, 이어서 빠지는 날은 길어야 나흘입니다.</p>
+    <p>어제와 똑같은 순서가 이틀 이어지는 날도 15일 있습니다. 목표를 외워 둔다고 유리해지지는 않지만, 15초 바로 다음에 3초가 오는 날(52일)은 조심할 만합니다. 길게 세던 호흡을 그대로 끌고 가면 3초에서는 0.15초만 늦어도 5%p가 깎입니다. 그런 날은 다음 판을 누르기 전에 「천일, 천이, 천삼」을 한 번 속으로 세어 짧은 박자로 돌아온 뒤 시작하세요.</p>
     <p><a class="cta" href="/tensec/">10초 감각 하러 가기 →</a></p>
   </section>
 
@@ -150,7 +180,7 @@
 
   <div lang="en">
   <h2 id="en" class="en-title">How to get better at the 10-second game</h2>
-  <p class="updated">11 October 2026 · Hanpango · the outside study is cited; accuracy bands and daily targets come from running Ten-Second Sense's own judging and daily-picker code (23 August to 11 October 2026, 50 days)</p>
+  <p class="updated">First published 11 October 2026, expanded 23 December 2026 · Hanpango · the outside study is cited; accuracy bands and daily targets come from running Ten-Second Sense's own judging and daily-picker code</p>
 
   <section>
     <h2>Your miss comes from your counting pace</h2>
@@ -160,6 +190,7 @@
   <section>
     <h2>Why counting helps</h2>
     <p>Hinton and Rao (2004, <a href="https://pubmed.ncbi.nlm.nih.gov/15116982/" rel="noopener">Psychonomic Bulletin &amp; Review 11(1)</a>) compared plain timing with counting at 8, 16 and 24 seconds. Accuracy was similar, but only plain timing showed variability growing in proportion to duration; counting did not, and its variability was well modelled as a sum of per-count errors. Use a count with even syllables ("one-thousand-one") so each beat has the same length. The daily challenge draws three different targets from 3, 7, 10 and 15 s; over the first 50 days all 24 orders appeared, and the record is the average miss in seconds, so compare across days by accuracy rather than by miss.</p>
+    <p>We also simulated imaginary players, 200,000 rounds per target. With a true pace and 5% noise per count, average accuracy rises from 97.7% at 3 s to 99.0% at 15 s, because fast and slow counts cancel out. With the same noise but a pace 5% too fast, it stays near 95% everywhere, and only 0.6% of 10-second rounds reach 99%. Running the daily picker for all of 2027, 15 s appears most often (288 of 365 days) and opens the challenge on 103 days, so it is the target most worth practising.</p>
   </section>
   </div>
 </main>
