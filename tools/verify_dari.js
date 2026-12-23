@@ -22,6 +22,9 @@
  *   ★⑨ ★사전에 없는 말도 같다 · 앞서 쓴 말을 되풀이하는 것도 막는다
  *   ★⑩ ★정답 경로는 여럿이다 — 최단이 아닌 올바른 길도 완주로 인정된다
  *   ★⑪ 힌트는 단계적이다 — 1단계는 ★바꿀 자리만, 2단계라야 말을 준다. 힌트 수를 따로 센다
+ *   ★⑬ ★#1~#179 는 처음 내보낸 차례 그대로 얼어 있다(지난 판·이미 예고된 판이 바뀌지 않는다)
+ *   ★⑭ #180 부터 544일 동안 같은 짝이 되풀이되지 않고, 앞 179일의 짝이 돌아올 때는 출발·목표가 뒤집혀 있다
+ *   ★⑮ 둘째 목록의 짝은 전부 검수 상용어이고 첫 목록과 겹치지 않으며 3·4·3·2·3·4·5·2 단계 차례다(전수)
  *   ★⑫ 사전은 두 글자 한글뿐이고 중복이 없으며 ★쉬움 묶음은 그 부분집합이다
  *
  * ★못 보는 것(정직 고지): 그 말이 정말 표준어인지, 뜻이 자연스러운지는 재지 못한다.
@@ -37,6 +40,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
+const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 
 const ARGV = process.argv.slice(2);
@@ -68,10 +72,13 @@ function buildGraph(words){
     if (!bySecondFixed.has(b)) bySecondFixed.set(b, []);
     bySecondFixed.get(b).push(w);
   }
+  const memo = new Map();   /* 전수 검사가 같은 이웃을 수백 번 묻는다 — 한 번만 만든다 */
   const nbr = w => {
+    if (memo.has(w)) return memo.get(w);
     const out = [];
     for (const x of (byFirstFixed.get(w[0]) || [])) if (x !== w) out.push(x);
     for (const x of (bySecondFixed.get(w[1]) || [])) if (x !== w) out.push(x);
+    memo.set(w, out);
     return out;
   };
   return { set, nbr };
@@ -224,6 +231,9 @@ function boot(src, opts){
   return { sandbox, doc, localStorage, err, api: sandbox.__dari, rngCalls: () => rngCalls };
 }
 
+/* 처음 내보낸 179일의 차례(2026-08-23~2027-02-17) — 2026-12-24 에 옛 코드로 뽑아 못박았다 */
+const FIRST_LAP_SIG = 'b0538b9db61a146f';
+
 /* ───────── 검사 ───────── */
 function run(htmlPath){
   let raw;
@@ -313,6 +323,41 @@ function run(htmlPath){
   for (const p of puzzles){ const k = `${p.start}>${p.goal}`; if (seen.has(k)) dup++; else seen.add(k); }
   ok('이어지는 7일의 문제가 겹치지 않는다', dup === 0, `겹침 ${dup} / 7일`);
 
+  /* ⑬⑭⑮ 두 목록 — 하루씩 전수로 본다(대표 7일만 보면 목록이 바뀌는 자리를 못 본다) */
+  const keyOf = no => new Date(Date.UTC(2026, 7, 22) + no * 86400000).toISOString().slice(0, 10);
+  const pairOf = no => { const p = A.puzzleFor(keyOf(no)); return p.start + p.goal; };
+  const flipOf = x => x.slice(2, 4) + x.slice(0, 2);
+  const firstLap = [];
+  for (let no = 1; no <= 179; no++) firstLap.push(pairOf(no));
+  const lapSig = crypto.createHash('sha256').update(firstLap.join(' ')).digest('hex').slice(0, 16);
+  ok('#1~#179 의 문제는 처음 내보낸 차례 그대로다', lapSig === FIRST_LAP_SIG, `${lapSig} / 정본 ${FIRST_LAP_SIG}`);
+
+  const next = [];
+  for (let no = 180; no < 180 + 544; no++) next.push(pairOf(no));
+  const second = next.slice(0, 365), back = next.slice(365);
+  const firstSet = new Set(firstLap);
+  ok('#180 부터 544일 동안 같은 문제가 되풀이되지 않는다', new Set(next).size === 544, `서로 다른 문제 ${new Set(next).size} / 544`);
+  const notFlipped = back.filter((x, i) => x !== flipOf(firstLap[i]));
+  ok('첫 목록은 출발·목표가 뒤집혀 돌아온다', notFlipped.length === 0, `어긋남 ${notFlipped.length} / 179`);
+  const third = [];
+  for (let no = 180 + 544; no < 180 + 544 + 365; no++) third.push(pairOf(no));
+  ok('둘째 목록도 다음 바퀴에는 뒤집혀 돌아온다', third.every((x, i) => x === flipOf(second[i])));
+
+  const inter = second.filter(x => firstSet.has(x) || firstSet.has(flipOf(x)));
+  const selfDup = 365 - new Set(second.map(x => [x, flipOf(x)].sort()[0])).size;
+  ok('둘째 목록 365쌍은 첫 목록과도 서로도 겹치지 않는다(뒤집은 짝까지)', inter.length === 0 && selfDup === 0,
+     `첫 목록과 ${inter.length} · 서로 ${selfDup}`);
+  const RHYTHM = [3, 4, 3, 2, 3, 4, 5, 2];
+  const stepBad = [], hardOut = [];
+  second.forEach((x, i) => {
+    const a = x.slice(0, 2), b = x.slice(2, 4);
+    if (!easySet.has(a) || !easySet.has(b)) hardOut.push(x);
+    const d = shortestSteps(g, a, b);
+    if (d !== RHYTHM[i % 8]) stepBad.push(`#${180 + i} ${x} ${d}단계(차례 ${RHYTHM[i % 8]})`);
+  });
+  ok('둘째 목록의 낱말은 전부 검수 상용어다', hardOut.length === 0, hardOut.slice(0, 3).join(', '));
+  ok('둘째 목록의 최단은 3·4·3·2·3·4·5·2 단계 차례다', stepBad.length === 0, stepBad.slice(0, 2).join(', '));
+
   /* ⑦ 난수·시계 */
   const H4 = boot(src);
   const before = H4.rngCalls();
@@ -380,7 +425,21 @@ const MUTATIONS = [
   { name: 'hint1-gives-word', why: '힌트 1단계가 곧장 말을 준다', catches: '힌트 1단계는 바꿀 자리만 알려 주고 말을 주지 않는다',
     apply: s => s.replace('return { level: 1, pos: posOf(p, st) };', 'return { level: 1, pos: posOf(p, st), word: nextWordOf(p, st) };') },
   { name: 'seven-day-overlap', why: '목록을 짚는 자리를 날마다 옮기지 않는다', catches: '이어지는 7일의 문제가 겹치지 않는다',
-    apply: s => s.replace('const idx = dayNumber(key) % PAIRS.length;', 'const idx = 0;') },
+    apply: s => s.replace('const pair = pairAt(dayNumber(key));', 'const pair = pairAt(1);') },
+  { name: 'second-list-too-early', why: '둘째 목록이 이미 예고된 날짜를 덮는다', catches: '#1~#179 의 문제는 처음 내보낸 차례 그대로다',
+    apply: s => s.replace('const SECOND_FROM = 180;', 'const SECOND_FROM = 150;') },
+  { name: 'second-list-never', why: '둘째 목록을 쓰지 않고 179쌍만 돈다', catches: '#180 부터 544일 동안 같은 문제가 되풀이되지 않는다',
+    apply: s => s.replace('const SECOND_FROM = 180;', 'const SECOND_FROM = 99999;') },
+  { name: 'no-flip', why: '돌아온 짝을 뒤집지 않는다', catches: '첫 목록은 출발·목표가 뒤집혀 돌아온다',
+    apply: s => s.replace('const flip = (lap % 2 === 1) === second;', 'const flip = false;') },
+  { name: 'flip-first-list-only', why: '둘째 목록은 다음 바퀴에도 같은 방향이다', catches: '둘째 목록도 다음 바퀴에는 뒤집혀 돌아온다',
+    apply: s => s.replace('const flip = (lap % 2 === 1) === second;', 'const flip = !second;') },
+  { name: 'second-overlaps-first', why: '둘째 목록에 첫 목록의 짝을 뒤집어 섞는다', catches: '둘째 목록 365쌍은 첫 목록과도 서로도 겹치지 않는다(뒤집은 짝까지)',
+    apply: s => s.replace(/(const PAIRS2 = \[\s*)'[가-힣]{4}'/, "$1'각각가스'") },
+  { name: 'second-word-outside-easy', why: '둘째 목록에 검수 상용어 밖의 낱말을 넣는다', catches: '둘째 목록의 낱말은 전부 검수 상용어다',
+    apply: s => s.replace(/(const PAIRS2 = \[\s*)'([가-힣]{2})[가-힣]{2}'/, "$1'$2수기'") },
+  { name: 'rhythm-shift', why: '둘째 목록의 앞 두 짝 자리를 바꾼다', catches: '둘째 목록의 최단은 3·4·3·2·3·4·5·2 단계 차례다',
+    apply: s => s.replace(/(const PAIRS2 = \[\s*)('[가-힣]{4}'),('[가-힣]{4}')/, '$1$3,$2') },
 ];
 
 function selftest(){
