@@ -167,9 +167,20 @@ function shutSolvable(b){
 
 /* ★닿을 수 있는 자리 가운데 목표에 다시 못 닿는 곳(영구히 갇힘)을 센다 */
 function deadStates(b){
-  const { dist, key } = bfs(b);
+  /* ★bfs() 의 dist 를 쓰지 않는다 — 목표에서 멈춰 그보다 먼 자리가 빠진다(2026-12-25 까지의 맹점). */
+  const key = s => s[0] * 1000 + s[1];
   const move = stepsOf(b);
-  const all = [...dist.keys()].map(k => [Math.floor(k / 1000), k % 1000]);
+  const all = [[b.red, b.blue]];
+  const reached = new Set([key(all[0])]);
+  for (let i = 0; i < all.length; i++){
+    const s = all[i];
+    if (s[0] === b.redExit && s[1] === b.blueExit) continue;
+    for (const who of [0, 1]) for (let to = 0; to < b.w * b.h; to++){
+      const ns = move(s, who, to);
+      if (!ns || reached.has(key(ns))) continue;
+      reached.add(key(ns)); all.push(ns);
+    }
+  }
   let dead = 0;
   const memo = new Map();
   const canReach = s => {
@@ -378,11 +389,17 @@ function run(htmlPath){
   const decorDoors = boards.map((b, i) => [days[i], shutSolvable(b)]).filter(x => x[1]).map(x => x[0]);
   ok('문을 닫아 두면 풀리지 않는다(문 장치가 장식이 아니다)', decorDoors.length === 0, decorDoors.join(', '));
 
-  /* ⑤ 영구적으로 갇히는 자리가 없다 */
+  /* ⑤ 영구적으로 갇히는 자리가 없다 — 옛 거름망이 놓쳤던 여섯 날을 반드시 함께 본다 */
+  const ONCE_STUCK = ['2026-09-09', '2026-11-21', '2027-02-15', '2027-04-21', '2028-07-16', '2028-08-11'];
   const stuck = [];
-  for (let i = 0; i < boards.length; i++){
-    const d = deadStates(boards[i]);
-    if (d.dead > 0) stuck.push(`${days[i]} ${d.dead}/${d.total}`);
+  for (const day of days.concat(ONCE_STUCK)){
+    const d = deadStates(A.boardFor(day));
+    if (d.dead > 0) stuck.push(`${day} ${d.dead}/${d.total}`);
+  }
+  {
+    /* ★양성 대조 — 2026-12-25 까지 2027-02-15 로 나가던 판. 최소 수보다 먼 곳에만 갇히는 자리가 있다. */
+    const old = {"w":5,"h":5,"walls":[6,8,13,17,22,23],"red":16,"blue":21,"redExit":3,"blueExit":18,"doors":[{"cell":14,"sw":9}],"best":18};
+    ok('갇힘 계기가 최소 수보다 먼 자리까지 본다(양성 대조 — 옛 2027-02-15 판)', deadStates(old).dead === 6, `갇힘 ${deadStates(old).dead}`);
   }
   ok('영구적으로 갇히는 자리가 없다(닿는 모든 상태에서 목표에 아직 닿는다)', stuck.length === 0, stuck.slice(0, 3).join(', '));
 
@@ -482,6 +499,9 @@ const MUTATIONS = [
   { name: 'dead-only', why: '영구히 갇히는 자리가 있는 판만 골라 낸다(거름망을 뒤집었다)',
     catches: '영구적으로 갇히는 자리가 없다(닿는 모든 상태에서 목표에 아직 닿는다)',
     apply: s => s.replace('if (deadCount(board) !== 0) continue;', 'if (deadCount(board) === 0) continue;') },
+  { name: 'few-dead-tolerated', why: '갇히는 자리가 열두 곳 이하면 못 본 체한다(2026-12-25 까지 놓치던 크기)',
+    catches: '영구적으로 갇히는 자리가 없다(닿는 모든 상태에서 목표에 아직 닿는다)',
+    apply: s => s.replace('return seen.size - alive.size;', 'return seen.size - alive.size > 12 ? 1 : 0;') },
 ];
 
 function selftest(){

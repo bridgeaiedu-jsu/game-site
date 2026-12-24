@@ -309,37 +309,37 @@ function shutSolvable(b){
                  walls: b.walls.concat(b.doors.map(d => d.cell)), doors: [] };
   return shortest(shut) !== null;
 }
-/* ★닿을 수 있는 자리 중 목표에 다시 못 닿는 곳의 수 — 0 이라야 낸다 */
+/* ★닿을 수 있는 자리 중 목표에 다시 못 닿는 곳의 수 — 0 이라야 낸다.
+   ★search() 를 쓰지 않는다: 그쪽은 최소 수를 찾는 순간 멈추므로 그보다 먼 자리를 못 본다
+   (2026-12-25 까지 그 탓에 두 말이 함께 문 안에 갇히는 판이 드물게 나갔다).
+   여기서는 닿는 자리를 ★끝까지 훑고, 목표에서 거꾸로 되짚어 못 닿는 자리를 센다. */
 function deadCount(b){
-  const { dist } = search(b);
-  const all = [...dist.keys()];
-  const memo = new Map();
-  const can = (r0, bl0) => {
-    const k0 = r0 * 1000 + bl0;
-    if (memo.has(k0)) return memo.get(k0);
-    const seen = new Set([k0]);
-    const q = [[r0, bl0]];
-    let good = false;
-    for (let qi = 0; qi < q.length && !good; qi++){
-      const [r, bl] = q[qi];
-      if (r === b.redExit && bl === b.blueExit){ good = true; break; }
-      for (const who of [0, 1]){
-        const at = who === 0 ? r : bl;
-        for (const to of neighborsOf(at, b.w, b.h)){
-          const probe = { red: r, blue: bl, log: [], turn: who, passes: 0, undos: 0 };
-          if (!stepInto(b, probe, who, to).ok) continue;
-          const k = probe.red * 1000 + probe.blue;
-          if (seen.has(k)) continue;
-          seen.add(k); q.push([probe.red, probe.blue]);
-        }
+  const key = (r, bl) => r * 1000 + bl;
+  const goal = key(b.redExit, b.blueExit);
+  const seen = new Set([key(b.red, b.blue)]);
+  const back = new Map();
+  const q = [[b.red, b.blue]];
+  for (let qi = 0; qi < q.length; qi++){
+    const [r, bl] = q[qi], from = key(r, bl);
+    if (from === goal) continue;                 /* 판이 끝난 자리에서는 더 두지 않는다 */
+    for (const who of [0, 1]){
+      for (const to of neighborsOf(who === 0 ? r : bl, b.w, b.h)){
+        const probe = { red: r, blue: bl, log: [], turn: who, passes: 0, undos: 0 };
+        if (!stepInto(b, probe, who, to).ok) continue;
+        const k = key(probe.red, probe.blue);
+        if (!back.has(k)) back.set(k, []);
+        back.get(k).push(from);
+        if (!seen.has(k)){ seen.add(k); q.push([probe.red, probe.blue]); }
       }
     }
-    memo.set(k0, good);
-    return good;
-  };
-  let dead = 0;
-  for (const k of all) if (!can(Math.floor(k / 1000), k % 1000)) dead++;
-  return dead;
+  }
+  if (!seen.has(goal)) return seen.size;
+  const alive = new Set([goal]);
+  const rq = [goal];
+  for (let i = 0; i < rq.length; i++){
+    for (const p of back.get(rq[i]) || []) if (!alive.has(p)){ alive.add(p); rq.push(p); }
+  }
+  return seen.size - alive.size;
 }
 
 /* ── 판 만들기 ──────────────────────────────────────────────────────────
