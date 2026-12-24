@@ -6,11 +6,11 @@
 <meta name="naver-site-verification" content="15647470492d71996663997e5087b0e3908fb3c3" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2인용 협동 퍼즐 잘 푸는 법 — 먼저 정할 것은 누가 문을 지나가는가 | Co-op Puzzle Strategy — 한판고</title>
-<meta name="description" content="한 기기로 둘이 하는 협동 퍼즐 함께 탈출의 2027년 365판을 풀이 함수로 모두 풀었습니다. 318일은 문을 꼭 지나야 하는 사람이 한 명뿐이었고, 문이 둘인 251일 중 224일은 하나를 무시해도 최소 수가 그대로였습니다. 346일은 출구에서 멀어지는 수가 필요합니다.">
+<meta name="description" content="한 기기로 둘이 하는 협동 퍼즐 함께 탈출의 2027년 365판을 풀이 함수로 모두 풀었습니다. 318일은 문을 꼭 지나야 하는 사람이 한 명뿐이었고, 문이 둘인 251일 중 224일은 하나를 무시해도 최소 수가 그대로였습니다. 4수 이상 손해 보는 실수는 모두 문 칸에서 나왔습니다.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="2인용 협동 퍼즐 잘 푸는 법 — 먼저 정할 것은 누가 문을 지나가는가 | Co-op Puzzle Strategy — 한판고">
-<meta property="og:description" content="한 기기로 둘이 하는 협동 퍼즐 함께 탈출의 2027년 365판을 풀이 함수로 모두 풀었습니다. 318일은 문을 꼭 지나야 하는 사람이 한 명뿐이었고, 문이 둘인 251일 중 224일은 하나를 무시해도 최소 수가 그대로였습니다. 346일은 출구에서 멀어지는 수가 필요합니다.">
+<meta property="og:description" content="한 기기로 둘이 하는 협동 퍼즐 함께 탈출의 2027년 365판을 풀이 함수로 모두 풀었습니다. 318일은 문을 꼭 지나야 하는 사람이 한 명뿐이었고, 문이 둘인 251일 중 224일은 하나를 무시해도 최소 수가 그대로였습니다. 4수 이상 손해 보는 실수는 모두 문 칸에서 나왔습니다.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hanpango.com/read/talchul-who-holds-switch/">
 <meta property="og:image" content="https://hanpango.com/og-home.webp">
@@ -78,6 +78,7 @@
   th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
   th{color:var(--muted-2);font-weight:600}
   td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+  table.grid th,table.grid td{text-align:center;padding:6px 3px}
   pre.board{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem;line-height:1.35;overflow-x:auto;margin:4px 0 10px}
   .en-title{font-size:1.25rem;margin:0 0 10px;color:var(--text)}
 </style>
@@ -91,7 +92,7 @@
 
 <main>
   <div class="langbar"><a href="#en">English ↓</a><a href="/talchul/">함께 탈출 하러 가기</a><a href="/">게임 목록</a></div>
-  <p class="updated">2026년 12월 11일 · 한판고 · 수치는 <a href="/talchul/">함께 탈출</a>의 판 만들기·풀이 함수를 그대로 돌려 2027년 오늘의 탈출 365판을 모두 만들고 풀어 센 결과입니다</p>
+  <p class="updated">2026년 12월 11일 씀 · 12월 25일 보강(첫 수·실수 비용·12월 23일 판 풀이) · 한판고 · 수치는 <a href="/talchul/">함께 탈출</a>의 판 만들기·풀이 함수를 그대로 돌려 2027년 오늘의 탈출 365판을 모두 만들고 풀어 센 결과입니다</p>
 
   <section>
     <h2>문을 지나갈 사람은 대부분 한 명이다</h2>
@@ -132,6 +133,34 @@
   </section>
 
   <section>
+    <h2>첫 수는 누가 두어야 할까</h2>
+    <p>차례는 빨강부터 시작하지만 넘기기가 공짜라서, 사실상 누가 먼저 움직일지 둘이 고를 수 있습니다. 최소 수로 가는 첫 수가 어느 쪽에 있는지 세었습니다.</p>
+    <table>
+      <tr><th>최소 수로 가는 첫 수</th><th>날 수</th></tr>
+      <tr><td>빨강이든 파랑이든 있다</td><td>223일</td></tr>
+      <tr><td>빨강이 움직여야 한다</td><td>70일</td></tr>
+      <tr><td>파랑이 움직여야 한다</td><td>72일</td></tr>
+    </table>
+    <p>72일은 빨강이 첫 차례를 그냥 넘기는 것이 정답이라는 뜻입니다. 시작할 때 둘 수 있는 수는 하루 평균 3.77가지이고 그중 2.07가지가 최소 수로 이어집니다. 아무렇게나 두어도 되는 날은 46일, 정답이 딱 하나인 날은 105일입니다.</p>
+  </section>
+
+  <section>
+    <h2>큰 실수는 문 칸에서만 나온다</h2>
+    <p>최소 수로 가던 중에 한 칸을 잘못 가면 얼마나 손해일까요? 365판에서 최단 길 위에 놓인 모든 배치를 펼쳐, 둘 수 있는 수 75,058가지를 하나씩 따라가 보았습니다. 최소 수를 지키는 수가 37%, 손해를 보는 수가 47,238가지였습니다.</p>
+    <table>
+      <tr><th>한 번 잘못 두었을 때 늘어나는 수</th><th>가짓수</th></tr>
+      <tr><td>2수</td><td>44,663</td></tr>
+      <tr><td>4수</td><td>893</td></tr>
+      <tr><td>6수</td><td>650</td></tr>
+      <tr><td>8수</td><td>459</td></tr>
+      <tr><td>10수 이상</td><td>573</td></tr>
+    </table>
+    <p>실수의 94.5%는 딱 2수짜리입니다. 잘못 간 한 칸과 돌아오는 한 칸, 그게 전부입니다. 스위치에서 성급히 내려온 것도 여기에 들어갑니다.</p>
+    <p>4수 이상 늘어나는 2,575가지는 <strong>하나도 빠짐없이 문 칸에 서 있던 말이 엉뚱한 쪽으로 내려온 경우</strong>였습니다. 스위치를 지키던 사람이 이미 떠난 뒤라면 문이 닫혀 있어, 한 칸만 되돌아갈 수가 없습니다. 대개 지키던 사람이 스위치까지 다시 와 주어야 합니다. 이런 함정이 있는 날이 365일 중 349일이고, 가장 비싼 한 칸은 22수짜리입니다.</p>
+    <p>그러니 상의에 쓸 시간을 고르게 나누지 마세요. 평소에는 편하게 움직이고, <strong>누군가 문 칸에 올라섰을 때만</strong> 멈춰서 "어느 쪽으로 내려갈 거야?"를 확인하면 됩니다. 이미 잘못 내려왔다면 돌아가지 말고 바로 「한 수 되돌리기」를 누르세요. 되돌린 수는 이동 수에서 빠집니다.</p>
+  </section>
+
+  <section>
     <h2>먼저 도착해도 비켜 줄 준비를 한다</h2>
     <p>출구에 닿았다고 끝난 것이 아닙니다. 출구에 한 번 올라선 말은 다시 움직이지 않는다고 못 박고 풀어 보면, 32일은 아예 풀리지 않고 15일은 더 많은 수가 듭니다. 합쳐서 47일, 여드레에 하루꼴로 <strong>도착한 사람이 다시 내려와야</strong> 합니다. 출구가 동료의 길목이거나 스위치가 아직 필요한 경우입니다. 먼저 도착한 사람은 "내가 여기 있으면 네가 지나갈 수 있어?"라고 한 번 물어보세요.</p>
     <ul>
@@ -139,12 +168,35 @@
       <li><strong>문은 하나를 고른다</strong>: 문이 둘인 날의 224일은 하나로 충분합니다.</li>
       <li><strong>멀어지는 수를 겁내지 않는다</strong>: 346일에 필요합니다.</li>
       <li><strong>가만히 있는 것도 한 수 몫이다</strong>: 평균 4.67번 넘깁니다.</li>
+      <li><strong>문 칸에서 멈춰 확인한다</strong>: 4수 이상 손해 보는 실수는 모두 여기서 나옵니다.</li>
     </ul>
   </section>
 
   <section>
+    <h2>지난 판으로 따라 해 보기 — 12월 23일, 최소 11수</h2>
+    <p>이미 지나간 123번째 판입니다. 문 ㄱ은 스위치 ㄱ에, 문 ㄴ은 스위치 ㄴ에 누가 서 있어야 열립니다.</p>
+    <table class="grid">
+      <tr><th>줄</th><th>1열</th><th>2열</th><th>3열</th><th>4열</th><th>5열</th></tr>
+      <tr><td>1행</td><td>·</td><td>문 ㄱ</td><td>▲출구</td><td>벽</td><td>·</td></tr>
+      <tr><td>2행</td><td>·</td><td>●</td><td>벽</td><td>·</td><td>·</td></tr>
+      <tr><td>3행</td><td>스위치 ㄴ</td><td>·</td><td>벽</td><td>·</td><td>벽</td></tr>
+      <tr><td>4행</td><td>스위치 ㄱ</td><td>·</td><td>●출구</td><td>벽</td><td>·</td></tr>
+      <tr><td>5행</td><td>·</td><td>문 ㄴ</td><td>▲</td><td>·</td><td>·</td></tr>
+    </table>
+    <ul>
+      <li><strong>역할</strong>: 파랑(▲)의 출구는 벽과 문 ㄱ 사이에 끼어 있습니다. 문을 지나는 사람은 파랑, 지키는 사람은 빨강입니다.</li>
+      <li><strong>문 고르기</strong>: 문 ㄴ은 어느 쪽 길에도 필요 없습니다. 스위치 ㄴ도 그냥 바닥으로 보면 됩니다.</li>
+      <li><strong>빨강 3수</strong>: 3행 2열, 3행 1열, 4행 1열. 스위치 ㄱ에 섭니다.</li>
+      <li><strong>파랑 5수</strong>: 4행 3열, 4행 2열, 3행 2열, 2행 2열, 그리고 문 ㄱ이 있는 1행 2열.</li>
+      <li><strong>빨강 2수, 파랑 1수</strong>: 파랑이 문에 올라섰으니 빨강은 떠나도 됩니다. 빨강은 4행 2열과 4행 3열로 나가고, 파랑은 1행 3열로 내려섭니다.</li>
+    </ul>
+    <p>둘이 번갈아 움직이면서 차례는 두 번만 넘기면 됩니다. 문 칸이 왜 중요한지도 이 판에서 보입니다. 빨강이 아직 스위치에 있을 때 파랑이 2행 2열로 도로 내려가면 2수 손해지만, 빨강이 자기 출구까지 간 뒤에 같은 실수를 하면 6수 손해입니다. 똑같은 한 칸의 값이 세 배가 됩니다.</p>
+    <p>한 번 지키면 되는지도 세어 보았습니다. 최소 수로 끝내는 길 가운데 문에 가장 적게 들어가는 길을 고르면, 298일은 이 판처럼 <strong>문을 한 번만 지나면</strong> 끝납니다. 두 번인 날이 65일, 세 번인 날이 2일입니다.</p>
+  </section>
+
+  <section>
     <h2>막혔을 때는</h2>
-    <p>이 게임의 판은 닿을 수 있는 어느 배치에서도 둘 다 나가는 길이 남아 있는 것만 나옵니다. 그러니 아무리 꼬여도 처음부터 다시 할 필요는 없습니다. 다만 멀리 돌아온 상태라면 「한 수 되돌리기」로 서로의 역할이 갈리기 전까지 물러나는 편이 빠릅니다. 되돌린 횟수는 결과에 함께 남습니다. 아이와 한다면 어른이 먼저 지키는 역할을 맡고, 다음 날은 바꿔 보세요. 지키는 사람이 판 전체를 보게 되어, 아이가 그 역할을 맡을 때 순서를 설명하는 연습이 됩니다.</p>
+    <p>2027년 365판 가운데 363판은 어떤 배치까지 꼬여도 둘 다 나가는 길이 남아 있습니다. 예외는 2월 15일과 4월 21일입니다. 두 날은 <strong>두 사람이 모두 문 안쪽으로 들어가 버리면</strong> 바깥에서 스위치를 밟아 줄 사람이 없어 막힙니다. 그때는 「한 수 되돌리기」로 한 사람이 문에 들어가기 전까지 물러나면 됩니다. 다른 날에도 멀리 돌아온 상태라면 되돌리기로 서로의 역할이 갈리기 전까지 물러나는 편이 빠릅니다. 되돌린 횟수는 결과에 함께 남습니다. 아이와 한다면 어른이 먼저 지키는 역할을 맡고, 다음 날은 바꿔 보세요. 지키는 사람이 판 전체를 보게 되어, 아이가 그 역할을 맡을 때 순서를 설명하는 연습이 됩니다.</p>
     <p>이 글의 숫자는 컴퓨터가 모든 배치를 너비우선으로 훑어 구한 것입니다. 사람이 실제로 두는 수는 이보다 많은 것이 보통입니다.</p>
     <p><a class="cta" href="/talchul/">▶ 함께 탈출 한판</a></p>
   </section>
@@ -163,6 +215,12 @@
   <section>
     <h2>Detours, passes and stepping off the exit</h2>
     <p>Walking straight would take 7.64 moves a day, yet the real minimum averages 14.00 (from 10 to 25), and on 346 days some piece must at some point move away from its own exit. Even the most economical shortest solution needs 4.67 turn passes on average; only 8 days need none, and 20 May needs 13 passes in a 17-move solution. Passing is free, so the keeper should stay put until the walker is on the door square. On 47 days a piece that has reached its exit has to step off again: 32 boards cannot be solved otherwise and 15 get longer. These are exhaustive computer searches, so human games usually take more moves.</p>
+  </section>
+
+  <section>
+    <h2>The expensive mistakes all happen on a door square</h2>
+    <p>We followed all 75,058 legal moves available from positions on a shortest route. Of the 47,238 that lose time, 94.5% cost exactly two moves: one step out, one step back. The other 2,575 cost four or more, up to 22, and <strong>every one of them was a piece standing on a door square and stepping off the wrong way</strong> after the keeper had left the switch. So relax most of the time, and stop to talk whenever someone is on a door. If it goes wrong, use Undo at once; undone moves are not counted.</p>
+    <p>For the opening, either piece can start well on 223 days, only red on 70 and only blue on 72, when red should simply pass. On 298 days the door has to be entered just once. Two boards, 15 February and 21 April, can lock up if both players go behind the door together; undo until one of you is outside again.</p>
     <p><a class="cta" href="/talchul/">▶ Play Escape Together</a></p>
   </section>
   </div>
