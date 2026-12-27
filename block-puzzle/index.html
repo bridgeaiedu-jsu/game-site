@@ -5,11 +5,11 @@
 <meta name="naver-site-verification" content="cc9b9670830e2fd1aaded9260c9147b2e0cfce38" />
 <meta name="naver-site-verification" content="15647470492d71996663997e5087b0e3908fb3c3" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>블록 퍼즐 — 심심할 때 한 판 | Block Puzzle</title>
-<meta name="description" content="설치 없이 브라우저에서 바로 하는 블록 퍼즐. 매일 새 퍼즐이 열리는 오늘의 도전, 10×10 판에 블록을 놓고 줄을 지워 점수를 올리세요. 한 판 1~3분, 모바일 최적화. Free block puzzle with a daily challenge — play instantly in your browser.">
+<title>블록 퍼즐 무료 게임 — 설치 없이 바로, 10×10 | Block Puzzle</title>
+<meta name="description" content="설치 없이 바로 하는 무료 블록 퍼즐. 10×10 판에 세 조각씩 놓아 줄을 지웁니다. 놓을 자리가 없는 조각은 흐리게 알려 주고, 1,000판을 돌려 본 점수표로 몇 점이면 잘한 판인지 견줄 수 있어요. 매일 새 오늘의 도전. Free 10×10 block puzzle with a daily challenge.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="블록 퍼즐 — 심심할 때 한 판 | Block Puzzle">
+<meta property="og:title" content="블록 퍼즐 무료 게임 — 설치 없이 바로, 10×10 | Block Puzzle">
 <meta property="og:description" content="10×10 판에 블록을 놓고 줄을 지우는 무료 퍼즐. 설치 없이 바로 플레이.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanpango.com/block-puzzle/">
@@ -143,6 +143,10 @@
   .donate-sep{margin-top:16px}
   .donate-link{background:none;border:0;color:var(--muted);font:inherit;font-size:.72rem;cursor:pointer;padding:0;text-decoration:underline}
   @media (min-width:720px){ .ad-top{height:90px} }
+  .read table{width:100%;border-collapse:collapse;margin:6px 0 10px;color:var(--muted);font-size:.84rem}
+  .read th,.read td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+  .read th:first-child,.read td:first-child{text-align:left;word-break:keep-all}
+  .read a{color:var(--sig-ink)}
   .faq-more a{color:var(--sig-ink)}   /* 공통 질문 링크 — 기본 파랑은 다크에서 대비 2.06:1 */
 </style>
 </head>
@@ -169,7 +173,7 @@
 <main>
   <canvas id="board" aria-label="game board"></canvas>
   <canvas id="tray" aria-label="pieces"></canvas>
-  <p class="hint" data-i18n="hint">블록을 끌어서 판에 놓으세요. 가로·세로 한 줄이 꽉 차면 사라집니다.</p>
+  <p class="hint" data-i18n="hint">블록을 끌어서 판에 놓으세요. 가로·세로 한 줄이 꽉 차면 사라집니다. 흐린 조각은 지금 놓을 자리가 없는 조각입니다.</p>
 </main>
 
 <!-- ---- 게임 오버 ---- -->
@@ -180,6 +184,7 @@
     <div class="new" id="streakLine" style="color:var(--sig-ink)"></div>
     <div class="new" id="newBest"></div>
     <div class="sub" id="finalSub"></div>
+    <div class="sub" id="whyLine"></div>
     <!-- ADSENSE (3/3) — 게임오버 300×250 자리. 주의: 게임오버 화면에 자동 팝업 광고는 정책 위반 — 고정 배너만 -->
     <div class="ad-slot ad-rect" id="adOver"><span data-i18n="adPlaceholder2"></span></div>
     <button class="btn primary" id="btnAgain" data-i18n="again">다시 하기</button>
@@ -227,16 +232,17 @@
   <h2 data-i18n="tipsTitle">고득점 팁</h2>
   <details><summary data-i18n="tip1q">큰 블록부터 처리하세요</summary><p data-i18n="tip1a">3×3 정사각형이나 5칸 일자 블록은 자리가 금방 없어집니다. 트레이에 나오면 먼저 놓을 자리를 확보하세요.</p></details>
   <details><summary data-i18n="tip2q">가장자리부터 채우세요</summary><p data-i18n="tip2a">판 가운데를 비워두면 어떤 모양이 와도 놓을 수 있습니다. 구석과 변부터 채우는 습관이 오래 버티는 비결입니다.</p></details>
-  <details><summary data-i18n="tip3q">두 줄을 동시에 노리세요</summary><p data-i18n="tip3a">가로 한 줄과 세로 한 줄이 동시에 완성되도록 놓으면 콤보 보너스로 점수가 크게 오릅니다.</p></details>
+  <details><summary data-i18n="tip3q">두 줄을 동시에 노리세요</summary><p data-i18n="tip3a">가로 한 줄과 세로 한 줄이 동시에 완성되도록 놓으면 콤보 보너스로 점수가 크게 오릅니다. 다만 그 자리를 기다리느라 판을 채워 두지는 마세요.</p></details>
   <h2 data-i18n="faqTitle">자주 묻는 질문</h2>
+  <details><summary data-i18n="faqEq">빈칸이 많은데 왜 게임이 끝났나요?</summary><p data-i18n="faqEa">빈칸의 수가 아니라 모양이 문제입니다. 남은 조각이 통째로 들어갈 자리가 한 곳도 없으면 끝납니다. 한 규칙으로 1,000판을 돌려 보니 판이 끝날 때 빈칸이 평균 43칸이나 남아 있었습니다. 끝난 화면에 어떤 조각이 못 들어갔는지 적어 드립니다.</p></details>
   <details><summary data-i18n="faqGq">한 번에 받는 세 조각이 같은 색일 수 있나요?</summary><p data-i18n="faqGa">아니요. 조각 색은 모양마다 일곱 색을 돌려 가며 정해 두지만, 한 번에 놓이는 세 조각 가운데 이미 쓰인 색이 나오면 다음 색으로 한 칸씩 밀어 세 조각의 색이 늘 서로 다르게 합니다. 바뀌는 것은 색뿐이고 모양과 나올 확률은 그대로입니다.</p></details>
   <p class="faq-more" data-i18n="faqMore">설치·소리·기록 저장처럼 모든 게임에 해당하는 질문은 <a href="/guide/#faq">게임 고르는 법의 공통 질문</a>에 모았습니다.</p>
 </section>
 
 <section class="read" id="read">
-<div class="read-ko"><h2>블록을 돌릴 수 없다는 점</h2><p>이 게임에는 회전이 없다. 모양을 판에 맞추는 것이 아니라 판을 모양에 맞춰 미리 비워 두어야 한다. 세로로 긴 다섯 칸짜리가 나왔는데 세로로 다섯 칸 빈 곳이 없으면 그 블록은 놓을 데가 없다.</p><h3>세 개가 한 묶음이라는 것</h3><p>세 개를 다 놓아야 다음 묶음이 오므로, 첫 블록을 놓을 때 이미 세 번째 블록이 들어갈 자리를 생각해야 한다. 판은 점수가 아니라 놓을 자리가 없을 때 끝난다.</p><h3>직접 돌려 본 숫자: 가장자리 팁은 맞았다</h3><p>이 페이지의 뽑기 규칙과 점수 계산을 그대로 두고, 놓는 방식만 다른 프로그램에게 판을 맡겼다.</p><ul><li>아무 데나 놓기: 평균 85점, 블록 20.3개 (1,000판)</li><li>줄을 지울 수 있으면 지우고 나머지는 아무 데나: 106점 (1,000판)</li><li>줄 지우기 먼저, 그다음 가운데부터: 216점 (1,000판)</li><li>줄 지우기 먼저, 그다음 가장자리부터: 334점, 블록 53.6개 (1,000판)</li><li>놓은 뒤에도 받을 수 있는 모양 수 지키기: 390점 (120판)</li></ul><p>줄 지우기만 챙기면 아무 데나 놓는 것과 차이가 작다. 판 대부분은 지울 줄이 없는 수이고, 점수는 그때 어디에 놓느냐에서 갈린다. 가장 좋았던 방식은 놓은 뒤에도 스물한 가지 모양 가운데 몇 가지가 판에 들어갈 수 있는지 세어 그 수를 지키는 것이었다. 빈칸이 몇 개냐보다 어떤 모양으로 남았느냐가 중요하다는 뜻이다.</p><h3>어떤 블록이 자주 나오나</h3><p>한 개를 뽑을 때 세 칸짜리가 31.2%, 네 칸 26.0%, 다섯 칸 24.9%, 3×3은 2.3%다. 한 묶음에 3×3이 끼는 것은 열네 묶음에 한 번꼴이지만, 다섯 칸 일자 막대는 네 묶음에 한 번꼴(22.9%)이다. 가로와 세로로 다섯 칸 빈 줄을 하나씩 남겨 두면 판이 자주 산다.</p><h3>점수와 오늘의 도전</h3><p>놓은 칸 수만큼 점수가 붙고, 줄을 지우면 지운 줄 수의 제곱에 10을 곱한 만큼(한 줄 10, 두 줄 40, 세 줄 90) 더 붙는다. 여러 줄 지우기가 연달아 이어지면 10점, 20점씩 더 얹힌다. 그래도 실험에서 점수를 가른 것은 보너스보다 버틴 길이였다. 오늘의 도전은 모두 같은 블록 순서를 받으므로 점수 차이가 곧 순서를 쓴 솜씨의 차이다.</p><h3>더 읽을거리</h3><p><a href="/read/2048-corner/">2048 모서리 전략은 어디까지 통할까</a>: 한쪽으로 몰아 두는 전략을 다른 퍼즐에서 돌려 본 결과.</p><p><a href="/read/block-puzzle-three-pieces/">블록 퍼즐 잘하는 법 — 세 조각을 놓을 순서부터 정하기 →</a></p></div>
+<div class="read-ko"><h2>몇 점이면 잘한 판일까</h2><p>이 게임의 조각 뽑기와 점수 규칙을 그대로 돌려, 같은 1,000판을 두 가지 방식으로 끝까지 놓아 보았습니다.</p><table><thead><tr><th>놓는 방식 (점수)</th><th>하위 25%</th><th>가운데</th><th>상위 25%</th><th>상위 10%</th></tr></thead><tbody><tr><td>아무 데나</td><td>62</td><td>72</td><td>95</td><td>132</td></tr><tr><td>세 가지 규칙대로</td><td>900</td><td>1,696</td><td>3,000</td><td>4,690</td></tr></tbody></table><p>100점을 넘기면 아무렇게나 놓은 판 넷 중 셋은 앞선 것이고, 1,700점쯤이면 규칙을 지켜 놓은 판의 절반을 앞선 것입니다.</p><h3>그 세 가지 규칙</h3><p>첫째, 남은 조각 가운데 가장 큰 것부터 집습니다. 둘째, 줄을 지울 수 있는 자리가 있으면 거기 놓습니다. 셋째, 없으면 벽과 이미 놓인 블록에 가장 많이 맞닿는 자리에 놓습니다. 이렇게만 해도 놓은 조각이 평균 20.3개에서 296.7개로 늘었습니다. 줄 지우기만 챙기고 나머지를 아무 데나 두면 평균 106점에 그칩니다.</p><h3>점수표</h3><table><thead><tr><th>한 번에 지운 줄</th><th>보너스</th></tr></thead><tbody><tr><td>1줄</td><td>10점</td></tr><tr><td>2줄</td><td>40점 + 연속 10점</td></tr><tr><td>3줄</td><td>90점 + 연속 10점</td></tr></tbody></table><p>놓은 칸 수는 언제나 점수가 됩니다. 두 줄 이상 지우는 일이 바로 다음 수에도 이어지면 연속 점수가 20점, 30점으로 커지고, 한 줄만 지우거나 못 지우면 처음으로 돌아갑니다. 다만 규칙대로 놓은 판에서 여러 줄을 한꺼번에 지운 것은 줄을 지운 수의 3.8%뿐이었습니다. 두 줄을 기다리기보다 한 줄씩 자주 지우는 편이 현실적입니다.</p><h3>판을 끝내는 조각</h3><p>규칙대로 놓은 1,000판이 끝난 순간, 남은 조각 가운데 가장 큰 것이 3×3인 판이 466판, 다섯 칸짜리인 판이 431판이었습니다. 3×3은 한 번 뽑을 때 2.3%로 드물지만 다섯 칸 막대는 네 묶음에 한 번꼴(22.9%)로 옵니다. 조각은 돌릴 수 없으니 3×3 빈자리 하나와 가로·세로 다섯 칸 빈 줄을 하나씩 남겨 두세요. 트레이에서 조각이 흐려졌다면 지금은 자리가 없다는 뜻이니, 다른 조각으로 줄을 지워 길을 먼저 내야 합니다.</p><h3>더 읽을거리</h3><p><a href="/read/block-puzzle-three-pieces/">블록 퍼즐 잘하는 법: 세 조각을 놓을 순서부터 정하기</a>에 놓는 방식 일곱 가지 비교와 2027년 오늘의 도전 365판 결과가 있습니다.</p><p><a href="/read/2048-corner/">2048 모서리 전략은 어디까지 통할까</a>: 한쪽으로 몰아 두는 전략을 다른 퍼즐에서 돌려 본 결과입니다.</p></div>
 <!-- /read-ko -->
-<div class="read-en"><h2>There is no rotation here</h2><p>Pieces cannot be turned. Anyone who grew up nudging falling shapes into place stumbles on that once. You are not fitting a shape into the board; you are keeping the board shaped so the next piece fits. If a five cell vertical bar arrives and nowhere on the grid has five free cells stacked vertically, that piece simply has no home. Laying it down sideways is not an option.</p><h3>Pieces come three at a time</h3><p>The tray hands you three shapes, and the next three only appear once all three are placed. That means the first placement already has to account for the third. Will the other two still have somewhere to go after this move? Skip that question and you will place two comfortably and then jam on the last one. Remember that a round ends when nothing can be placed, not when a score runs out, and the arithmetic becomes obvious.</p><h3>Manage the shape of the empty space</h3><p>How many cells remain matters less than people expect. Twenty singles scattered across the grid can host nothing, while nine cells gathered in a square can host almost anything. Strong play therefore chooses the move that keeps the board able to accept any shape, rather than the move that scores most right now. Clearing a line is less a goal in itself than a way of restoring that flexibility.</p><h3>Clearing more than one line at once pays a bonus</h3><p>Placing a piece so that a row and a column complete together earns a bonus, which creates a real choice: you can see a line ready to clear and still hold off for one more placement. The board keeps filling while you wait, though, and losing your placement space while fishing for a bonus is the most common way these rounds end.</p><h3>The daily board hands out the same piece order</h3><p>A new puzzle opens at midnight and everyone playing that day receives the same sequence of pieces. With luck removed from the comparison, a difference in score is a difference in how the sequence was used. One attempt per day, and playing on consecutive days builds a streak.</p><h3>We ran the numbers: the edge tip holds up</h3><p>Using this page's own piece draw and scoring, we handed the board to five simple programs that differ only in where they place pieces. None of them knows the next tray; each scans every legal spot and picks by a single rule.</p><ul><li><b>Anywhere at random</b> (1,000 games): average 85 points, 20.3 pieces placed, 0.9 lines cleared</li><li><b>Clear a line if possible, otherwise random</b> (1,000 games): 106 points, 22.8 pieces, 2.4 lines</li><li><b>Clear first, then fill from the centre</b> (1,000 games): 216 points, 37.0 pieces, 7.2 lines</li><li><b>Clear first, then fill from the edges</b> (1,000 games): 334 points, 53.6 pieces, 13.1 lines</li><li><b>Keep as many shapes placeable as possible</b> (120 games): 390 points, 60.9 pieces, 15.6 lines</li></ul><p>Grabbing clears alone barely beats random play (106 versus 85). Most moves have no line to clear, and the gap opens on those moves. Filling from the edges scored about four times random play and about one and a half times filling from the centre. The best rule counted how many of the twenty one shapes could still fit after each placement and chose the spot that lost the fewest, which is the empty space management above turned into a number.</p><h3>How often each piece appears</h3><p>There are twenty one shapes, weighted so the 3×3 square and five cell pieces show up less. Per draw: three cells 31.2%, four cells 26.0%, five cells 24.9%, two cells 10.4%, one cell 5.2%, and the 3×3 square 2.3%. A tray of three holds a 3×3 only 6.9% of the time, about once in fourteen trays, but holds a five cell bar (either direction) 22.9% of the time, about once in four. With no rotation, keeping one free row of five and one free column of five saves the board more often than you would think.</p><h3>How scoring works</h3><p>Placing a piece scores its cell count. Clearing lines adds ten times the square of the number of lines: 10 for one, 40 for two, 90 for three. When multi line clears come on back to back placements, each adds ten times the length of the run (10 for the first, 20 for the second), and a single clear or no clear resets the run. Even so, what separated scores most in the experiment was survival rather than bonuses: the edge rule placed 2.6 times as many pieces as random play.</p><h3>Further reading</h3><p><a href="/read/2048-corner/#en">How far the 2048 corner strategy goes</a>: the same keep it to one side idea, played out in another puzzle.</p></div>
+<div class="read-en"><h2>There is no rotation here</h2><p>Pieces cannot be turned. Anyone who grew up nudging falling shapes into place stumbles on that once. You are not fitting a shape into the board; you are keeping the board shaped so the next piece fits. If a five cell vertical bar arrives and nowhere on the grid has five free cells stacked vertically, that piece simply has no home. Laying it down sideways is not an option.</p><h3>Pieces come three at a time</h3><p>The tray hands you three shapes, and the next three only appear once all three are placed. That means the first placement already has to account for the third. Will the other two still have somewhere to go after this move? Skip that question and you will place two comfortably and then jam on the last one. Remember that a round ends when nothing can be placed, not when a score runs out, and the arithmetic becomes obvious.</p><h3>Manage the shape of the empty space</h3><p>How many cells remain matters less than people expect. Twenty singles scattered across the grid can host nothing, while nine cells gathered in a square can host almost anything. Strong play therefore chooses the move that keeps the board able to accept any shape, rather than the move that scores most right now. Clearing a line is less a goal in itself than a way of restoring that flexibility.</p><h3>Clearing more than one line at once pays a bonus</h3><p>Placing a piece so that a row and a column complete together earns a bonus, which creates a real choice: you can see a line ready to clear and still hold off for one more placement. The board keeps filling while you wait, though, and losing your placement space while fishing for a bonus is the most common way these rounds end.</p><h3>The daily board hands out the same piece order</h3><p>A new puzzle opens at midnight and everyone playing that day receives the same sequence of pieces. With luck removed from the comparison, a difference in score is a difference in how the sequence was used. One attempt per day, and playing on consecutive days builds a streak.</p><h3>We ran the numbers: the edge tip holds up</h3><p>Using this page's own piece draw and scoring, we handed the board to five simple programs that differ only in where they place pieces. None of them knows the next tray; each scans every legal spot and picks by a single rule.</p><ul><li><b>Anywhere at random</b> (1,000 games): average 85 points, 20.3 pieces placed, 0.9 lines cleared</li><li><b>Clear a line if possible, otherwise random</b> (1,000 games): 106 points, 22.8 pieces, 2.4 lines</li><li><b>Clear first, then fill from the centre</b> (1,000 games): 216 points, 37.0 pieces, 7.2 lines</li><li><b>Clear first, then fill from the edges</b> (1,000 games): 334 points, 53.6 pieces, 13.1 lines</li><li><b>Keep as many shapes placeable as possible</b> (120 games): 390 points, 60.9 pieces, 15.6 lines</li></ul><p>Grabbing clears alone barely beats random play (106 versus 85). Most moves have no line to clear, and the gap opens on those moves. Filling from the edges scored about four times random play and about one and a half times filling from the centre. The best of these five counted how many of the twenty one shapes could still fit after each placement and chose the spot that lost the fewest, which is the empty space management above turned into a number.</p><h3>What counts as a good score?</h3><p>We later ran a stronger rule over 1,000 rounds: take the biggest piece first, clear a line if you can, otherwise put the piece where it touches the most walls and blocks.</p><table><thead><tr><th>Player</th><th>Bottom 25%</th><th>Median</th><th>Top 25%</th><th>Top 10%</th></tr></thead><tbody><tr><td>Anywhere</td><td>62</td><td>72</td><td>95</td><td>132</td></tr><tr><td>Three rules</td><td>900</td><td>1,696</td><td>3,000</td><td>4,690</td></tr></tbody></table><p>That rule averaged 296.7 pieces. When its rounds ended, the biggest piece left was the 3×3 in 466 cases and a five cell piece in 431. If a tray piece looks faded, it has no room at the moment, so clear a line with another piece first.</p><h3>How often each piece appears</h3><p>There are twenty one shapes, weighted so the 3×3 square and five cell pieces show up less. Per draw: three cells 31.2%, four cells 26.0%, five cells 24.9%, two cells 10.4%, one cell 5.2%, and the 3×3 square 2.3%. A tray of three holds a 3×3 only 6.9% of the time, about once in fourteen trays, but holds a five cell bar (either direction) 22.9% of the time, about once in four. With no rotation, keeping one free row of five and one free column of five saves the board more often than you would think.</p><h3>How scoring works</h3><p>Placing a piece scores its cell count. Clearing lines adds ten times the square of the number of lines: 10 for one, 40 for two, 90 for three. When multi line clears come on back to back placements, each adds ten times the length of the run (10 for the first, 20 for the second), and a single clear or no clear resets the run. Even so, what separated scores most in the experiment was survival rather than bonuses: the edge rule placed 2.6 times as many pieces as random play.</p><h3>Further reading</h3><p><a href="/read/2048-corner/#en">How far the 2048 corner strategy goes</a>: the same keep it to one side idea, played out in another puzzle.</p></div>
 <!-- /read-en -->
 </section>
 <footer>
@@ -256,10 +262,11 @@ function ga(name, params){ if (typeof gtag === 'function') gtag('event', name, p
 const I18N = {
   ko: {
     title:'블록 퍼즐', subtitle:'심심할 때 한 판', title2:'블록 퍼즐', score:'점수', best:'최고', lines:'지운 줄',
-    hint:'블록을 끌어서 판에 놓으세요. 가로·세로 한 줄이 꽉 차면 사라집니다.',
+    hint:'블록을 끌어서 판에 놓으세요. 가로·세로 한 줄이 꽉 차면 사라집니다. 흐린 조각은 지금 놓을 자리가 없는 조각입니다.',
     gameOver:'게임 오버', again:'다시 하기', share:'점수 공유', start:'시작',
     startSub:'10×10 판에 블록을 놓고<br>가로·세로 줄을 지워 점수를 올리세요.<br>한 판 1~3분.',
-    newBest:'🎉 최고 기록 갱신!', finalSub:(l,t)=>`지운 줄 ${l} · 플레이 ${t}`,
+    newBest:'🎉 최고 기록 갱신!', finalSub:(l,t,m)=>`${m?`놓은 조각 ${m} · `:''}지운 줄 ${l} · 플레이 ${t}`,
+    why:(w)=>`빈칸이 ${w.empty}칸 있었지만 ${w.n===9?'3×3 정사각형이':w.n===5&&w.h===1?'가로 다섯 칸 막대가':w.n===5&&w.w===1?'세로 다섯 칸 막대가':w.n===5?'다섯 칸 꺾인 조각이':w.n===4&&w.h===1?'가로 네 칸 막대가':w.n===4&&w.w===1?'세로 네 칸 막대가':w.n+'칸 조각이'} 들어갈 자리가 없었어요.`,
     adPlaceholder:'', adPlaceholder2:'',
     copied:'점수가 복사됐어요', shareText:(s)=>`블록 퍼즐에서 ${s}점! 한 판 도전해 보세요 👉 `,
     start:'자유 플레이', daily:(n)=>`오늘의 도전 #${n}`, dailyDone:(n)=>`오늘의 도전 #${n} · 결과 보기`,
@@ -274,21 +281,22 @@ const I18N = {
     tipsTitle:'고득점 팁',
     tip1q:'큰 블록부터 처리하세요', tip1a:'3×3 정사각형이나 5칸 일자 블록은 자리가 금방 없어집니다. 트레이에 나오면 먼저 놓을 자리를 확보하세요.',
     tip2q:'가장자리부터 채우세요', tip2a:'판 가운데를 비워두면 어떤 모양이 와도 놓을 수 있습니다. 구석과 변부터 채우는 습관이 오래 버티는 비결입니다.',
-    tip3q:'두 줄을 동시에 노리세요', tip3a:'가로 한 줄과 세로 한 줄이 동시에 완성되도록 놓으면 콤보 보너스로 점수가 크게 오릅니다.',
-    faqTitle:'자주 묻는 질문', faqGq:'한 번에 받는 세 조각이 같은 색일 수 있나요?', faqGa:'아니요. 조각 색은 모양마다 일곱 색을 돌려 가며 정해 두지만, 한 번에 놓이는 세 조각 가운데 이미 쓰인 색이 나오면 다음 색으로 한 칸씩 밀어 세 조각의 색이 늘 서로 다르게 합니다. 바뀌는 것은 색뿐이고 모양과 나올 확률은 그대로입니다.', faqMore:'설치·소리·기록 저장처럼 모든 게임에 해당하는 질문은 <a href="/guide/#faq">게임 고르는 법의 공통 질문</a>에 모았습니다.',
+    tip3q:'두 줄을 동시에 노리세요', tip3a:'가로 한 줄과 세로 한 줄이 동시에 완성되도록 놓으면 콤보 보너스로 점수가 크게 오릅니다. 다만 그 자리를 기다리느라 판을 채워 두지는 마세요.',
+    faqTitle:'자주 묻는 질문', faqEq:'빈칸이 많은데 왜 게임이 끝났나요?', faqEa:'빈칸의 수가 아니라 모양이 문제입니다. 남은 조각이 통째로 들어갈 자리가 한 곳도 없으면 끝납니다. 한 규칙으로 1,000판을 돌려 보니 판이 끝날 때 빈칸이 평균 43칸이나 남아 있었습니다. 끝난 화면에 어떤 조각이 못 들어갔는지 적어 드립니다.', faqGq:'한 번에 받는 세 조각이 같은 색일 수 있나요?', faqGa:'아니요. 조각 색은 모양마다 일곱 색을 돌려 가며 정해 두지만, 한 번에 놓이는 세 조각 가운데 이미 쓰인 색이 나오면 다음 색으로 한 칸씩 밀어 세 조각의 색이 늘 서로 다르게 합니다. 바뀌는 것은 색뿐이고 모양과 나올 확률은 그대로입니다.', faqMore:'설치·소리·기록 저장처럼 모든 게임에 해당하는 질문은 <a href="/guide/#faq">게임 고르는 법의 공통 질문</a>에 모았습니다.',
     footer:'© 2026 Block Puzzle · 개인정보: 이 게임은 점수를 기기에만 저장하며, 광고 제공을 위해 Google 등 제3자 쿠키가 사용될 수 있습니다.',
     navPrivacy:'개인정보처리방침', navTerms:'이용약관', navAbout:'소개', home:'🏠 다른 게임',
     donate:'☕ 커피 한 잔 후원하기', donateTitle:'☕ 커피 한 잔', close:'닫기',
     donateHelp:'카카오톡 또는 카카오페이 앱 카메라로 스캔하세요 · 금액은 자유입니다.', donateLink:'💛 카카오페이로 후원하기', donateHint:'위 버튼을 누르면 카카오페이가 열립니다.',
     statPlays:'오늘 <b data-hp="plays.block-puzzle.today">–</b>판 · 누적 <b data-hp="plays.block-puzzle.total">–</b>판',
-    docTitle:'블록 퍼즐 — 심심할 때 한 판 | Block Puzzle', langBtn:'EN'
+    docTitle:'블록 퍼즐 무료 게임 — 설치 없이 바로, 10×10 | Block Puzzle', langBtn:'EN'
   },
   en: {
     title:'Block Puzzle', subtitle:'a quick round', title2:'Block Puzzle', score:'Score', best:'Best', lines:'Lines',
-    hint:'Drag blocks onto the board. Fill a full row or column to clear it.',
+    hint:'Drag blocks onto the board. Fill a full row or column to clear it. A faded piece has nowhere to go right now.',
     gameOver:'Game Over', again:'Play Again', share:'Share Score', start:'Start',
     startSub:'Place blocks on a 10×10 board.<br>Clear rows and columns to score.<br>1–3 minutes per round.',
-    newBest:'🎉 New best score!', finalSub:(l,t)=>`${l} lines · ${t} played`,
+    newBest:'🎉 New best score!', finalSub:(l,t,m)=>`${m?`${m} pieces · `:''}${l} lines · ${t} played`,
+    why:(w)=>`${w.empty} cells were free, but ${w.n===9?'the 3×3 square':w.n===5&&w.h===1?'the five-cell row':w.n===5&&w.w===1?'the five-cell column':w.n===5?'the five-cell corner':w.n===4&&w.h===1?'the four-cell row':w.n===4&&w.w===1?'the four-cell column':'a '+w.n+'-cell piece'} had nowhere to go.`,
     adPlaceholder:'', adPlaceholder2:'',
     copied:'Score copied', shareText:(s)=>`I scored ${s} in Block Puzzle! Try a round 👉 `,
     start:'Free Play', daily:(n)=>`Daily Challenge #${n}`, dailyDone:(n)=>`Daily #${n} · See result`,
@@ -303,8 +311,8 @@ const I18N = {
     tipsTitle:'Tips for High Scores',
     tip1q:'Deal with big blocks first', tip1a:'3×3 squares and 5-long bars run out of room fast. When one shows up in the tray, make space for it first.',
     tip2q:'Fill the edges first', tip2a:'Keeping the center open means any shape can still fit. Building from corners and edges is how you survive longer.',
-    tip3q:'Go for double clears', tip3a:'Placing a block that completes a row and a column at the same time gives a combo bonus.',
-    faqTitle:'FAQ', faqGq:'Can the three pieces in the tray share a colour?', faqGa:'No. Each shape has a colour assigned from a cycle of seven, but when a colour is already taken in the current tray it is shifted to the next one, so the three pieces always differ. Only the colour moves; the shapes and their odds stay the same.', faqMore:'Questions that apply to every game, such as installing, sound and where records are kept, are collected in the <a href="/guide/#faq">common questions of the guide</a>.',
+    tip3q:'Go for double clears', tip3a:'Placing a block that completes a row and a column at the same time gives a combo bonus. Just do not let the board fill up while you wait for one.',
+    faqTitle:'FAQ', faqEq:'Why did the game end with so many free cells?', faqEa:'It is the shape of the gaps that counts, not how many there are. A round ends when no remaining piece fits anywhere whole. Over 1,000 rounds played by one fixed rule, an average of 43 cells were still free at the end. The result card tells you which piece had no room.', faqGq:'Can the three pieces in the tray share a colour?', faqGa:'No. Each shape has a colour assigned from a cycle of seven, but when a colour is already taken in the current tray it is shifted to the next one, so the three pieces always differ. Only the colour moves; the shapes and their odds stay the same.', faqMore:'Questions that apply to every game, such as installing, sound and where records are kept, are collected in the <a href="/guide/#faq">common questions of the guide</a>.',
     footer:'© 2026 Block Puzzle · Privacy: scores are stored only on your device; third-party cookies (e.g. Google) may be used to serve ads.',
     navPrivacy:'Privacy Policy', navTerms:'Terms', navAbout:'About', home:'🏠 More games',
     donate:'☕ Buy me a coffee', donateTitle:'☕ Buy me a coffee', close:'Close',
@@ -465,6 +473,17 @@ function anyFits(){
     for (let r=0;r<N;r++) for (let c=0;c<N;c++) if (canPlace(p.shape,r,c)) return true; }
   return false;
 }
+/* 놓을 자리가 없는 조각에 표시를 해 둔다 — 그리기(흐리게)에만 쓰고 판정(anyFits)에는 쓰지 않는다 */
+function markFits(){
+  for (const p of tray){ p.fits = false;
+    if (!p.used) for (let r=0;r<N && !p.fits;r++) for (let c=0;c<N;c++) if (canPlace(p.shape,r,c)){ p.fits = true; break; } }
+}
+/* 판이 끝난 까닭 — 남은 조각 가운데 가장 큰 것과 그때 비어 있던 칸 수 */
+function endWhy(){
+  const left = tray.filter(p => !p.used).sort((a,b) => b.shape.length - a.shape.length)[0];
+  const b = bounds(left.shape);
+  return { n:left.shape.length, w:b.w, h:b.h, empty:grid.flat().filter(c => !c).length };
+}
 function place(p, r, c){
   for (const [dr,dc] of p.shape) grid[r+dr][c+dc] = p.color;
   p.used = true;
@@ -489,6 +508,7 @@ function place(p, r, c){
   } else { combo = 0; beep(300, .04); }
   score += gained;
   if (tray.every(q => q.used)) refillTray();
+  markFits();
   updateHud();
   if (!anyFits()) endGame();
 }
@@ -513,24 +533,25 @@ function newGame(m = 'free'){
   rng = m === 'daily' ? mulberry32(hashStr('hanpango-daily-' + runDay)) : Math.random;
   grid = Array.from({length:N}, () => Array(N).fill(null));
   score = 0; lines = 0; moves = 0; combo = 0; over = false; startTime = Date.now(); drag = null;
-  refillTray(); updateHud(); $('over').classList.remove('show'); $('start').classList.remove('show');
+  refillTray(); markFits(); updateHud(); $('over').classList.remove('show'); $('start').classList.remove('show');
   $('subtitle').textContent = m === 'daily' ? T('daily', dailyNo()) : T('subtitle');
   draw();
   ga('game_start', { game: GA_GAME });
   if (window.hpHit) window.hpHit('play', GA_GAME);
 }
 function fmtTime(ms){ const s = Math.round(ms/1000); return s < 60 ? `${s}s` : `${Math.floor(s/60)}m ${s%60}s`; }
+let lastWhy = null;     // 끝난 까닭(언어를 바꿔도 다시 그릴 수 있게 값으로 들고 있는다)
 let lastDaily = null;   // 게임오버 카드에 표시 중인 일일 도전 기록
 function endGame(){
-  over = true;
+  over = true; lastWhy = endWhy();
   const isNew = score >= best && score > 0 && score > (+localStorage.getItem('bp.bestPrev')||0);
   localStorage.setItem('bp.bestPrev', best);
   if (mode === 'daily'){
     /* ★시작 시점에 못박은 날짜·회차로 기록한다(T0909) */
-    const rec = { date: runDay || dayKey(), no: runNo || dailyNo(), score, lines, time: fmtTime(Date.now()-startTime), board: boardEmoji(), streak: bumpStreak() };
+    const rec = { date: runDay || dayKey(), no: runNo || dailyNo(), score, lines, time: fmtTime(Date.now()-startTime), moves, why: lastWhy, board: boardEmoji(), streak: bumpStreak() };
     localStorage.setItem('bp.daily', JSON.stringify(rec)); lastDaily = rec;
   } else lastDaily = null;
-  renderOver({ score, lines, time: fmtTime(Date.now()-startTime), isNew });
+  renderOver({ score, lines, moves, why: lastWhy, time: fmtTime(Date.now()-startTime), isNew });
   beep(220, .25, 'sawtooth', .05); vib([60,40,60]);
   setTimeout(() => $('over').classList.add('show'), 350);
   ga('game_over', { game: GA_GAME, score, moves, duration_s: Math.round((Date.now() - startTime) / 1000), daily: mode === 'daily' });
@@ -542,14 +563,15 @@ function renderOver(r){
   $('finalScore').textContent = r.score;
   $('newBest').textContent = r.isNew ? T('newBest') : '';
   $('streakLine').textContent = d ? T('streak', d.streak) : '';
-  $('finalSub').textContent = T('finalSub', r.lines, r.time);
+  $('finalSub').textContent = T('finalSub', r.lines, r.time, r.moves);
+  $('whyLine').textContent = r.why ? T('why', r.why) : '';   /* 옛 기록에는 없다 */
   $('btnAgain').textContent = d ? T('playFree') : T('again');
   $('btnShare').textContent = T('share');
 }
 function showDailyResult(){   // 오늘 이미 도전한 경우: 저장된 결과 카드
   const d = dailyRec(); if (!d) return;
   lastDaily = d; over = true; mode = 'daily';
-  renderOver({ score: d.score, lines: d.lines, time: d.time, isNew: false });
+  renderOver({ score: d.score, lines: d.lines, moves: d.moves, why: d.why, time: d.time, isNew: false });
   $('start').classList.remove('show'); $('over').classList.add('show');
 }
 function refreshStart(){
@@ -613,7 +635,7 @@ function draw(){
     if (p.used || (drag && drag.idx===i)) return;
     const b = bounds(p.shape);
     const ox = slotW*i + (slotW - (b.w)*ts)/2, oy = (trayPx.h - b.h*ts)/2;
-    for (const [dr,dc] of p.shape) drawBlock(tctx, ox+dc*ts, oy+dr*ts, ts, p.color);
+    for (const [dr,dc] of p.shape) drawBlock(tctx, ox+dc*ts, oy+dr*ts, ts, p.color, p.fits ? 1 : .3);
   });
   // 드래그 중 블록(손가락 위쪽에 띄움)
   if (drag){
@@ -672,7 +694,7 @@ document.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, {
 $('btnStart').onclick = () => newGame('free');
 $('btnDaily').onclick = () => dailyDoneToday() ? showDailyResult() : newGame('daily');
 $('btnAgain').onclick = () => newGame('free');
-$('btnLang').onclick = () => { lang = lang === 'ko' ? 'en' : 'ko'; applyLang(); refreshStart(); if (mode === 'daily' && !over) $('subtitle').textContent = T('daily', dailyNo()); if (over && lastDaily) renderOver({score:lastDaily.score, lines:lastDaily.lines, time:lastDaily.time, isNew:false}); else if (over) renderOver({score, lines, time: fmtTime(Date.now()-startTime), isNew:false}); ga('lang_switch', { lang }); };
+$('btnLang').onclick = () => { lang = lang === 'ko' ? 'en' : 'ko'; applyLang(); refreshStart(); if (mode === 'daily' && !over) $('subtitle').textContent = T('daily', dailyNo()); if (over && lastDaily) renderOver({score:lastDaily.score, lines:lastDaily.lines, moves:lastDaily.moves, why:lastDaily.why, time:lastDaily.time, isNew:false}); else if (over) renderOver({score, lines, moves, why:lastWhy, time: fmtTime(Date.now()-startTime), isNew:false}); ga('lang_switch', { lang }); };
 $('btnSound').onclick = () => { soundOn = !soundOn; localStorage.setItem('bp.sound', soundOn?'1':'0'); $('btnSound').textContent = soundOn ? '🔊' : '🔇'; if (soundOn) beep(600,.05,'sine',.04); };
 $('btnSound').textContent = soundOn ? '🔊' : '🔇';
 $('btnShare').onclick = async () => {

@@ -3,6 +3,7 @@
  * 무엇을 검증하나
  *   ① 한 트레이에 놓이는 세 조각의 색이 **항상 서로 다른가**(무지개 7색 순환 배정의 약속).
  *   ② 색 배정 규칙이 '조각 종류 → 7색 순환' 인가(겹치지 않을 때는 종류가 색을 정한다).
+ *   ④ 흐린 조각 표시(p.fits)가 놓을 때마다 실제 판과 맞는가 · ⑤ 끝난 까닭이 가장 큰 남은 조각과 빈칸 수를 말하는가.
  *   ③ 색을 바꾸면서 **뽑히는 모양은 하나도 달라지지 않았는가**(게임 로직 불변).
  *      같은 난수 흐름을 넣고 바뀌기 전 파일(git HEAD)과 모양 순서를 통째로 대조한다.
  *
@@ -37,6 +38,12 @@ const MUTATIONS = {
   'random-color': ['색을 조각 종류가 아니라 난수로 배정',
                    '  let k = s % COLORS.length;',
                    '  let k = Math.floor(Math.random() * COLORS.length);'],
+  'stale-fits': ['놓은 뒤 흐린 조각 표시를 다시 계산하지 않음',
+                 '  if (tray.every(q => q.used)) refillTray();\n  markFits();',
+                 '  if (tray.every(q => q.used)) { refillTray(); markFits(); }'],
+  'why-smallest': ['끝난 까닭에 가장 작은 조각을 적음',
+                   'b.shape.length - a.shape.length)[0]',
+                   'a.shape.length - b.shape.length)[0]'],
 };
 
 function extractScript(file, mutation) {
@@ -228,6 +235,30 @@ if (BASELINE) {
 } else {
   console.log('  (건너뜀) --baseline 을 주면 바뀌기 전 파일과 모양 순서를 대조한다');
 }
+
+/* ④⑤ 실제 newGame()·place() 로 끝까지 놓으며, 여기서 따로 센 답과 견준다(제품의 canPlace 를 쓰지 않는다) */
+let played;
+try {
+  played = vm.runInContext(`(function(){
+    const fitsHere = s => { for (let r=0;r<10;r++) for (let c=0;c<10;c++)
+      if (s.every(([a,b]) => r+a<10 && c+b<10 && !grid[r+a][c+b])) return true; return false; };
+    let steps=0, wrong=0, faded=0, whyWrong=0, mixed=0;
+    for (let g=0; g<200; g++){ newGame('free');
+      while (!over){
+        const opts=[]; for (const p of tray) if (!p.used) for (let r=0;r<10;r++) for (let c=0;c<10;c++) if (canPlace(p.shape,r,c)) opts.push([p,r,c]);
+        const o = opts[Math.floor(Math.random()*opts.length)]; place(o[0],o[1],o[2]); steps++;
+        for (const p of tray) if (!p.used){ if (p.fits !== fitsHere(p.shape)) wrong++; if (!p.fits) faded++; }
+      }
+      const left = tray.filter(p => !p.used).map(p => p.shape.length);
+      if (new Set(left).size > 1) mixed++;
+      if (lastWhy.n !== Math.max(...left) || lastWhy.empty !== grid.flat().filter(c => !c).length) whyWrong++;
+    }
+    return { steps, wrong, faded, whyWrong, mixed }; })()`, box);
+} catch (e) { console.error('판을 끝까지 놓지 못했다: ' + e.message); process.exit(2); }
+ok('흐린 조각 표시가 실제 판과 맞다(200판 · ' + played.steps + '수 · 흐린 조각 ' + played.faded + '번)',
+   played.wrong === 0 && played.faded > 0, played.wrong + '건 어긋남');
+ok('끝난 까닭이 가장 큰 남은 조각과 빈칸 수를 말한다(200판 · 크기가 섞여 남은 판 ' + played.mixed + ')',
+   played.whyWrong === 0 && played.mixed > 0, played.whyWrong + '판 어긋남');
 
 console.log('');
 console.log('==== 결과: PASS ' + pass + ' · FAIL ' + fail + ' ====');
