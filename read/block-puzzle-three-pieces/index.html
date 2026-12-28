@@ -6,11 +6,11 @@
 <meta name="naver-site-verification" content="15647470492d71996663997e5087b0e3908fb3c3" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>블록 퍼즐 잘하는 법 — 세 조각을 놓을 순서부터 정하기 | Block Puzzle Strategy — 한판고</title>
-<meta name="description" content="블록 퍼즐은 어떻게 놓아야 오래 갈까. 게임 코드를 그대로 돌려 같은 판 200개를 일곱 가지 방식으로 놓아 보니, 지울 수 있는 줄부터 쫓으면 평균 26.6개 만에 끝났고 왼쪽 위부터 차곡차곡 채우면 38.0개였습니다. 트레이의 세 조각을 놓을 순서와 자리를 한꺼번에 정하면 평균 173.4개·1,258점까지 갔습니다. 그렇게 해도 판이 끝날 때는 열에 다섯 넘게 3×3 조각이 놓일 자리를 못 찾았습니다.">
+<meta name="description" content="블록 퍼즐 잘하는 법을 게임 코드로 재 봤습니다. 오늘의 도전 1년치에서 판이 끝난 365번 가운데 290번은 3×3 빈자리가 없는 채 새 조각을 받은 때였고, 144번은 세 조각을 다 놓을 길이 남아 있었습니다. 순서 정하는 법과 빈칸별 위험도 표를 담았습니다.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="블록 퍼즐 잘하는 법 — 세 조각을 놓을 순서부터 정하기 | Block Puzzle Strategy — 한판고">
-<meta property="og:description" content="블록 퍼즐은 어떻게 놓아야 오래 갈까. 게임 코드를 그대로 돌려 같은 판 200개를 일곱 가지 방식으로 놓아 보니, 지울 수 있는 줄부터 쫓으면 평균 26.6개 만에 끝났고 왼쪽 위부터 차곡차곡 채우면 38.0개였습니다. 트레이의 세 조각을 놓을 순서와 자리를 한꺼번에 정하면 평균 173.4개·1,258점까지 갔습니다. 그렇게 해도 판이 끝날 때는 열에 다섯 넘게 3×3 조각이 놓일 자리를 못 찾았습니다.">
+<meta property="og:description" content="블록 퍼즐 잘하는 법을 게임 코드로 재 봤습니다. 오늘의 도전 1년치에서 판이 끝난 365번 가운데 290번은 3×3 빈자리가 없는 채 새 조각을 받은 때였고, 144번은 세 조각을 다 놓을 길이 남아 있었습니다. 순서 정하는 법과 빈칸별 위험도 표를 담았습니다.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hanpango.com/read/block-puzzle-three-pieces/">
 <meta property="og:image" content="https://hanpango.com/og-home.webp">
@@ -79,6 +79,13 @@
   th{color:var(--muted-2);font-weight:600}
   td:nth-child(n+2),th:nth-child(n+2){text-align:right}
   pre.board{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem;line-height:1.35;overflow-x:auto;margin:4px 0 10px}
+  .bds{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 12px}
+  .bds figure{margin:0;width:200px}
+  .bds figcaption{font-size:.82rem;color:var(--muted-2);margin-top:4px;line-height:1.5}
+  .bd{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .bd i{aspect-ratio:1;background:var(--bg);font-style:normal;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+  .bd i.b{background:var(--muted)}
+  .bd i.p{background:var(--sig);color:var(--on-sig)}
   .en-title{font-size:1.25rem;margin:0 0 10px;color:var(--text)}
 </style>
 </head>
@@ -91,7 +98,16 @@
 
 <main>
   <div class="langbar"><a href="#en">English ↓</a><a href="/block-puzzle/">블록 퍼즐 하러 가기</a><a href="/">게임 목록</a></div>
-  <p class="updated">2026년 11월 4일 · 11월 21일 보강(2027년 오늘의 도전 365판) · 한판고 · 수치는 <a href="/block-puzzle/">블록 퍼즐</a>의 게임 코드(조각 뽑기·놓기·줄 지우기·점수 규칙)를 그대로 돌려, 같은 판 200개를 놓는 방식만 다른 가상 플레이어 일곱이 끝까지 놓아 본 결과입니다</p>
+  <p class="updated">2026년 11월 4일 · 12월 29일 보강(판이 끝나는 때, 마지막 세 조각 되짚기, 365판 다시 셈) · 한판고 · 수치는 <a href="/block-puzzle/">블록 퍼즐</a>의 게임 코드(조각 뽑기·놓기·줄 지우기·점수 규칙)를 그대로 돌려, 같은 판 200개를 놓는 방식만 다른 가상 플레이어 일곱이 끝까지 놓아 본 결과입니다</p>
+
+  <section>
+    <h2>먼저 답부터</h2>
+    <ul>
+      <li><strong>3×3 빈자리를 지키세요.</strong> 새 세 조각을 받을 때 3×3 자리가 있으면 그 묶음에서 판이 끝난 일은 478번에 한 번, 없으면 열두 번에 한 번이었습니다.</li>
+      <li><strong>첫 조각을 놓기 전에 셋의 자리를 다 보세요.</strong> 끝난 365판 가운데 144판은 마지막 세 조각을 모두 놓을 길이 남아 있었습니다.</li>
+      <li><strong>큰 것부터, 벽과 블록에 붙여서.</strong> 아무 데나 놓을 때보다 놓은 조각이 열 배 넘게 늘었습니다.</li>
+    </ul>
+  </section>
 
   <section>
     <h2>판은 점수가 아니라 자리가 없을 때 끝난다</h2>
@@ -126,34 +142,67 @@
   </section>
 
   <section>
+    <h2>빈칸 수보다 3×3 자리가 먼저다</h2>
+    <p>2027년 오늘의 도전 365판을 아래에 적은 규칙으로 끝까지 놓으면서, 새 세 조각을 받는 순간 39,341번을 모두 적었습니다. 그때 판의 빈칸이 몇 개였는지, 3×3이 들어갈 자리가 있었는지, 그리고 <strong>그 세 조각을 다 놓지 못하고 판이 끝났는지</strong>를 나누어 센 표입니다.</p>
+    <table>
+      <tr><th>받을 때 빈칸</th><th>3×3 자리 있음</th><th>3×3 자리 없음</th></tr>
+      <tr><td>60칸 이상</td><td>0.005%</td><td>3.6%</td></tr>
+      <tr><td>50~59칸</td><td>0.2%</td><td>6.9%</td></tr>
+      <tr><td>40~49칸</td><td>1.3%</td><td>7.8%</td></tr>
+      <tr><td>40칸 미만</td><td>4.8%</td><td>17.0%</td></tr>
+    </table>
+    <p>빈칸이 쉰 칸 넘게 남아도 3×3 자리가 없으면, 빈칸이 마흔 칸이 안 되지만 자리가 있는 판보다 더 자주 끝났습니다. 3×3 자리가 없는 채 조각을 받은 일은 전체의 8.8%뿐인데, 판이 끝난 365번 가운데 290번이 거기서 나왔습니다. 꼭 3×3 조각이 와서만은 아닙니다. 3×3 자리도 없다는 것은 빈칸이 잘게 흩어졌다는 신호라서 다섯 칸짜리도 함께 막힙니다. <strong>빈칸을 세지 말고, 세 칸씩 네모난 자리가 하나라도 보이는지</strong> 살피세요. 안 보이면 다음 묶음을 받기 전에 줄부터 지워 자리를 내야 합니다.</p>
+  </section>
+
+  <section>
+    <h2>끝난 판 열에 넷은 살릴 수 있었다</h2>
+    <p>같은 365판에서 마지막 세 조각을 받은 순간으로 돌아가, 놓는 순서와 자리를 모든 경우로 다시 따져 보았습니다. <strong>144판(39%)은 세 조각을 다 놓을 길이 있었습니다.</strong> 그중 79판은 자리 고르는 규칙은 그대로 두고 순서만 바꿔도 풀렸습니다. 아래는 1월 31일 조각 순서로 놓다가 77개에서 끝난 판입니다. 남은 셋은 세로 다섯 칸 막대, 가로 네 칸 막대, 세 칸 ㄴ자였습니다.</p>
+    <div class="bds">
+      <figure><div class="bd" role="img" aria-label="막힌 경우: 세로 다섯 칸 막대를 위쪽에 놓은 판"><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="p">1</i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="p">1</i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i class="p">1</i><i class="b"></i><i></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="p">1</i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i><i class="p">1</i><i class="b"></i><i></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="p">2</i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="p">2</i><i class="p">2</i><i class="b"></i></div><figcaption>막힌 경우. 다섯 칸 막대(1)를 위쪽에 놓자, 하나뿐이던 가로 네 칸 자리가 끊겼습니다.</figcaption></figure>
+      <figure><div class="bd" role="img" aria-label="다 놓은 경우: 세로 다섯 칸 막대를 아래쪽에 놓은 판"><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i class="p">2</i><i class="p">2</i><i class="p">2</i><i class="p">2</i><i class="b"></i><i></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="p">3</i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="p">3</i><i></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="b"></i><i class="p">3</i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="b"></i><i class="p">3</i><i class="b"></i><i class="b"></i><i class="p">1</i><i></i><i class="b"></i><i class="b"></i><i></i><i></i><i class="b"></i><i class="p">3</i><i class="b"></i><i class="b"></i><i class="p">1</i><i class="p">1</i><i class="b"></i></div><figcaption>다 놓은 경우. 네 칸 막대(2)를 그 자리에 넣고, 다섯 칸 막대(3)는 같은 세로줄 아래쪽에 놓습니다.</figcaption></figure>
+    </div>
+    <p>요령은 큰 것이 아니라 <strong>갈 곳이 하나뿐인 조각부터</strong> 자리를 주는 것입니다. 평소에는 큰 것부터 놓되, 판이 빽빽해지면 조각마다 갈 곳이 몇 군데인지 먼저 세어 보세요. 막혔을 때 그 묶음의 처음으로 돌아가 세 조각을 다 놓을 길을 찾게 했더니, 365판 평균이 322.2개에서 454.5개로 41% 늘었습니다. 실제 게임에는 되돌리기가 없으니 첫 조각을 집기 전에 해야 할 일입니다.</p>
+  </section>
+
+  <section>
     <h2>2027년 오늘의 도전 365판을 한 규칙으로 놓아 보면</h2>
-    <p>오늘의 도전은 날짜로 난수 씨앗을 만들어, 그날 도전하는 모든 사람에게 같은 조각 순서를 줍니다. 그래서 1년치 순서를 미리 뽑아 볼 수 있습니다. 2027년 1월 1일(#132)부터 12월 31일(#496)까지 365판의 조각 순서를 게임 코드 그대로 뽑아, 사람이 따라 할 수 있을 만큼 단순한 규칙 하나로 끝까지 놓아 보았습니다. 규칙은 이렇습니다. 트레이에서 가장 큰 조각부터 집고, 줄을 지울 수 있는 자리가 있으면 그곳에, 없으면 벽과 이미 놓인 블록에 가장 많이 맞닿는 자리에 놓습니다.</p>
-    <p>365판 평균은 <strong>327.3개·2,479점</strong>, 가운데값은 248개였습니다. 그런데 날마다 차이가 아주 큽니다. 가장 짧게 끝난 날은 10월 23일(#427)로 26개·143점, 그다음이 9월 16일 29개와 5월 10일 38개였습니다. 가장 오래 간 날은 12월 24일(#489)로 2,018개·15,350점, 그다음이 3월 18일 1,421개와 12월 26일 1,403개였습니다. 놓는 규칙은 하나도 바꾸지 않았는데 짧은 날과 긴 날이 일흔 배 넘게 벌어졌습니다. 60개를 못 넘긴 날이 23일, 200개를 넘긴 날이 218일이었습니다. 새해 첫날은 107개, 설 전날인 2월 6일은 620개, 어린이날은 665개, 크리스마스는 368개였습니다.</p>
+    <p>오늘의 도전은 날짜로 난수 씨앗을 만들어, 그날 도전하는 모든 사람에게 같은 조각 순서를 줍니다. 그래서 1년치 순서를 미리 뽑아 볼 수 있습니다. 2027년 1월 1일(#132)부터 12월 31일(#496)까지 365판의 조각 순서를 게임 코드 그대로 뽑아, 사람이 따라 할 수 있을 만큼 단순한 규칙 하나로 끝까지 놓아 보았습니다. 규칙은 이렇습니다. 트레이에서 가장 큰 조각부터 집고, 줄을 지울 수 있는 자리가 있으면 그곳에, 없으면 벽과 이미 놓인 블록에 가장 많이 맞닿는 자리에 놓습니다. 그런 자리가 여럿이면 위쪽, 그다음 왼쪽을 고릅니다. <a href="/block-puzzle/#read">게임 화면 아래 점수표</a>의 「세 가지 규칙」과 같은 규칙입니다.</p>
+    <p>365판 평균은 <strong>322.2개·2,441점</strong>, 가운데값은 248개였습니다. 그런데 날마다 차이가 아주 큽니다. 가장 짧게 끝난 날은 10월 23일(#427)로 26개·143점, 그다음이 9월 16일 29개였습니다. 가장 오래 간 날은 3월 18일(#208)로 1,421개·11,104점, 그다음이 3월 27일 1,217개와 8월 21일 1,202개였습니다. 놓는 규칙은 하나도 바꾸지 않았는데 짧은 날과 긴 날이 쉰 배 넘게 벌어졌습니다. 60개를 못 넘긴 날이 23일, 200개를 넘긴 날이 215일이었습니다. 새해 첫날은 107개, 설 전날인 2월 6일은 959개, 어린이날은 665개, 크리스마스는 368개였습니다.</p>
     <p>그러니 오늘 점수가 어제보다 낮다고 해서 솜씨가 줄었다고 볼 일은 아닙니다. 순서가 어려운 날이 있을 뿐입니다. 점수를 견줄 때는 다른 날의 자기 기록보다 <strong>같은 날 같은 순서를 받은 친구의 점수</strong>와 견주는 편이 정확합니다. 오늘의 도전이 모두에게 같은 순서를 주는 까닭이 여기에 있습니다.</p>
-    <p>이 규칙은 위 표의 일곱 플레이어와 자리 고르는 기준이 달라서, 숫자를 위 표와 바로 견주면 안 됩니다. 다만 맞닿는 면이 가장 많은 자리를 고르는 기준 하나로 평균이 수백 개로 뛴 것을 보면, 순서만큼이나 어디에 놓느냐가 크게 작용한다는 점은 분명합니다.</p>
+    <p>규칙을 하나씩 빼 보면 무엇이 판을 끌고 가는지 보입니다. 같은 365판입니다.</p>
+    <table>
+      <tr><th>놓는 규칙</th><th>놓은 조각(평균)</th><th>점수(평균)</th></tr>
+      <tr><td>세 규칙 모두</td><td>322.2</td><td>2,441</td></tr>
+      <tr><td>크기를 따지지 않고 온 차례대로</td><td>252.7</td><td>1,892</td></tr>
+      <tr><td>지울 줄을 따로 챙기지 않음</td><td>99.0</td><td>788</td></tr>
+      <tr><td>붙여 놓지 않고 왼쪽 위부터</td><td>66.1</td><td>437</td></tr>
+      <tr><td>붙여 놓지 않고 아무 데나</td><td>30.1</td><td>159</td></tr>
+    </table>
+    <p>가장 크게 무너지는 것은 붙여 놓기를 뺐을 때입니다. 줄은 지울 수 있을 때 지워야 하지만, 지울 줄이 없는 수를 어디에 놓느냐가 더 크게 갈랐습니다. 이 규칙은 앞의 일곱 플레이어와 자리 고르는 기준이 달라서, 두 표의 숫자를 바로 견주면 안 됩니다.</p>
+    <p>12월 29일에 계산 프로그램을 새로 짜서 365판을 다시 셌습니다. 전에 실었던 평균 327.3개는 자리가 여럿일 때 고르는 기준까지 적어 두지 않아 그대로 되풀이할 수 없었기에, 기준을 밝히고 이 절과 다음 두 절의 값을 새 값으로 바꾸었습니다.</p>
   </section>
 
   <section>
     <h2>같은 날, 순서만 바꾸면</h2>
-    <p>자리 고르는 기준은 그대로 두고 순서만 뒤집어 가장 작은 조각부터 놓게 했습니다. 365판 평균은 <strong>203.5개·1,501점</strong>, 가운데값 158개로, 큰 조각부터 놓은 쪽의 열에 여섯 남짓이었습니다. 날마다 맞대 보면 큰 조각부터가 더 오래 간 날이 224일, 작은 조각부터가 더 오래 간 날이 127일, 똑같이 끝난 날이 14일이었습니다.</p>
+    <p>자리 고르는 기준은 그대로 두고 순서만 뒤집어 가장 작은 조각부터 놓게 했습니다. 365판 평균은 <strong>203.4개·1,501점</strong>, 가운데값 161개로, 큰 조각부터 놓은 쪽의 열에 여섯 남짓이었습니다. 날마다 맞대 보면 큰 조각부터가 더 오래 간 날이 230일, 작은 조각부터가 더 오래 간 날이 123일, 똑같이 끝난 날이 12일이었습니다.</p>
     <p>큰 조각부터가 늘 이기는 것은 아닙니다. 열흘에 사흘 넘게는 작은 조각부터가 더 오래 갔습니다. 그래도 둘 중 하나를 골라 몸에 익혀야 한다면 큰 조각부터가 낫다는 결론은 200판에서도, 1년치 오늘의 도전에서도 같았습니다.</p>
   </section>
 
   <section>
     <h2>3×3은 언제 오고, 언제 위험한가</h2>
     <p>조각 순서만 놓고 세어 보면, 3×3이 처음 나오는 트레이는 평균 14.3번째, 가운데값 11번째였습니다. 첫 트레이부터 3×3이 들어 있는 날이 29일, 세 번째 트레이까지 오는 날이 70일, 열 번째까지 오는 날이 179일로 절반쯤이었습니다. 스무 번째 트레이가 지나서야 오는 날도 95일 있었고, 가장 늦은 날은 1월 24일로 72번째 트레이에서 처음 왔습니다. 첫 50트레이 안에 3×3이 끼는 트레이는 평균 3.46개였고, 한 트레이에 3×3이 두 개 함께 오는 일이 첫 50트레이 안에 있었던 날도 27일이었습니다.</p>
-    <p>위의 큰 조각부터 규칙으로 놓았을 때 판이 끝난 순간을 보면, 트레이에 3×3이 남아 있던 날이 179일(49%), 다섯 칸짜리가 남은 날이 146일, 그보다 작은 조각만 남은 날이 40일이었습니다. 200판 실험과 마찬가지로 1년치에서도 판을 끝내는 것은 대개 큰 조각이었습니다.</p>
-    <p>그렇다고 3×3이 일찍 오는 날이 나쁜 날은 아니었습니다. 3×3이 다섯 번째 트레이 안에 처음 온 106일은 평균 308.9개, 열여섯 번째 트레이가 지나서 온 124일은 343.5개로 차이가 크지 않았습니다. 판이 비어 있을 때 오는 3×3은 들어갈 자리가 넉넉합니다. 위험한 것은 판이 반 넘게 찼을 때 오는 3×3입니다. 첫 트레이 세 조각의 칸 수는 날에 따라 5칸에서 23칸까지, 평균 11.2칸이었고, 다섯 칸 막대가 첫 트레이에 끼는 날은 97일이었습니다.</p>
+    <p>위의 큰 조각부터 규칙으로 놓았을 때 판이 끝난 순간을 보면, 트레이에 3×3이 남아 있던 날이 178일(49%), 다섯 칸짜리가 남은 날이 148일, 그보다 작은 조각만 남은 날이 39일이었습니다. 200판 실험과 마찬가지로 1년치에서도 판을 끝내는 것은 대개 큰 조각이었습니다.</p>
+    <p>그렇다고 3×3이 일찍 오는 날이 나쁜 날은 아니었습니다. 3×3이 다섯 번째 트레이 안에 처음 온 106일은 평균 304.2개, 열여섯 번째 트레이부터 온 124일은 333.8개로 차이가 크지 않았습니다. 판이 비어 있을 때 오는 3×3은 들어갈 자리가 넉넉합니다. 위험한 것은 판이 반 넘게 찼을 때 오는 3×3입니다. 첫 트레이 세 조각의 칸 수는 날에 따라 5칸에서 23칸까지, 평균 11.2칸이었고, 다섯 칸 막대가 첫 트레이에 끼는 날은 97일이었습니다.</p>
   </section>
 
   <section>
     <h2>이렇게 놓으면 오래 간다</h2>
     <ul>
       <li><strong>첫 조각을 집기 전에 세 개의 자리를 다 정한다</strong>: 셋 중 하나라도 들어갈 곳이 없으면 판이 끝나니, 첫 수는 나머지 둘이 들어갈 자리를 남기는 수여야 합니다.</li>
-      <li><strong>큰 조각부터 넣는다</strong>: 다섯 칸짜리와 큰 L자를 먼저, 한두 칸짜리는 마지막 틈 메우기로 아껴 두세요.</li>
-      <li><strong>3×3 자리를 하나 비워 둔다</strong>: 드물게 오지만 오면 판을 끝냅니다. 판 한쪽에 3×3 빈칸 하나를 지켜 두세요.</li>
+      <li><strong>큰 조각부터 넣되, 갈 곳이 하나뿐인 조각이 있으면 그것부터</strong>: 다섯 칸짜리와 큰 ㄴ자를 먼저, 한두 칸짜리는 마지막 틈 메우기로 아껴 두세요.</li>
+      <li><strong>3×3 자리를 하나 비워 둔다</strong>: 묶음을 새로 받기 전에 3×3 빈자리가 보이는지 확인하세요. 안 보이면 줄을 지워 자리부터 냅니다.</li>
       <li><strong>벽과 블록에 붙여 놓는다</strong>: 지울 줄이 없을 때는 맞닿는 면이 가장 많은 자리를 고르세요. 빈자리가 조각조각 흩어지지 않습니다.</li>
-      <li><strong>줄 지우기를 쫓지 않는다</strong>: 한쪽 가장자리부터 빈틈없이 채우면 줄은 저절로 지워집니다. 지우려고 조각을 흩어 놓으면 큰 빈자리가 먼저 없어집니다.</li>
+      <li><strong>줄은 지울 수 있을 때 지우되 그것만 쫓지 않는다</strong>: 한쪽 가장자리부터 빈틈없이 채우면 줄은 저절로 지워집니다. 지우려고 조각을 흩어 놓으면 큰 빈자리가 먼저 없어집니다.</li>
     </ul>
     <p>이 수치는 같은 판 200개와 2027년 오늘의 도전 365판을 가상 플레이어로 놓아 본 값이라 실제 판은 사람마다 다르게 흘러갑니다. 절대 숫자보다 위의 비교를 읽어 주세요.</p>
     <p><a class="cta" href="/block-puzzle/">▶ 블록 퍼즐 한판</a></p>
@@ -163,7 +212,7 @@
 
   <div lang="en">
   <h2 id="en" class="en-title">Block Puzzle strategy: decide the order of all three pieces first</h2>
-  <p class="updated">4 November 2026 · Hanpango · figures come from running the actual <a href="/block-puzzle/">Block Puzzle</a> game code (piece draw, placement, line clears and scoring) on the same 200 boards with seven simulated players that differ only in how they place pieces</p>
+  <p class="updated">4 November 2026 · updated 29 December · Hanpango · figures come from running the actual <a href="/block-puzzle/">Block Puzzle</a> game code (piece draw, placement, line clears and scoring) on the same 200 boards with seven simulated players that differ only in how they place pieces</p>
 
   <section>
     <h2>The round ends when nothing fits</h2>
@@ -187,7 +236,12 @@
 
   <section>
     <h2>All 365 Daily Challenges of 2027, one rule</h2>
-    <p>The Daily Challenge seeds its piece order from the date, so a whole year can be drawn in advance. We drew #132 (1 January 2027) to #496 (31 December 2027) with the game's own code and played each with a rule a person can follow: take the biggest piece first, clear a line if possible, otherwise put it where it touches the most walls and placed blocks. Average 327.3 pieces and 2,479 points (median 248), but the same rule ranged from 26 pieces on 23 October to 2,018 on 24 December, so compare scores with friends on the same day rather than with your own past days. This spot rule differs from the seven players above, so do not compare those figures directly. Keeping the spot rule and placing the smallest piece first averaged 203.5 pieces; biggest first lasted longer on 224 days, smallest first on 127, with 14 ties. The first 3×3 arrives in tray 14.3 on average (median 11, as late as tray 72 on 24 January), and 179 of the 365 rounds ended with a 3×3 left in the tray. An early 3×3 was not a bad sign: days with it inside the first five trays averaged 308.9 pieces against 343.5 when it came after tray 15. The dangerous 3×3 is the one that arrives on a crowded board.</p>
+    <p>The Daily Challenge seeds its piece order from the date, so a whole year can be drawn in advance. We drew #132 (1 January 2027) to #496 (31 December 2027) with the game's own code and played each with a rule a person can follow: take the biggest piece first, clear a line if possible, otherwise put it where it touches the most walls and placed blocks. Average 322.2 pieces and 2,441 points (median 248), but the same rule ranged from 26 pieces on 23 October to 1,421 on 18 March, so compare scores with friends on the same day rather than with your own past days. Ties go to the topmost, then leftmost spot; the year was recounted on 29 December with that stated. Dropping one rule at a time gives 252.7 pieces without size order, 99.0 without looking for clears and 66.1 when pieces fill from the top left instead of hugging walls and blocks. Placing the smallest piece first averaged 203.4; biggest first lasted longer on 230 days, smallest first on 123, with 12 ties. The first 3×3 arrives in tray 14.3 on average (median 11, as late as tray 72 on 24 January), and 178 of the 365 rounds ended with a 3×3 left in the tray. An early 3×3 was not a bad sign: days with it inside the first five trays averaged 304.2 pieces against 333.8 when it came after tray 15. The dangerous 3×3 is the one that arrives on a crowded board.</p>
+  </section>
+
+  <section>
+    <h2>Watch for 3×3 room, then check all three pieces</h2>
+    <p>Across those 365 rounds the tray was refilled 39,341 times. With room for a 3×3 on the board, the round ended within that tray once in 478 refills; without it, once in twelve. Only 8.8% of refills had no 3×3 room, yet 290 of the 365 endings came from them, whatever the number of free cells. We also went back to the last tray of every round and tried every order and spot: <strong>144 of 365 (39%) could still have placed all three pieces</strong>, 79 of them by changing the order alone. When the board is tight, place the piece that has only one possible home first. A player who replanned a stuck tray this way went from 322.2 to 454.5 pieces on average.</p>
     <p><a class="cta" href="/block-puzzle/">▶ Play Block Puzzle</a></p>
   </section>
   </div>
