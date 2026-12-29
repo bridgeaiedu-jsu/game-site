@@ -23,6 +23,7 @@
  *   ⑩ 지목: 시민을 지목하면 라이어 승(도망) · 라이어를 지목하면 역전 기회 → 맞히면 라이어 승(역전)
  *      · 틀리면 시민 승
  *   ⑪ 판 하나를 끝까지 도는 동안 네트워크 요청 0
+ *   ⑬ 비슷한 낱말 묶음: 모든 제시어가 ★정확히 한 묶음에 · 묶음마다 3개 이상 · 바보 모드 라이어 낱말은 ★같은 묶음
  *   ⑫ 인원 단추는 3~8 · 한국어·영어 문구 키가 대칭
  *
  * ★못 보는 것(정직 고지): 낱말이 정말 모두가 아는 말인지, 상표·실존 인물이 아닌지는 사람이 검수한다.
@@ -288,6 +289,43 @@ function run(htmlPath){
     ok('바보 모드: 라이어도 같은 주제의 다른 낱말을 받고, 카드에 「라이어」라는 말이 없다', bad2.length === 0, bad2.slice(0, 2).join(' · '));
   }
 
+  /* ⑬ 비슷한 낱말 묶음 */
+  {
+    const bad = [], groupOf = new Map();
+    let groups = 0;
+    for (const t of TOPICS){
+      const gs = (A.near && A.near[t.id]) || [];
+      if (!gs.length) bad.push(`${t.id} 묶음 없음`);
+      gs.forEach((g, gi) => {
+        groups++;
+        const names = g.split('·');
+        if (names.length < 3) bad.push(`${t.id} 「${g}」 ${names.length}개`);
+        for (const w of names){
+          if (!t.words.some(x => x[0] === w)) bad.push(`${t.id} 표에 없는 말 「${w}」`);
+          if (groupOf.has(w)) bad.push(`두 묶음에 든 말 「${w}」`);
+          groupOf.set(w, t.id + ':' + gi);
+        }
+      });
+      for (const w of t.words) if (!groupOf.has(w[0])) bad.push(`${t.id} 묶음 없는 말 「${w[0]}」`);
+    }
+    ok('모든 제시어는 정확히 한 묶음에 들고, 묶음은 3개 이상이다', bad.length === 0, bad.length ? bad.slice(0, 3).join(' · ') : `묶음 ${groups}개 · 낱말 ${groupOf.size}개`);
+
+    const far = [], pairs = new Set();
+    for (let s = 1; s <= 4000; s++){
+      const p = A.plan(s * 7127, 5, 'mix', 'fool', []);
+      const T = TOPICS[tIdx(p.topic)];
+      const w = T.words[p.wordIdx][0], l = T.words[p.liarWordIdx][0];
+      pairs.add(w + '/' + l);
+      if (!groupOf.has(w) || groupOf.get(w) !== groupOf.get(l)) far.push(`${w}/${l}`);
+    }
+    ok('바보 모드 라이어의 낱말은 제시어와 같은 묶음에서 나온다', far.length === 0, far.length ? `어긋남 ${far.length}/4000 — ${far.slice(0, 3).join(', ')}` : `4,000판 · 서로 다른 짝 ${pairs.size}가지`);
+
+    /* 화면 설명에 적은 묶음 수·낱말 수는 표에서 센 값이어야 한다 */
+    ok('설명에 적은 묶음 수와 낱말 수가 표와 같다',
+       raw.split(`<strong>${groups}묶음</strong>`).length === 3 && raw.split(`<strong>${groups} groups</strong>`).length === 2 &&
+       raw.includes(`제시어 ${groupOf.size}개를`) && raw.includes(`the ${groupOf.size} words are split`), `${groups}묶음 · ${groupOf.size}개`);
+  }
+
   /* ⑥ 역전 보기 */
   {
     const bad = [];
@@ -442,8 +480,14 @@ const MUTATIONS = [
                           "return { role: 'liar', word: w, topic: tName, note: T('youAreLiar') };") },
   { name: 'fool-same-word', why: '바보 모드 라이어가 제시어를 그대로 받는다',
     catches: '바보 모드: 라이어도 같은 주제의 다른 낱말을 받고, 카드에 「라이어」라는 말이 없다',
-    apply: s => s.replace('var liarWordIdx = mode === \'fool\' ? others[Math.floor(rnd() * others.length)] : -1;',
+    apply: s => s.replace('var liarWordIdx = mode === \'fool\' ? near[Math.floor(rnd() * near.length)] : -1;',
                           'var liarWordIdx = mode === \'fool\' ? wordIdx : -1;') },
+  { name: 'fool-far-word', why: '바보 모드 라이어의 낱말을 주제 전체에서 뽑는다(2026-12-30 이전 모양)',
+    catches: '바보 모드 라이어의 낱말은 제시어와 같은 묶음에서 나온다',
+    apply: s => s.replace("var near = mode === 'fool' ? nearOf(T, wordIdx) : [];", 'var near = [];') },
+  { name: 'near-word-dropped', why: '묶음에서 낱말 하나를 빠뜨린다',
+    catches: '모든 제시어는 정확히 한 묶음에 들고, 묶음은 3개 이상이다',
+    apply: s => s.replace("'나비·꿀벌·개미'", "'나비·꿀벌'") },
   { name: 'choices-miss-answer', why: '역전 보기에 제시어를 넣지 않는다',
     catches: '역전 보기는 8개 · 겹침 0 · 제시어 포함 · 전부 같은 주제',
     apply: s => s.replace('var choices = [wordIdx];', 'var choices = [others[others.length - 1]];') },
