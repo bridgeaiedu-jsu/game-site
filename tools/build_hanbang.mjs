@@ -6,6 +6,9 @@
  *   - 규칙: 같은 파일의 두음법칙 코드(CHO ~ alts)를 글자 그대로 페이지 스크립트에 끼운다.
  *   - 표: 페이지의 AUTO 표시 사이를 이 도구가 쓴다. 손으로 고치지 말 것.
  *
+ *   - 읽을거리(/read/wordchain-killer-words/)의 「덫」 절: 끝 글자마다 받는 쪽의 승패를 뒤에서부터 풀고,
+ *     이기는 길을 게임의 상대 고르기 함수와 실제로 두어 본 뒤 그 숫자로 절을 쓴다. 한 판이라도 지면 만들지 않는다.
+ *
  * 사용법
  *   node tools/build_hanbang.mjs .           (만들기)
  *   node tools/build_hanbang.mjs . --check   (게이트 — 다시 만든 결과가 저장본과 다르면 실패)
@@ -18,6 +21,7 @@ const root = path.resolve(process.argv[2] || '.');
 const check = process.argv.includes('--check');
 const gamePath = path.join(root, 'wordchain/index.html');
 const pagePath = path.join(root, 'wordchain/hanbang/index.html');
+const readPath = path.join(root, 'read/wordchain-killer-words/index.html');
 
 function indeterminate(msg) { console.error('판정 불가: ' + msg); process.exitCode = 2; }
 
@@ -209,6 +213,123 @@ ${rows(rescuedTop, true)}
   };
 }
 
+/* ───────── 읽을거리의 「덫」 절 ─────────
+   rank(끝 글자) = 그 글자를 ★받는 쪽의 결말. 0 이을 말 없음(짐) · 홀수 n 내 말 (n+1)/2 개 안에 이김 · 짝수 어떻게 받아도 짐 ·
+   없음 어느 쪽도 끝까지 몰지 못함. 이기는 길에서 rank 는 한 수마다 줄어 같은 글자를 두 번 지나지 않으므로 낱말 재사용 금지에 걸리지 않는다. */
+function loadGame(src) {
+  const h = src.indexOf('function hashStr'), h2 = src.indexOf('const dailySeedKey');
+  const p = src.indexOf('const TURN_MS'), q = src.indexOf('/* ======================= 상태 =');
+  if (h < 0 || h2 < h || p < 0 || q < p) return null;
+  return new Function(src.slice(h, h2) + src.slice(p, q) +
+    '\nreturn { EASY, WORDS, AI_SET, BY_FIRST, START_MIN_FOLLOW, startWordOf, aiPick, followers, candidates, alts, mulberry32 };')();
+}
+
+function solve(G) {
+  const last = w => w[w.length - 1];
+  const next = ch => G.alts(ch).flatMap(f => G.BY_FIRST.get(f) || []);
+  const byEnd = new Map();
+  for (const w of G.WORDS) { const c = last(w); if (!byEnd.has(c)) byEnd.set(c, []); byEnd.get(c).push(w); }
+  const ends = [...byEnd.keys()], R = new Map();
+  for (let k = 0; ; k++) {
+    const add = ends.filter(s => !R.has(s) && (k % 2
+      ? next(s).some(w => R.get(last(w)) % 2 === 0)
+      : next(s).every(w => R.has(last(w)))));
+    if (!add.length && k > 0) break;
+    for (const s of add) R.set(s, k);
+  }
+  const rank = w => R.get(last(w));
+  const common = list => [...list.filter(w => G.AI_SET.has(w)), ...list.filter(w => !G.AI_SET.has(w))];
+  const finish = ch => common(next(ch).filter(w => rank(w) === 0))[0];
+
+  const kind = r => (r === undefined ? 'open' : r === 0 ? 'dead' : r % 2 ? 'win' : 'trap');
+  const chars = { open: 0, dead: 0, win: 0, trap: 0 }, words = { open: 0, dead: 0, win: 0, trap: 0 };
+  for (const s of ends) { const k = kind(R.get(s)); chars[k]++; words[k] += byEnd.get(s).length; }
+  const none = new Set();
+  const starts = G.EASY.filter(w => G.followers(w, none) >= G.START_MIN_FOLLOW);
+  const tally = list => { const t = { 1: 0, 3: 0, 5: 0, open: 0, other: 0 };
+    for (const w of list) { const r = rank(w); if (r === undefined) t.open++; else if (r in t) t[r]++; else t.other++; } return t; };
+  const days = [];
+  for (let d = Date.UTC(2027, 0, 1); d < Date.UTC(2028, 0, 1); d += 864e5)
+    days.push(G.startWordOf('hanpango-daily-wordchain-' + new Date(d).toISOString().slice(0, 10)));
+
+  /* 이기는 길을 실제로 두어 본다 — 상대는 사전 전체에서 무작위 · 게임의 쉬움·보통·어려움 */
+  const rng = G.mulberry32(20261231);
+  let played = 0, lost = 0, most = 0;
+  const winnable = starts.filter(w => rank(w) % 2 === 1);
+  for (const opp of ['any', 'easy', 'normal', 'hard']) for (const st of winnable) for (let i = 0; i < 50; i++) {
+    const used = new Set([st]);
+    let cur = st, mine = 0;
+    played++;
+    for (;;) {
+      const good = G.candidates(cur, used, G.BY_FIRST).filter(w => rank(w) === rank(cur) - 1);
+      if (!good.length) { lost++; break; }
+      cur = good[Math.floor(rng() * good.length)]; used.add(cur); mine++;
+      let ans;
+      if (opp === 'any') { const c = G.candidates(cur, used, G.BY_FIRST); ans = c.length ? c[Math.floor(rng() * c.length)] : null; }
+      else ans = G.aiPick(opp, cur, used, rng());
+      if (ans === null) { most = Math.max(most, mine); break; }
+      used.add(ans); cur = ans;
+    }
+  }
+  return { R, rank, next, byEnd, common, finish, chars, words, starts: tally(starts), startN: starts.length,
+           days: tally(days), dayN: days.length, played, lost, most };
+}
+
+const TRAP_ROWS = ['끼', '값', '택', '템', '쇄', '짓', '팀', '칸', '턴', '벨'];
+const LINE = ['박물관', '관광호텔', '텔레비전', '전화벨', '벨트', '트랙'];
+
+function trapBlock(G, r) {
+  const last = w => w[w.length - 1];
+  const rows = TRAP_ROWS.map(ch => {
+    if (r.R.get(ch) !== 2) throw new Error('덫 글자가 아니다: ' + ch);
+    const mine = r.common(r.byEnd.get(ch)).slice(0, 3).join(' · ');
+    const pairs = r.common(r.next(ch)).map(w => `${w} → <strong>${r.finish(last(w))}</strong>`);
+    return `<tr><td>${mine}</td><td>${pairs.join('<br>')}</td></tr>`;
+  }).join('\n');
+  /* 예로 든 수순이 규칙에 맞고 매 수 최선인지 확인한다 */
+  LINE.forEach((w, i) => {
+    if (!G.WORDS.has(w)) throw new Error('사전에 없는 예: ' + w);
+    if (i && !G.alts(last(LINE[i - 1])).includes(w[0])) throw new Error('이어지지 않는 예: ' + w);
+    if (i % 2 && r.rank(w) !== r.rank(LINE[i - 1]) - 1) throw new Error('이기는 길이 아닌 예: ' + w);
+  });
+  if (r.rank(LINE[0]) !== 5 || r.rank(LINE[LINE.length - 1]) !== 0) throw new Error('예 수순의 길이가 다르다');
+  if (r.lost || r.most !== 3 || r.starts.other || r.days.other) throw new Error('이기는 길이 끊겼다: ' + r.lost + '/' + r.played);
+  const total = G.WORDS.size, pct = n => (n / total * 100).toFixed(1);
+  const sw = r.startN - r.starts.open, dw = r.dayN - r.days.open;
+  const open = [...r.byEnd.entries()].filter(([c]) => !r.R.has(c)).sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1)).slice(0, 8);
+  const trapWords = [...r.byEnd.entries()].filter(([c]) => r.R.get(c) > 0 && r.R.get(c) % 2 === 0).flatMap(([, l]) => l);
+  return {
+    trap: `<p>한방단어는 상대도 알고 피합니다. 그런데 한방이 아닌데도 내는 순간 이기는 말이 있습니다. 「토끼」를 내 보세요. 「끼」로 시작하는 말은 사전에 「끼니」 하나뿐이고, 상대가 「끼니」를 내면 두음법칙으로 「이」를 받아 「이름」으로 끝냅니다. 상대는 이을 말이 있는데도 이미 진 것입니다.</p>
+<p>끝 글자마다 받는 쪽이 이기는지 지는지를 막다른 글자에서부터 거꾸로 풀어 보니, 이렇게 <strong>무엇으로 받아도 지는 끝 글자가 ${num(r.chars.trap)}종</strong> 나왔습니다. 여기서는 덫 글자라고 부르겠습니다. 덫 글자로 끝나는 낱말은 ${num(trapWords.length)}개이고, 그중 ${num(trapWords.filter(w => G.AI_SET.has(w)).length)}개는 게임 속 상대도 내는 흔한 말입니다. 아래는 외우기 쉬운 열 가지입니다. 오른쪽 칸에는 상대가 받을 수 있는 말을 빠짐없이 적었습니다.</p>
+<table>
+<thead><tr><th>내가 내는 말</th><th>상대가 받는 말 → 내 마무리</th></tr></thead>
+<tbody>
+${rows}
+</tbody>
+</table>`,
+    odds: `<p>같은 방법으로 사전의 끝 글자를 모두 나누면 네 갈래가 됩니다.</p>
+<table>
+<thead><tr><th>이 글자로 끝나는 말을 내면</th><th>끝 글자</th><th>낱말</th><th>사전에서</th></tr></thead>
+<tbody>
+<tr><td>바로 이긴다 (한방)</td><td>${num(r.chars.dead)}종</td><td>${num(r.words.dead)}개</td><td>${pct(r.words.dead)}%</td></tr>
+<tr><td>끝까지 몰아 이긴다 (덫)</td><td>${num(r.chars.trap)}종</td><td>${num(r.words.trap)}개</td><td>${pct(r.words.trap)}%</td></tr>
+<tr><td>어느 쪽도 끝까지 몰지 못한다</td><td>${num(r.chars.open)}종</td><td>${num(r.words.open)}개</td><td>${pct(r.words.open)}%</td></tr>
+<tr><td>상대에게 이기는 길을 준다</td><td>${num(r.chars.win)}종</td><td>${num(r.words.win)}개</td><td>${pct(r.words.win)}%</td></tr>
+</tbody>
+</table>
+<p>생각나는 대로 낸 말은 열에 일곱이 상대에게 이기는 길을 줍니다. 한방도 덫도 떠오르지 않는다면 셋째 줄의 글자로 시간을 버세요. 상대도 억지로 끝내지 못합니다. 낱말이 많은 순서로 ${open.map(([c, l]) => `「${c}」(${r.common(l)[0]})`).join(', ')}입니다.</p>
+<p>한판고 끝말잇기가 첫 낱말로 내는 후보는 ${num(r.startN)}개입니다. 그중 <strong>${num(sw)}개(${(sw / r.startN * 100).toFixed(1)}%)는 받는 사람, 곧 내가 처음부터 이길 수 있는 낱말</strong>입니다. ${num(r.starts[1])}개는 한 마디면 끝나고, ${num(r.starts[3])}개는 늦어도 두 마디, ${num(r.starts[5])}개는 세 마디 안에 끝납니다. 2027년 오늘의 도전 ${num(r.dayN)}일 가운데서는 ${num(dw)}일이 그렇습니다. 가장 긴 세 마디짜리는 이런 모양입니다.</p>
+<p><strong>${LINE[0]}</strong> → ${LINE[1]}(나) → ${LINE[2]} → ${LINE[3]}(나) → ${LINE[4]} → ${LINE[5]}(나)</p>
+<p>계산이 맞는지 직접 두어 보았습니다. 이길 수 있는 첫 낱말마다 50판씩, 상대를 네 가지(사전 전체에서 아무 말이나 내는 상대와 게임의 쉬움·보통·어려움)로 바꾸어 모두 ${num(r.played)}판을 두었고 한 판도 지지 않았습니다.</p>
+<ul>
+<li><strong>점수를 노린다면 아껴 두세요.</strong> 한판고의 점수는 내가 낸 낱말 수입니다. 첫 마디에 끝내면 이기기는 해도 점수는 1점입니다.</li>
+<li><strong>사전이 바뀌면 답도 바뀝니다.</strong> 친구와 할 때 「끼」로 시작하는 다른 말을 인정하면 「토끼」는 덫이 아닙니다. 필요한 말이 이미 나온 판에서도 길이 막힐 수 있습니다.</li>
+</ul>`,
+    'trap-en': `<p>Some words win even though the opponent still has a reply. Play 토끼 (rabbit): the only word starting with 끼 is 끼니, and you answer it with 이름, a dead end. Working backwards from the dead ends, we found ${num(r.chars.trap)} such trap endings covering ${num(r.words.trap)} words. By contrast, ${pct(r.words.win)}% of the dictionary hands the opponent a forced win.</p>
+<p>Of the ${num(r.startN)} opening words the game can deal, ${num(sw)} let you force a win within three of your own words, and so do ${num(dw)} of the ${num(r.dayN)} daily openings of 2027. We played those lines out ${num(r.played)} times against a random opponent and the game's three levels without a loss. Two cautions: your score is the number of words you play, so a quick win scores low, and a different dictionary gives different traps.</p>`,
+  };
+}
+
 function apply(page, name, body) {
   const open = `<!--AUTO:${name}-->`, close = `<!--/AUTO:${name}-->`;
   const a = page.indexOf(open), b = page.indexOf(close);
@@ -231,6 +352,19 @@ function main() {
     ' · 한방단어 ' + num(r.stats.deadWords) + ' · 흔한 말 중 한방 ' + num(r.stats.deadCommon) + ' · 거의 한방 끝글자 ' + num(r.stats.near) +
     ' · 두음으로 살아나는 끝글자 ' + num(r.stats.rescued);
   console.log(statsLine);
+
+  /* 읽을거리 「덫」 절 */
+  if (!fs.existsSync(readPath)) return indeterminate('read/wordchain-killer-words/index.html 없음');
+  const G = loadGame(fs.readFileSync(gamePath, 'utf8'));
+  if (!G) return indeterminate('게임 코드에서 규칙·상대 고르기 구간을 찾지 못했다');
+  const t = trapBlock(G, solve(G));
+  const readBefore = fs.readFileSync(readPath, 'utf8');
+  let read = readBefore;
+  for (const k of Object.keys(t)) read = apply(read, k, t[k]);
+  if (read !== readBefore) {
+    if (check) stale.push('read/wordchain-killer-words/index.html');
+    else fs.writeFileSync(readPath, read);
+  }
 
   if (!fs.existsSync(pagePath)) {
     if (check) return indeterminate('wordchain/hanbang/index.html 없음');
