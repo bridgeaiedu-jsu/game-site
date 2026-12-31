@@ -5,12 +5,12 @@
 <meta name="naver-site-verification" content="cc9b9670830e2fd1aaded9260c9147b2e0cfce38" />
 <meta name="naver-site-verification" content="15647470492d71996663997e5087b0e3908fb3c3" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오목 필승법 — 흑은 정말 유리할까, 컴퓨터 3만 판으로 센 값 | Gomoku First-Move Advantage — 한판고</title>
-<meta name="description" content="오목은 먼저 두는 흑이 유리할까요? 자유 오목은 흑 필승이 증명되어 있지만, 컴퓨터끼리 3만 판을 두어 보니 수읽기가 얕은 사이에서는 흑의 우세가 1~2%p였습니다. 승부를 가른 모양은 4-3이 53%였고, 흑 승리의 45%는 렌주라면 금지된 3-3·4-4였습니다.">
+<title>오목 필승법 — 열린 셋 막는 자리와 4-3, 연습 문제 3개 | Gomoku Strategy — 한판고</title>
+<meta name="description" content="오목에서 붙은 셋은 바로 옆을, 한 칸 뛴 셋은 가운데를 막아야 합니다. 막는 자리마다 결과를 센 표, 승부의 53%를 끝낸 4-3, 흑의 유리함을 3만 판으로 잰 값, 정답이 하나뿐인 연습 문제 3개를 담았습니다.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1b4b" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="오목 필승법 — 흑은 정말 유리할까, 컴퓨터 3만 판으로 센 값 | Gomoku First-Move Advantage — 한판고">
-<meta property="og:description" content="오목은 먼저 두는 흑이 유리할까요? 자유 오목은 흑 필승이 증명되어 있지만, 컴퓨터끼리 3만 판을 두어 보니 수읽기가 얕은 사이에서는 흑의 우세가 1~2%p였습니다. 승부를 가른 모양은 4-3이 53%였고, 흑 승리의 45%는 렌주라면 금지된 3-3·4-4였습니다.">
+<meta property="og:title" content="오목 필승법 — 열린 셋 막는 자리와 4-3, 연습 문제 3개 | Gomoku Strategy — 한판고">
+<meta property="og:description" content="오목에서 붙은 셋은 바로 옆을, 한 칸 뛴 셋은 가운데를 막아야 합니다. 막는 자리마다 결과를 센 표, 승부의 53%를 끝낸 4-3, 흑의 유리함을 3만 판으로 잰 값, 정답이 하나뿐인 연습 문제 3개를 담았습니다.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://hanpango.com/read/gomoku-first-move/">
 <meta property="og:image" content="https://hanpango.com/og-home.webp">
@@ -79,19 +79,26 @@
   th{color:var(--muted-2);font-weight:600}
   td:nth-child(n+2),th:nth-child(n+2){text-align:right}
   pre.board{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem;line-height:1.35;overflow-x:auto;margin:4px 0 10px}
+  h3{font-size:.95rem;margin:14px 0 6px}
+  svg.gm{display:block;width:100%;max-width:280px;margin:0 0 8px;background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+  svg.gm path{stroke:var(--muted);stroke-width:1;fill:none}
+  svg.gm text{fill:var(--muted-2);font-size:10px;text-anchor:middle}
+  svg.gm .b{fill:#111827;stroke:#f9fafb;stroke-width:1}
+  svg.gm .w{fill:#ffffff;stroke:#111827;stroke-width:1}
+  summary{cursor:pointer;color:var(--sig-ink);font-weight:600}
   .en-title{font-size:1.25rem;margin:0 0 10px;color:var(--text)}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>오목 필승법 — 흑은 정말 유리할까</h1>
+  <h1>오목 필승법 — 막는 자리와 이기는 모양</h1>
   <a class="home" href="/read/">← 읽을거리</a>
 </header>
 
 <main>
   <div class="langbar"><a href="#en">English ↓</a><a href="/gomoku/">오목 두러 가기</a><a href="/">게임 목록</a></div>
-  <p class="updated">2026년 10월 8일 · 한판고 · 컴퓨터끼리 둔 오목 3만 판을 센 값입니다. 다섯 알을 이었는지는 한판고 오목이 쓰는 승리 판정 함수를 그대로 가져다 판단했습니다</p>
+  <p class="updated">2026년 10월 8일 · 2027년 1월 1일 보강 · 한판고 · 컴퓨터끼리 둔 오목 3만 판을 센 값입니다. 다섯 알을 이었는지는 한판고 오목이 쓰는 승리 판정 함수를 그대로 가져다 판단했습니다</p>
 
   <section>
     <h2>결론부터 — 완벽하게 두면 흑이 이기지만, 사람 사이에서는 차이가 작다</h2>
@@ -148,6 +155,52 @@
   </section>
 
   <section>
+    <h2>열린 셋은 어디를 막아야 하나</h2>
+    <p>막는 자리가 한 칸만 어긋나도 집니다. 가로줄에 열린 셋을 놓고 백이 막을 수 있는 자리를 하나씩 바꿔 가며, 흑이 넷을 만든 뒤 <strong>이기는 자리가 몇 곳 남는지</strong> 셌습니다. 두 곳이 남으면 백은 막을 수 없습니다.</p>
+    <table>
+      <thead><tr><th>흑의 셋</th><th>백이 막은 자리</th><th>흑의 넷 뒤 이기는 자리</th></tr></thead>
+      <tbody>
+        <tr><td>붙은 셋 <code>●●●</code></td><td>바로 옆 한쪽 끝</td><td>1곳 (막을 수 있음)</td></tr>
+        <tr><td>붙은 셋 <code>●●●</code></td><td>한 칸 떨어진 자리</td><td><strong>2곳 (진다)</strong></td></tr>
+        <tr><td>한 칸 뛴 셋 <code>●_●●</code></td><td>가운데 빈칸</td><td><strong>0곳 (넷도 못 만듦)</strong></td></tr>
+        <tr><td>한 칸 뛴 셋 <code>●_●●</code></td><td>바로 옆 한쪽 끝</td><td>1곳 (막을 수 있음)</td></tr>
+        <tr><td>한 칸 뛴 셋 <code>●_●●</code></td><td>한 칸 떨어진 자리</td><td><strong>2곳 (진다)</strong></td></tr>
+      </tbody>
+    </table>
+    <p>외울 것은 두 줄입니다. <strong>붙은 셋은 바로 옆을, 뛴 셋은 가운데를 막으세요.</strong> 주변에 다른 돌이 없는 빈 줄에서 센 값이라, 다른 줄의 위협이 걸려 있으면 그쪽을 먼저 봐야 합니다.</p>
+  </section>
+
+  <section>
+    <h2>첫 수를 가운데에 두는 까닭 — 지나가는 줄의 수</h2>
+    <p>15×15 판에서 다섯 칸이 나란히 놓이는 자리는 모두 572줄입니다. 칸마다 그 가운데 몇 줄이 지나가는지 셌습니다.</p>
+    <table>
+      <thead><tr><th>자리</th><th>지나가는 줄</th></tr></thead>
+      <tbody>
+        <tr><td>가운데 7×7 (49칸 모두)</td><td>20줄</td></tr>
+        <tr><td>화점 (D4·D12·L4·L12)</td><td>15줄</td></tr>
+        <tr><td>변의 가운데</td><td>8줄</td></tr>
+        <tr><td>귀</td><td>3줄</td></tr>
+      </tbody>
+    </table>
+    <p>귀에 둔 돌은 가운데 돌의 <strong>7분의 1</strong>만큼만 다섯이 될 길을 가집니다. 다만 가운데 49칸은 모두 20줄로 같으니, 꼭 한가운데 한 점을 고집할 까닭은 없습니다. 상대 돌 가까이, 가운데 7×7 안이면 충분합니다.</p>
+  </section>
+
+  <section>
+    <h2>풀어 보기 — 흑이 둘 차례입니다</h2>
+    <p>세 문제 모두 넷을 만들어 상대를 몰아가면 이깁니다. 컴퓨터로 네 번째 넷까지 모든 길을 뒤져, <strong>그렇게 이기는 첫 수가 하나뿐인 배치</strong>만 골랐습니다. 검은 돌이 흑입니다.</p>
+    <h3>문제 1 — 한 수로 끝내기</h3>
+    <svg class="gm" viewBox="0 0 220 220" role="img" aria-label="문제 1 — 한 수로 끝내기. 흑 F9 J7 H5 H10 K8, 백 F8 F6 J10 K9 E11"><path d="M33 11V187"/><text x="33" y="213">D</text><path d="M55 11V187"/><text x="55" y="213">E</text><path d="M77 11V187"/><text x="77" y="213">F</text><path d="M99 11V187"/><text x="99" y="213">G</text><path d="M121 11V187"/><text x="121" y="213">H</text><path d="M143 11V187"/><text x="143" y="213">I</text><path d="M165 11V187"/><text x="165" y="213">J</text><path d="M187 11V187"/><text x="187" y="213">K</text><path d="M209 11V187"/><text x="209" y="213">L</text><path d="M33 11H209"/><text x="9" y="15">12</text><path d="M33 33H209"/><text x="9" y="37">11</text><path d="M33 55H209"/><text x="9" y="59">10</text><path d="M33 77H209"/><text x="9" y="81">9</text><path d="M33 99H209"/><text x="9" y="103">8</text><path d="M33 121H209"/><text x="9" y="125">7</text><path d="M33 143H209"/><text x="9" y="147">6</text><path d="M33 165H209"/><text x="9" y="169">5</text><path d="M33 187H209"/><text x="9" y="191">4</text><circle class="b" cx="77" cy="77" r="9"/><circle class="b" cx="165" cy="121" r="9"/><circle class="b" cx="121" cy="165" r="9"/><circle class="b" cx="121" cy="55" r="9"/><circle class="b" cx="187" cy="99" r="9"/><circle class="w" cx="77" cy="99" r="9"/><circle class="w" cx="77" cy="143" r="9"/><circle class="w" cx="165" cy="55" r="9"/><circle class="w" cx="187" cy="77" r="9"/><circle class="w" cx="55" cy="33" r="9"/></svg>
+    <details><summary>정답 보기</summary><p><strong>I6</strong>입니다. H5·I6·J7·K8로 이어진 대각선 넷이 되고, 양 끝 G4와 L9가 모두 비어 있습니다. 백은 한 곳만 막을 수 있습니다.</p></details>
+    <h3>문제 2 — 넷 하나 먼저</h3>
+    <svg class="gm" viewBox="0 0 220 220" role="img" aria-label="문제 2 — 넷 하나 먼저. 흑 G6 I6 K6 H7 K10 H9, 백 K5 G5 J9 G9 E9 I5"><path d="M33 11V187"/><text x="33" y="213">D</text><path d="M55 11V187"/><text x="55" y="213">E</text><path d="M77 11V187"/><text x="77" y="213">F</text><path d="M99 11V187"/><text x="99" y="213">G</text><path d="M121 11V187"/><text x="121" y="213">H</text><path d="M143 11V187"/><text x="143" y="213">I</text><path d="M165 11V187"/><text x="165" y="213">J</text><path d="M187 11V187"/><text x="187" y="213">K</text><path d="M209 11V187"/><text x="209" y="213">L</text><path d="M33 11H209"/><text x="9" y="15">12</text><path d="M33 33H209"/><text x="9" y="37">11</text><path d="M33 55H209"/><text x="9" y="59">10</text><path d="M33 77H209"/><text x="9" y="81">9</text><path d="M33 99H209"/><text x="9" y="103">8</text><path d="M33 121H209"/><text x="9" y="125">7</text><path d="M33 143H209"/><text x="9" y="147">6</text><path d="M33 165H209"/><text x="9" y="169">5</text><path d="M33 187H209"/><text x="9" y="191">4</text><circle class="b" cx="99" cy="143" r="9"/><circle class="b" cx="143" cy="143" r="9"/><circle class="b" cx="187" cy="143" r="9"/><circle class="b" cx="121" cy="121" r="9"/><circle class="b" cx="187" cy="55" r="9"/><circle class="b" cx="121" cy="77" r="9"/><circle class="w" cx="187" cy="165" r="9"/><circle class="w" cx="99" cy="165" r="9"/><circle class="w" cx="165" cy="77" r="9"/><circle class="w" cx="99" cy="77" r="9"/><circle class="w" cx="55" cy="77" r="9"/><circle class="w" cx="143" cy="165" r="9"/></svg>
+    <details><summary>정답 보기</summary><p><strong>H6</strong>이 첫 수입니다. G6·H6·I6·K6이 넷이라 백은 J6을 막아야 합니다. 그다음 <strong>H8</strong>을 두면 H6부터 H9까지 세로 넷이 되고, H5와 H10이 둘 다 비어 있습니다.</p></details>
+    <h3>문제 3 — 넷을 두 번 이어 가기</h3>
+    <svg class="gm" viewBox="0 0 220 220" role="img" aria-label="문제 3 — 넷을 두 번 이어 가기. 흑 G9 G6 F6 F10 J6 E7, 백 I10 J10 H9 I7 G11 F9"><path d="M33 11V187"/><text x="33" y="213">D</text><path d="M55 11V187"/><text x="55" y="213">E</text><path d="M77 11V187"/><text x="77" y="213">F</text><path d="M99 11V187"/><text x="99" y="213">G</text><path d="M121 11V187"/><text x="121" y="213">H</text><path d="M143 11V187"/><text x="143" y="213">I</text><path d="M165 11V187"/><text x="165" y="213">J</text><path d="M187 11V187"/><text x="187" y="213">K</text><path d="M209 11V187"/><text x="209" y="213">L</text><path d="M33 11H209"/><text x="9" y="15">12</text><path d="M33 33H209"/><text x="9" y="37">11</text><path d="M33 55H209"/><text x="9" y="59">10</text><path d="M33 77H209"/><text x="9" y="81">9</text><path d="M33 99H209"/><text x="9" y="103">8</text><path d="M33 121H209"/><text x="9" y="125">7</text><path d="M33 143H209"/><text x="9" y="147">6</text><path d="M33 165H209"/><text x="9" y="169">5</text><path d="M33 187H209"/><text x="9" y="191">4</text><circle class="b" cx="99" cy="77" r="9"/><circle class="b" cx="99" cy="143" r="9"/><circle class="b" cx="77" cy="143" r="9"/><circle class="b" cx="77" cy="55" r="9"/><circle class="b" cx="165" cy="143" r="9"/><circle class="b" cx="55" cy="121" r="9"/><circle class="w" cx="143" cy="55" r="9"/><circle class="w" cx="165" cy="55" r="9"/><circle class="w" cx="121" cy="77" r="9"/><circle class="w" cx="143" cy="121" r="9"/><circle class="w" cx="99" cy="33" r="9"/><circle class="w" cx="77" cy="77" r="9"/></svg>
+    <details><summary>정답 보기</summary><p><strong>H6</strong>으로 넷을 만들면 백은 I6을 막습니다. <strong>D6</strong>으로 다시 넷을 만들면 백은 E6을 막습니다. 이제 <strong>F8</strong>을 두면 D6·E7·F8·G9 대각선 넷이 되고, C5와 H10이 모두 비어 있습니다.</p></details>
+    <p>세 문제의 공통점은 <strong>넷을 먼저 두어 상대의 손을 묶는 것</strong>입니다. 실제 판에서도 셋을 하나 더 만들고 싶을 때, 넷으로 몰면서 돌을 놓을 길이 있는지 먼저 살펴보세요.</p>
+  </section>
+
+  <section>
     <h2>한판고 오목은 선공을 번갈아 갖는다</h2>
     <p><a href="/gomoku/">한판고 오목</a>은 금지 수 대신 <strong>다시 하기를 누를 때마다 흑과 백을 바꿉니다</strong>. 규칙을 모르는 사람이 자기 수가 왜 거부되는지 몰라 당황하는 대신, 두 판을 한 벌로 두어 한 수 먼저의 이득을 서로 한 번씩 나눕니다. 위 숫자대로라면 사람 사이의 흑 우세는 크지 않으니, 두 판이면 충분히 갚아집니다. 다섯 알 이상이면 이기고, 무르기는 한 판에 한 번입니다.</p>
     <p><a class="cta" href="/gomoku/">오목 두러 가기 →</a></p>
@@ -157,7 +210,7 @@
 
   <div lang="en">
   <h2 id="en" class="en-title">Gomoku: how big is the first-move advantage?</h2>
-  <p class="updated">8 October 2026 · Hanpango · 30,000 computer self-play games on a 15×15 free-style board, judged with the win-check function our gomoku uses</p>
+  <p class="updated">8 October 2026, expanded 1 January 2027 · Hanpango · 30,000 computer self-play games on a 15×15 free-style board, judged with the win-check function our gomoku uses</p>
 
   <section>
     <h2>Proven win, small practical edge</h2>
@@ -167,6 +220,11 @@
   <section>
     <h2>What decides games</h2>
     <p>Of 1,720 decisive games, the winner's last double threat was a four-three in 53.5%, a double open three in 40.5% and a double four in 4.2%. In 45% of black's wins the decisive shape was one that Renju forbids for black, while the four-three, the heart of every winning plan, stays legal under any rule. Our gomoku balances the first move by swapping colours each game instead of banning shapes.</p>
+  </section>
+
+  <section>
+    <h2>Where to block an open three</h2>
+    <p>We tried every blocking point on an empty line and counted the winning points left after black makes a four. A solid three must be blocked at the adjacent end: one winning point remains, which white can cover, while a block one step further away leaves two and loses. A split three is best blocked in the gap, which leaves no four at all. Of the 572 five-in-a-row lines on a 15×15 board, 20 pass through each of the 49 central points, 15 through a star point, 8 through the middle of an edge and 3 through a corner. The three boards in the Korean section are puzzles, black to play, each with a single first move that wins by consecutive fours: I6, H6 and H6.</p>
   </section>
   </div>
 </main>
