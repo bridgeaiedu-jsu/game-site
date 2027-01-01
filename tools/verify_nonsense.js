@@ -240,6 +240,26 @@ function run(htmlPath){
   }
   ok('보기 넷·정답 하나이고 같은 날은 같은 판이다', !optBad.length, optBad.slice(0, 3).join(', '));
   ok('판을 짜는 데 난수를 당기지 않는다', H.rngCalls() === before, `호출 ${H.rngCalls() - before}회`);
+
+  /* 갈래 고르기 · 틀린 문제 넣고 다시 */
+  const catBad = [], byId = new Map(bank.map(x => [x.id, x]));
+  for (const c of ['pun', 'riddle', 'situation', 'common']) for (let k = 0; k < 40; k++){
+    const seen = bank.filter(x => x.c === c).slice(0, 50).map(x => x.id);
+    const must = bank.filter(x => x.c !== c).slice(k, k + (k % 11)).map(x => x.id);
+    const a = S.round('free', 'cat' + k, 0, seen, c).map(q => q.id), b = S.round('free', 'cat' + k, 0, seen, c, must).map(q => q.id);
+    if (a.length !== 10 || new Set(a).size !== 10 || a.some(id => byId.get(id).c !== c)) catBad.push(c + k + ' 갈래');
+    if (b.length !== 10 || new Set(b).size !== 10 || must.some(id => !b.includes(id)) || b.some(id => byId.get(id).c !== c && !must.includes(id))) catBad.push(c + k + ' 다시');
+  }
+  ok('갈래를 고르면 그 갈래만, 틀린 문제는 빠짐없이 다시 나온다', !catBad.length, catBad.slice(0, 3).join(', '));
+
+  /* 길이만 보고 답을 고를 수 있으면 안 된다 — 가장 긴 보기를 골라 맞는 비율(동률은 나눠 셈) */
+  const len = t => [...t.replace(/\s/g, '')].length, tell = {};
+  for (const c of ['pun', 'riddle', 'situation', 'common']){
+    const L = bank.filter(x => x.c === c); let hit = 0;
+    for (const x of L){ const o = x.d.map(len), m = Math.max(...o, len(x.a)); if (len(x.a) === m) hit += 1 / (1 + o.filter(v => v === m).length); }
+    tell[c] = Math.round(hit / L.length * 100);
+  }
+  ok('가장 긴 보기만 골라서는 열에 넷도 못 맞힌다', Object.values(tell).every(v => v < 40), JSON.stringify(tell));
 }
 
 /* ───────────────────────── 자기시험(탐지력) ───────────────────────── */
@@ -260,6 +280,10 @@ const MUTATIONS = [
     apply: s => s.replace('26일에서 34일 뒤', '30일 뒤') },
   { name: 'two-answers', why: '보기 넷 가운데 정답을 둘로 만든다', catches: '보기 넷·정답 하나이고 같은 날은 같은 판이다',
     apply: s => s.replace('ok: p === 0 }))', 'ok: p < 2 }))') },
+  { name: 'cat-ignored', why: '고른 갈래를 무시하고 전체에서 뽑는다', catches: '갈래를 고르면 그 갈래만, 틀린 문제는 빠짐없이 다시 나온다',
+    apply: s => s.replace('(!cat || BANK[i].c === cat)', 'true') },
+  { name: 'long-answer', why: '오답을 짧게 줄여 긴 보기가 답이게 한다', catches: '가장 긴 보기만 골라서는 열에 넷도 못 맞힌다',
+    apply: s => s.replace(/(\{id:'s\d+'.*?,d:\[)'[^']*','[^']*','[^']*'\]/g, "$1'가','나','다']") },
 ];
 
 function selftest(){

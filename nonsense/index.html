@@ -5,11 +5,11 @@
 <meta name="naver-site-verification" content="cc9b9670830e2fd1aaded9260c9147b2e0cfce38" />
 <meta name="naver-site-verification" content="15647470492d71996663997e5087b0e3908fb3c3" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>넌센스 퀴즈 — 말장난·수수께끼 10문제 | Riddle Quiz</title>
-<meta name="description" content="설치 없이 브라우저에서 바로 하는 무료 넌센스 퀴즈. 말장난·수수께끼·상황 추리·속담 비틀기 300문제 이상, 한 판 10문제 4지선다, 1~2분. 정답마다 한 줄 해설이 따라오고, 매일 새로 열리는 오늘의 넌센스를 풀고 7/10을 자랑하세요. Free Korean wordplay and riddle quiz — 10 questions a round, tap to answer, daily challenge.">
+<title>넌센스 퀴즈 304문제 — 말장난·수수께끼 골라 풀기 | Riddle Quiz</title>
+<meta name="description" content="설치 없이 브라우저에서 바로 하는 무료 넌센스 퀴즈. 말장난·수수께끼·상황 추리·상식 비틀기 304문제를 갈래별로 골라 풀고, 틀린 문제만 넣어 다시 풀 수 있습니다. 한 판 10문제 4지선다, 정답마다 한 줄 해설. Free Korean wordplay and riddle quiz — 10 questions a round, tap to answer, daily challenge.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120d2e" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="넌센스 퀴즈 — 말장난·수수께끼 10문제 | Riddle Quiz">
+<meta property="og:title" content="넌센스 퀴즈 304문제 — 말장난·수수께끼 골라 풀기 | Riddle Quiz">
 <meta property="og:description" content="말장난·수수께끼 10문제 4지선다 — 오늘의 넌센스를 풀고 7/10 자랑하기. 설치 없이 바로 플레이.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanpango.com/nonsense/">
@@ -140,6 +140,9 @@
   .btn:active{transform:scale(.98)}
   .btn[disabled]{opacity:.5;cursor:default}
   .btn[hidden]{display:none}
+  .cats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 0}
+  .cats button{min-height:40px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.86rem;font-weight:600;cursor:pointer}
+  .cats button[aria-pressed="true"]{background:var(--sig);border-color:var(--sig);color:var(--on-sig)}
   .stats3{display:flex;gap:6px;margin:10px 0 4px}
   .stats3 div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 4px}
   .stats3 b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
@@ -230,6 +233,7 @@
     <!-- ADSENSE (3/3) — 결과 화면 300×250 자리. 주의: 결과 화면에 자동 팝업 광고는 정책 위반 — 고정 배너만 -->
     <div class="ad-slot ad-rect" id="adOver"><span data-i18n="adPlaceholder2"></span></div>
     <button class="btn primary" id="btnAgain" data-i18n="again">다시 하기</button>
+    <button class="btn ghost" id="btnRetry" hidden></button>
     <button class="btn ghost" id="btnShare" data-i18n="share">결과 공유</button>
     <a class="btn ghost" href="/" data-i18n="home" style="text-decoration:none;text-align:center">🏠 다른 게임</a>
   </div>
@@ -244,6 +248,9 @@
     <button class="btn primary" id="btnDaily">오늘의 도전</button>
     <div class="sub" id="dailyHint" style="margin:2px 0 6px"></div>
     <button class="btn ghost" id="btnResumeDaily" hidden></button>
+    <div class="cats" id="cats" role="group" aria-label="자유 모드 갈래">
+      <button type="button" data-cat="" aria-pressed="true">전체</button><button type="button" data-cat="pun" aria-pressed="false">말장난</button><button type="button" data-cat="riddle" aria-pressed="false">수수께끼</button><button type="button" data-cat="situation" aria-pressed="false">상황 추리</button><button type="button" data-cat="common" aria-pressed="false">상식 비틀기</button>
+    </div>
     <button class="btn ghost" id="btnStart" data-i18n="start">▶ 자유 모드</button>
     <div class="toggles">
       <button class="ibtn" id="btnSound2" aria-label="sound" aria-pressed="true">🔊</button>
@@ -263,7 +270,7 @@
   <h2 data-i18n="bankTitle">문제는 어디서 왔나요</h2>
   <p data-i18n="bank1">이 게임의 문제는 전부 이 사이트에서 직접 만든 것입니다. 책이나 다른 사이트의 문제를 옮겨 오지 않았고, 누구나 가족과 함께 풀 수 있도록 어른·아이 모두에게 안전한 내용만 담았습니다. 문제 은행은 300개가 넘고 앞으로도 계속 늘어납니다.</p>
   <h2 data-i18n="dailyTitle">오늘의 도전</h2>
-  <p data-i18n="dailyDesc">매일 자정에 새 열 문제가 열립니다. 전 세계 모든 플레이어가 완전히 같은 문제를 같은 보기 순서로 받고, 하루에 한 번만 도전할 수 있습니다. 문제 은행을 빠짐없이 한 바퀴 돌고 나면 차례를 다시 섞으므로, 같은 문제는 한 달쯤(최소 26일) 지나야 다시 나오고 그때는 함께 나오는 문제가 달라집니다. 풀다가 나가도 이 기기에 진행이 저장되어 시작 화면의 이어하기로 그 자리부터 계속할 수 있습니다. 결과를 이모지 한 줄로 공유해 친구와 겨뤄 보세요. 연속으로 도전하면 🔥 스트릭이 쌓입니다. 자유 모드는 최근에 풀지 않은 문제 중에서 무작위로 열 개를 뽑아 횟수 제한 없이 할 수 있습니다.</p>
+  <p data-i18n="dailyDesc">매일 자정에 새 열 문제가 열립니다. 전 세계 모든 플레이어가 완전히 같은 문제를 같은 보기 순서로 받고, 하루에 한 번만 도전할 수 있습니다. 문제 은행을 빠짐없이 한 바퀴 돌고 나면 차례를 다시 섞으므로, 같은 문제는 한 달쯤(최소 26일) 지나야 다시 나오고 그때는 함께 나오는 문제가 달라집니다. 풀다가 나가도 이 기기에 진행이 저장되어 시작 화면의 이어하기로 그 자리부터 계속할 수 있습니다. 결과를 이모지 한 줄로 공유해 친구와 겨뤄 보세요. 연속으로 도전하면 🔥 스트릭이 쌓입니다. 자유 모드는 최근에 풀지 않은 문제 중에서 무작위로 열 개를 뽑아 횟수 제한 없이 할 수 있습니다. 시작 화면에서 갈래를 누르면 그 갈래 문제만 나오고, 끝난 뒤 「틀린 문제 넣고 다시」를 누르면 방금 틀린 문제가 새 문제와 섞여 다시 나옵니다.</p>
   <h2 data-i18n="tipsTitle">잘 맞히는 요령</h2>
   <details><summary data-i18n="tip1q">소리 내어 읽어 보세요</summary><p data-i18n="tip1a">말장난 문제는 눈으로 보면 안 보이고 입으로 읽으면 들립니다. 문제 속 낱말을 한 글자씩 소리 내면 숨은 다른 뜻이 튀어나옵니다.</p></details>
   <details><summary data-i18n="tip2q">보기 네 개를 먼저 훑으세요</summary><p data-i18n="tip2a">보기는 정답과 비슷한 모양으로 만들어 두었습니다. 넷 중 하나만 문제의 낱말과 연결되는 고리가 있습니다. 그 고리를 찾으면 답입니다.</p></details>
@@ -274,7 +281,7 @@
 </section>
 
 <section class="read" id="read">
-<div class="read-ko"><h2>이 퀴즈가 한국어로만 나오는 이유</h2><p>말장난은 번역하면 답이 사라진다. 소리가 같거나 비슷해서 성립하는 문제를 다른 언어로 옮기면 그 소리가 없어지고, 남는 것은 뜻이 통하지 않는 문장뿐이다. 그래서 이 퀴즈의 문제는 한국어로만 나온다. 화면의 다른 글자는 언어를 바꿀 수 있지만 문제 본문은 우리말 말맛 위에 서 있다.</p><h3>같은 문제를 다시 보기까지 한 달쯤</h3><p>문제 은행은 304개이고, 오늘의 도전은 그 은행을 하나도 빠뜨리지 않고 돈다. 하루에 열 문제씩 쓰니 한 바퀴에 한 달쯤 걸린다. 다음 바퀴에는 차례를 다시 섞기 때문에 한 번 본 문제는 26일에서 34일 뒤에 다른 문제들과 섞여 돌아온다. 지난달 답을 차례로 외워 두어도 이번 달에는 통하지 않는다. 자유 모드는 이 차례를 따르지 않고 최근에 풀지 않은 문제 중에서 열 개를 뽑는다. 같은 은행을 쓰지만 고르는 방식이 달라 두 모드의 성격이 갈린다.</p><h3>답을 고르면 바로 해설이 따라온다</h3><p>보기를 누르면 맞았는지 틀렸는지가 색으로 나오고 왜 그것이 답인지 한 줄 해설이 붙는다. 1.2초 뒤 저절로 다음 문제로 넘어가는데, 기다리기 싫으면 아무 데나 눌러 바로 넘길 수 있다. 문제를 맞히는 것보다 해설을 읽는 쪽이 다음 판에 더 도움이 되는 경우가 많다. 말장난에는 되풀이되는 몇 가지 장치가 있고, 해설은 그 장치를 매번 드러내 보여 준다.</p><h3>문제는 어디서 왔나</h3><p>이 게임의 문제는 전부 이 사이트에서 직접 만들었다. 책이나 다른 사이트에서 옮겨 오지 않았고, 가족이 함께 풀 수 있도록 어른과 아이 모두에게 안전한 내용만 담았다.</p><h3>문제는 네 갈래로 나뉜다</h3><p>말장난은 소리가 같거나 비슷한 말로 노는 문제이고, 수수께끼는 이것은 무엇일까요 식으로 물건을 맞히는 문제다. 상황 추리는 짧은 이야기 속 반전을 찾는 문제이며, 상식 비틀기는 속담이나 숫자나 글자를 살짝 비튼 문제다. 네 갈래가 섞여 나오기 때문에 한 가지 방식으로만 생각하면 중간에 걸린다.</p><h3>풀다가 나가도 그 자리에서 이어진다</h3><p>오늘의 도전을 풀다가 창을 닫아도 진행이 이 기기에 저장된다. 다시 들어오면 시작 화면의 이어하기로 그 자리부터 계속할 수 있다. 열 문제를 한 번에 앉아서 풀 필요가 없다는 뜻이다.</p><p><a href="/read/nonsense-quiz/">문제와 정답 40개 모음 →</a></p></div>
+<div class="read-ko"><h2>이 퀴즈가 한국어로만 나오는 이유</h2><p>말장난은 번역하면 답이 사라진다. 소리가 같거나 비슷해서 성립하는 문제를 다른 언어로 옮기면 그 소리가 없어지고, 남는 것은 뜻이 통하지 않는 문장뿐이다. 그래서 이 퀴즈의 문제는 한국어로만 나온다. 화면의 다른 글자는 언어를 바꿀 수 있지만 문제 본문은 우리말 말맛 위에 서 있다.</p><h3>같은 문제를 다시 보기까지 한 달쯤</h3><p>문제 은행은 304개이고, 오늘의 도전은 그 은행을 하나도 빠뜨리지 않고 돈다. 하루에 열 문제씩 쓰니 한 바퀴에 한 달쯤 걸린다. 다음 바퀴에는 차례를 다시 섞기 때문에 한 번 본 문제는 26일에서 34일 뒤에 다른 문제들과 섞여 돌아온다. 지난달 답을 차례로 외워 두어도 이번 달에는 통하지 않는다. 자유 모드는 이 차례를 따르지 않고 최근에 풀지 않은 문제 중에서 열 개를 뽑는다. 같은 은행을 쓰지만 고르는 방식이 달라 두 모드의 성격이 갈린다.</p><h3>갈래를 골라 풀면 무엇이 달라지나</h3><p>304문제는 말장난 96, 수수께끼 80, 상황 추리 66, 상식 비틀기 62로 나뉜다. 자유 모드에서 갈래를 하나 고르면 열 문제가 모두 그 안에서 나온다. 어려움도 갈래마다 다르게 퍼져 있다. 별 셋짜리 60문제 가운데 44문제가 말장난에 몰려 있어서, 어린아이와 함께라면 수수께끼나 상식 비틀기부터 여는 편이 편하다.</p><h3>찍어서 일곱 개를 맞힐 확률</h3><p>보기가 넷이니 아무거나 누르면 열 문제에 평균 두 개 반이 맞는다. 다섯 개 이상은 열세 판에 한 번쯤, 일곱 개 이상은 285판에 한 번쯤이고, 열 개를 모두 찍어서 맞힐 확률은 104만 8,576분의 1이다. 7/10은 운으로 잘 나오지 않는 점수다.</p><h3>긴 보기가 답이던 버릇을 고쳤다</h3><p>문제를 직접 세어 보니 상황 추리에서는 글자가 가장 긴 보기만 골라도 열에 일곱이 맞았다. 까닭을 설명하는 답이 오답보다 길어지는 버릇 때문이다. 2027년 1월 2일에 41문제의 오답 하나씩을 답만큼 길게 다시 써서, 이제 긴 것만 골라서는 열에 두 개도 맞지 않는다. 아무거나 찍는 것보다도 못한 셈이다.</p><h3>답을 고르면 바로 해설이 따라온다</h3><p>보기를 누르면 맞았는지 틀렸는지가 색으로 나오고 왜 그것이 답인지 한 줄 해설이 붙는다. 1.2초 뒤 저절로 다음 문제로 넘어가는데, 기다리기 싫으면 아무 데나 눌러 바로 넘길 수 있다. 문제를 맞히는 것보다 해설을 읽는 쪽이 다음 판에 더 도움이 되는 경우가 많다. 말장난에는 되풀이되는 몇 가지 장치가 있고, 해설은 그 장치를 매번 드러내 보여 준다.</p><h3>문제는 네 갈래로 나뉜다</h3><p>말장난은 소리가 같거나 비슷한 말로 노는 문제이고, 수수께끼는 이것은 무엇일까요 식으로 물건을 맞히는 문제다. 상황 추리는 짧은 이야기 속 반전을 찾는 문제이며, 상식 비틀기는 속담이나 숫자나 글자를 살짝 비튼 문제다.</p><h3>풀다가 나가도 그 자리에서 이어진다</h3><p>오늘의 도전을 풀다가 창을 닫아도 진행이 이 기기에 저장된다. 다시 들어오면 시작 화면의 이어하기로 그 자리부터 계속할 수 있다.</p><p><a href="/read/nonsense-quiz/">문제와 정답 40개 모음 →</a></p></div>
 <!-- /read-ko -->
 <div class="read-en"><h2>Why these riddles stay in Korean</h2><p>A pun does not survive translation. When a question works because two words sound alike, moving it into another language removes the sound and leaves a sentence that no longer makes sense. The questions in this quiz are therefore written and shown in Korean only. The rest of the interface can switch languages, but the riddles themselves rest on the sound of Korean words.</p><h3>About a month before a question returns</h3><p>The question bank holds 304 items, and the daily challenge goes through every one of them. Ten questions a day means a full pass takes about a month. Each new pass is reshuffled, so a riddle you have already seen returns 26 to 34 days later, mixed in with different ones, and memorising last month's answers in order will not help. Free mode ignores that order and draws ten questions you have not answered recently. Both modes share the same bank; what differs is how ten are chosen.</p><h3>An explanation arrives with the answer</h3><p>Tapping an option immediately shows whether you were right, followed by a one line explanation of why the answer works. The next question arrives on its own after 1.2 seconds, and tapping anywhere skips the wait. Reading the explanation often helps more than getting the answer right, because wordplay reuses a small number of devices and the explanations keep exposing them.</p><h3>Where the questions come from</h3><p>Every question here was written for this site. None were copied from books or other sites, and the content is kept safe for adults and children so families can play together.</p><h3>Four kinds of question</h3><p>Puns play on words that sound the same or nearly the same. Classic riddles ask you to name an object from a description. Situation puzzles hide a twist inside a short story. The last kind bends a proverb, a number or a written character just enough to change it. Because all four are mixed together, sticking to one mode of thinking will strand you partway through.</p><h3>Leaving mid round keeps your place</h3><p>If you close the window during the daily challenge, your progress is stored on this device. Come back and the start screen offers to resume from exactly where you stopped, so the ten questions do not have to be finished in one sitting.</p></div>
 <!-- /read-en -->
@@ -302,6 +309,7 @@ const I18N = {
     next:'다음 ▶',
     hint:'보기를 누르면 바로 정답과 해설 · 1.2초 뒤 자동으로 다음 문제 · 키보드 1~4 · Enter 다음',
     result:'결과', again:'다시 하기', share:'결과 공유', start:'▶ 자유 모드',
+    catAll:'전체', catPick:'자유 모드 갈래', startCat:(c)=>`▶ 자유 모드 · ${c}만`, retry:(n)=>`틀린 ${n}문제 넣고 다시`,
     home:'🏠 다른 게임',
     startSub:'말장난·수수께끼·상황 추리·속담 비틀기.<br>10문제 · 4지선다 · 1~2분 · 정답마다 한 줄 해설.',
     koNotice:'',
@@ -321,7 +329,7 @@ const I18N = {
     modeDaily:(n)=>`오늘의 도전 #${n}`, modeFree:'자유 모드',
     myPick:'내 답', srStart:'퀴즈 시작.', srQ:(i,n,q)=>`${i}번째 문제, ${n}문제 중. ${q}`,
     srAnswer:(ok,a,e)=>`${ok ? '정답' : '오답'}. 정답은 ${a}. ${e}`, srOver:(n)=>`끝. ${n}문제 중 10문제.`,
-    docTitle:'넌센스 퀴즈 — 말장난·수수께끼 10문제 | Riddle Quiz', langBtn:'EN',
+    docTitle:'넌센스 퀴즈 304문제 — 말장난·수수께끼 골라 풀기 | Riddle Quiz', langBtn:'EN',
     ariaChoices:'보기 네 개', ariaChoice:(k,t)=>`${k}번 보기, ${t}`,
     ariaSoundOn:'소리 끄기 (지금 켜짐)', ariaSoundOff:'소리 켜기 (지금 꺼짐)',
     ariaLang:'언어 바꾸기 — English 로', ariaHome:'다른 게임 목록으로',
@@ -333,7 +341,7 @@ const I18N = {
     bankTitle:'문제는 어디서 왔나요',
     bank1:'이 게임의 문제는 전부 이 사이트에서 직접 만든 것입니다. 책이나 다른 사이트의 문제를 옮겨 오지 않았고, 누구나 가족과 함께 풀 수 있도록 어른·아이 모두에게 안전한 내용만 담았습니다. 문제 은행은 300개가 넘고 앞으로도 계속 늘어납니다.',
     dailyTitle:'오늘의 도전',
-    dailyDesc:'매일 자정에 새 열 문제가 열립니다. 전 세계 모든 플레이어가 완전히 같은 문제를 같은 보기 순서로 받고, 하루에 한 번만 도전할 수 있습니다. 문제 은행을 빠짐없이 한 바퀴 돌고 나면 차례를 다시 섞으므로, 같은 문제는 한 달쯤(최소 26일) 지나야 다시 나오고 그때는 함께 나오는 문제가 달라집니다. 풀다가 나가도 이 기기에 진행이 저장되어 시작 화면의 이어하기로 그 자리부터 계속할 수 있습니다. 결과를 이모지 한 줄로 공유해 친구와 겨뤄 보세요. 연속으로 도전하면 🔥 스트릭이 쌓입니다. 자유 모드는 최근에 풀지 않은 문제 중에서 무작위로 열 개를 뽑아 횟수 제한 없이 할 수 있습니다.',
+    dailyDesc:'매일 자정에 새 열 문제가 열립니다. 전 세계 모든 플레이어가 완전히 같은 문제를 같은 보기 순서로 받고, 하루에 한 번만 도전할 수 있습니다. 문제 은행을 빠짐없이 한 바퀴 돌고 나면 차례를 다시 섞으므로, 같은 문제는 한 달쯤(최소 26일) 지나야 다시 나오고 그때는 함께 나오는 문제가 달라집니다. 풀다가 나가도 이 기기에 진행이 저장되어 시작 화면의 이어하기로 그 자리부터 계속할 수 있습니다. 결과를 이모지 한 줄로 공유해 친구와 겨뤄 보세요. 연속으로 도전하면 🔥 스트릭이 쌓입니다. 자유 모드는 최근에 풀지 않은 문제 중에서 무작위로 열 개를 뽑아 횟수 제한 없이 할 수 있습니다. 시작 화면에서 갈래를 누르면 그 갈래 문제만 나오고, 끝난 뒤 「틀린 문제 넣고 다시」를 누르면 방금 틀린 문제가 새 문제와 섞여 다시 나옵니다.',
     tipsTitle:'잘 맞히는 요령',
     tip1q:'소리 내어 읽어 보세요',
     tip1a:'말장난 문제는 눈으로 보면 안 보이고 입으로 읽으면 들립니다. 문제 속 낱말을 한 글자씩 소리 내면 숨은 다른 뜻이 튀어나옵니다.',
@@ -353,6 +361,7 @@ const I18N = {
     next:'Next ▶',
     hint:'Tap an answer for instant result and explanation · next question after 1.2 s · keys 1–4 · Enter next',
     result:'Result', again:'Play again', share:'Share result', start:'▶ Free mode',
+    catAll:'all', catPick:'Free mode category', startCat:(c)=>`▶ Free mode · ${c} only`, retry:(n)=>`Retry with the ${n} I missed`,
     home:'🏠 More games',
     startSub:'Puns, riddles, situation puzzles and twisted proverbs.<br>10 questions · 4 choices · 1–2 min · one-line explanation each.',
     koNotice:'Questions are Korean wordplay and appear in Korean only — the interface is in English.',
@@ -726,71 +735,71 @@ const BANK = [
 
   /* ── situation 상황 추리 ── */
   {id:'s001',q:'매일 길을 건너는데 좌우를 안 살펴도 늘 안전한 사람. 왜?',a:'육교로 건너서',d:['차가 없는 시골','눈이 좋아서','운이 좋아서'],e:'육교 위에는 차가 안 다니니까.',c:'situation',lv:2},
-  {id:'s002',q:'비 오는 날 우산도 모자도 없이 10분을 걸었는데 안 젖었다. 왜?',a:'지하상가를 걸어서',d:['빨리 뛰어서','비를 피해 다녀서','바람이 도와서'],e:'지하상가에는 비가 안 오니까.',c:'situation',lv:2},
+  {id:'s002',q:'비 오는 날 우산도 모자도 없이 10분을 걸었는데 안 젖었다. 왜?',a:'지하상가를 걸어서',d:['빨리 뛰어서','비를 피해 다녀서','비구름을 피해 다녀서'],e:'지하상가에는 비가 안 오니까.',c:'situation',lv:2},
   {id:'s003',q:'의사가 「다시는 오지 마세요」라고 했는데 환자가 기뻐했다. 왜?',a:'완치돼서',d:['병원이 싫어서','진료가 무료라서','의사가 웃어서'],e:'다 나았으니 올 일이 없다는 뜻이니까.',c:'situation',lv:2},
-  {id:'s004',q:'수영장 가장 깊은 곳에 있는데 머리카락이 말라 있다. 왜?',a:'수영장에 물이 없어서',d:['수영모를 써서','잠수를 안 해서','머리가 짧아서'],e:'물을 뺀 빈 수영장이니까.',c:'situation',lv:2},
+  {id:'s004',q:'수영장 가장 깊은 곳에 있는데 머리카락이 말라 있다. 왜?',a:'수영장에 물이 없어서',d:['수영모를 써서','잠수를 안 해서','물에 막 들어간 참이라서'],e:'물을 뺀 빈 수영장이니까.',c:'situation',lv:2},
   {id:'s005',q:'엄마가 매일 같은 책을 읽어 주는데 아이는 매일 다른 이야기를 듣는다. 왜?',a:'그림책이라서',d:['아이가 잠들어서','책이 두꺼워서','엄마가 잊어서'],e:'글자 없는 그림책이라 엄마가 매번 지어내니까.',c:'situation',lv:2},
-  {id:'s006',q:'치과에 간 사람은 이가 하나도 없는데 의사가 반겼다. 왜?',a:'틀니를 맞추러 가서',d:['치료할 게 없어서','진료비를 안 내서','친구라서'],e:'이가 없어도 틀니는 치과에서 만드니까.',c:'situation',lv:2},
-  {id:'s007',q:'어제 만난 사람을 오늘 처음 봤다. 어떻게?',a:'어제는 전화로만 만나서',d:['쌍둥이 형제를 봐서','기억을 잃어버려서','너무 어두운 곳이라서'],e:'전화 통화도 「만났다」고 하니까.',c:'situation',lv:2},
-  {id:'s008',q:'매일 같은 옷을 입는데 아무도 이상하게 보지 않는다. 왜?',a:'제복을 입는 직업이라서',d:['같은 옷이 100벌','집에만 있어서','투명 옷이라서'],e:'경찰·소방관처럼 제복은 매일 같으니까.',c:'situation',lv:2},
+  {id:'s006',q:'치과에 간 사람은 이가 하나도 없는데 의사가 반겼다. 왜?',a:'틀니를 맞추러 가서',d:['치료할 게 없어서','진료비를 안 내서','이가 새로 날 나이라서'],e:'이가 없어도 틀니는 치과에서 만드니까.',c:'situation',lv:2},
+  {id:'s007',q:'어제 만난 사람을 오늘 처음 봤다. 어떻게?',a:'어제는 전화로만 만나서',d:['쌍둥이 형제를 봐서','기억을 잃어버려서','안경을 두고 나가는 바람에'],e:'전화 통화도 「만났다」고 하니까.',c:'situation',lv:2},
+  {id:'s008',q:'매일 같은 옷을 입는데 아무도 이상하게 보지 않는다. 왜?',a:'제복을 입는 직업이라서',d:['같은 옷이 100벌','집에만 있어서','옷장 열쇠를 잃어버려서'],e:'경찰·소방관처럼 제복은 매일 같으니까.',c:'situation',lv:2},
   {id:'s009',q:'물에 빠졌는데 한 방울도 안 젖었다. 왜?',a:'물이 얼어 있어서',d:['잠수복을 입어서','빨리 나와서','비닐을 써서'],e:'얼음 위에 넘어진 거니까.',c:'situation',lv:2},
-  {id:'s010',q:'아무도 없는 집에 불이 켜져 있고 문은 잠겨 있다. 누가 켰을까?',a:'자동 타이머',d:['이웃 사람','바람','달빛'],e:'정해진 시간에 저절로 켜지는 타이머니까.',c:'situation',lv:2},
-  {id:'s011',q:'생일이 1년에 두 번인 사람이 있다. 어떻게?',a:'음력과 양력 생일',d:['쌍둥이라서','윤년생이라서','외국인이라서'],e:'음력 생일과 양력 생일을 따로 챙기니까.',c:'situation',lv:2},
-  {id:'s012',q:'책을 거꾸로 들고 읽는데 아무도 안 웃는다. 왜?',a:'물구나무 선 채 읽어서',d:['책이 뒤집혀 인쇄','거울 앞이라서','모두 자고 있어서'],e:'몸이 거꾸로면 책도 거꾸로 들어야 바로 보이니까.',c:'situation',lv:2},
-  {id:'s013',q:'시험지에 이름만 쓰고 100점을 받았다. 어떻게?',a:'이름 쓰기 시험이라서',d:['선생님이 부모라서','시험이 취소돼서','백지가 정답이라서'],e:'이름을 바르게 쓰는 시험이었으니까.',c:'situation',lv:2},
+  {id:'s010',q:'아무도 없는 집에 불이 켜져 있고 문은 잠겨 있다. 누가 켰을까?',a:'자동 타이머',d:['열쇠를 가진 이웃','바람','달빛'],e:'정해진 시간에 저절로 켜지는 타이머니까.',c:'situation',lv:2},
+  {id:'s011',q:'생일이 1년에 두 번인 사람이 있다. 어떻게?',a:'음력과 양력 생일',d:['쌍둥이라서','윤년생이라서','2월 29일에 태어나서'],e:'음력 생일과 양력 생일을 따로 챙기니까.',c:'situation',lv:2},
+  {id:'s012',q:'책을 거꾸로 들고 읽는데 아무도 안 웃는다. 왜?',a:'물구나무 선 채 읽어서',d:['책이 뒤집혀 인쇄','거울 앞이라서','모두 자기 책만 보고 있어서'],e:'몸이 거꾸로면 책도 거꾸로 들어야 바로 보이니까.',c:'situation',lv:2},
+  {id:'s013',q:'시험지에 이름만 쓰고 100점을 받았다. 어떻게?',a:'이름 쓰기 시험이라서',d:['선생님이 부모라서','시험이 취소돼서','나머지는 말로 대답해서'],e:'이름을 바르게 쓰는 시험이었으니까.',c:'situation',lv:2},
   {id:'s014',q:'요리사가 소금을 안 넣는데 국이 짜다. 왜?',a:'바닷물로 끓여서',d:['간장을 넣어서','손이 짜서','설탕 대신 넣어서'],e:'바닷물엔 소금이 이미 들어 있으니까.',c:'situation',lv:2},
   {id:'s015',q:'새 신발을 신고 하루 종일 걸었는데 발이 하나도 안 아프다. 비결은?',a:'손에 들고 다녀서',d:['사이즈가 커서','양말이 두꺼워서','천 신발이라서'],e:'신지 않고 들고 다녔으니까.',c:'situation',lv:2},
   {id:'s016',q:'물구나무를 선 채로도 물을 마셨다. 어떻게?',a:'빨대로',d:['컵을 거꾸로','입을 크게 벌려서','물이 얼어서'],e:'빨대는 어떤 자세로도 빨 수 있으니까.',c:'situation',lv:2},
-  {id:'s017',q:'바다에서 먼 산속 오두막에 살면서 매일 신선한 생선을 먹는다. 어떻게?',a:'호수에서 잡아서',d:['택배로 받아서','통조림이라서','말려서 먹어서'],e:'산속 호수에도 물고기가 사니까.',c:'situation',lv:2},
-  {id:'s018',q:'농부가 씨를 뿌리지 않았는데 밭에 꽃이 가득 피었다. 왜?',a:'바람이 씨를 옮겨서',d:['이웃이 심어서','그림 밭이라서','조화라서'],e:'바람과 새가 씨앗을 옮기니까.',c:'situation',lv:2},
+  {id:'s017',q:'바다에서 먼 산속 오두막에 살면서 매일 신선한 생선을 먹는다. 어떻게?',a:'호수에서 잡아서',d:['택배로 받아서','통조림이라서','바다까지 뛰어다녀서'],e:'산속 호수에도 물고기가 사니까.',c:'situation',lv:2},
+  {id:'s018',q:'농부가 씨를 뿌리지 않았는데 밭에 꽃이 가득 피었다. 왜?',a:'바람이 씨를 옮겨서',d:['이웃이 심어서','그림 밭이라서','지난해에 물을 많이 줘서'],e:'바람과 새가 씨앗을 옮기니까.',c:'situation',lv:2},
   {id:'s019',q:'어부가 그물도 낚싯대도 없이 물고기를 잔뜩 얻었다. 어떻게?',a:'시장에서 사 와서',d:['맨손으로 잡아서','물을 퍼내서','물고기가 튀어서'],e:'어부도 시장에서 살 수 있으니까.',c:'situation',lv:2},
-  {id:'s020',q:'우산을 거꾸로 들고 다니는데 하나도 안 젖는다. 왜?',a:'비가 안 오는 날이라서',d:['거꾸로도 막혀서','모자를 써서','우산이 커서'],e:'비가 안 오면 우산이 어떻든 상관없으니까.',c:'situation',lv:2},
-  {id:'s021',q:'요리사가 매일 같은 요리만 만드는데 손님들은 늘 처음이라고 한다. 왜?',a:'손님이 매일 바뀌어서',d:['요리 이름을 바꿔서','접시를 바꿔서','조명을 바꿔서'],e:'요리는 같아도 손님은 매일 새로 오니까.',c:'situation',lv:2},
-  {id:'s022',q:'매일 남의 집에 들어가는데 환영받는 사람은?',a:'집배원',d:['도둑','이웃','친구'],e:'집배원은 편지를 가져다주니까.',c:'situation',lv:2},
+  {id:'s020',q:'우산을 거꾸로 들고 다니는데 하나도 안 젖는다. 왜?',a:'비가 안 오는 날이라서',d:['거꾸로도 막혀서','모자를 써서','우산살이 아주 튼튼해서'],e:'비가 안 오면 우산이 어떻든 상관없으니까.',c:'situation',lv:2},
+  {id:'s021',q:'요리사가 매일 같은 요리만 만드는데 손님들은 늘 처음이라고 한다. 왜?',a:'손님이 매일 바뀌어서',d:['요리 이름을 바꿔서','접시를 바꿔서','손님 기억력이 안 좋아서'],e:'요리는 같아도 손님은 매일 새로 오니까.',c:'situation',lv:2},
+  {id:'s022',q:'매일 남의 집에 들어가는데 환영받는 사람은?',a:'집배원',d:['도둑','빈집털이','친구'],e:'집배원은 편지를 가져다주니까.',c:'situation',lv:2},
   {id:'s023',q:'매일 0점을 받고도 기뻐하는 사람은?',a:'골키퍼',d:['수학 선생님','심판','관중'],e:'골키퍼는 0점(무실점)이 최고니까.',c:'situation',lv:2},
-  {id:'s024',q:'경찰이 도망가는 사람을 잡고도 웃으며 놓아 줬다. 왜?',a:'술래잡기 놀이라서',d:['증거가 없어서','친구라서','퇴근 시간이라서'],e:'놀이에서는 잡으면 끝이니까.',c:'situation',lv:2},
-  {id:'s025',q:'「은행」 앞에 매일 서 있는데 돈을 못 찾는다. 왜?',a:'은행나무라서',d:['휴일이라서','돈이 없어서','줄이 길어서'],e:'은행나무 은행은 돈이 없으니까.',c:'situation',lv:3},
-  {id:'s026',q:'매일 바지 다리를 자르는데 손님이 고마워한다. 누구?',a:'옷 수선사',d:['의사','이발사','목수'],e:'긴 바지 밑단을 잘라 주니까.',c:'situation',lv:2},
+  {id:'s024',q:'경찰이 도망가는 사람을 잡고도 웃으며 놓아 줬다. 왜?',a:'술래잡기 놀이라서',d:['증거가 없어서','친구라서','너무 빨라 놓칠 뻔해서'],e:'놀이에서는 잡으면 끝이니까.',c:'situation',lv:2},
+  {id:'s025',q:'「은행」 앞에 매일 서 있는데 돈을 못 찾는다. 왜?',a:'은행나무라서',d:['휴일이라서','돈이 없어서','비밀번호를 잊어서'],e:'은행나무 은행은 돈이 없으니까.',c:'situation',lv:3},
+  {id:'s026',q:'매일 바지 다리를 자르는데 손님이 고마워한다. 누구?',a:'옷 수선사',d:['의사','이발사','정형외과 의사'],e:'긴 바지 밑단을 잘라 주니까.',c:'situation',lv:2},
   {id:'s027',q:'매일 사람들 머리를 자르는데 경찰이 안 잡는다. 누구?',a:'미용사',d:['경찰','의사','요리사'],e:'머리카락을 자르는 미용사니까.',c:'situation',lv:2},
   {id:'s028',q:'하루에 100번씩 넘어지는데 다치지 않는 사람은?',a:'유도 선수',d:['곡예사','아기','축구 선수'],e:'낙법 연습으로 안전하게 넘어지니까.',c:'situation',lv:2},
-  {id:'s029',q:'한밤중 불이 다 꺼졌는데 아이는 책을 계속 읽었다. 어떻게?',a:'점자책이라서',d:['눈이 좋아서','외워서','달빛으로'],e:'점자는 손으로 읽으니까.',c:'situation',lv:2},
-  {id:'s030',q:'달리기에서 꼴찌를 했는데 1등 상을 받았다. 왜?',a:'느리게 달리기 대회',d:['심판이 실수해서','1등이 실격돼서','참가상이라서'],e:'가장 느린 사람이 이기는 대회니까.',c:'situation',lv:2},
+  {id:'s029',q:'한밤중 불이 다 꺼졌는데 아이는 책을 계속 읽었다. 어떻게?',a:'점자책이라서',d:['눈이 좋아서','외워서','달빛이 아주 밝아서'],e:'점자는 손으로 읽으니까.',c:'situation',lv:2},
+  {id:'s030',q:'달리기에서 꼴찌를 했는데 1등 상을 받았다. 왜?',a:'느리게 달리기 대회',d:['심판이 실수해서','1등이 실격돼서','앞사람이 모두 길을 잃어서'],e:'가장 느린 사람이 이기는 대회니까.',c:'situation',lv:2},
   {id:'s031',q:'창문이 하나도 없는데 낮이면 늘 밝은 집은?',a:'천장이 유리인 집',d:['전등을 켜서','벽이 흰색이라서','촛불이 많아서'],e:'천장으로 햇빛이 들어오니까.',c:'situation',lv:2},
-  {id:'s032',q:'물건을 사지도 팔지도 않는데 매일 「시장」에 가는 사람은?',a:'시장(市長)',d:['손님','상인','경비원'],e:'시청에서 일하는 시장(市長)도 시장이니까.',c:'situation',lv:3},
-  {id:'s033',q:'택배 기사가 상자를 열지도 않고 안에 뭐가 있는지 안다. 어떻게?',a:'송장에 적혀 있어서',d:['흔들어 봐서','냄새를 맡아서','무게로 알아서'],e:'상자 겉 송장에 품목이 적혀 있으니까.',c:'situation',lv:2},
+  {id:'s032',q:'물건을 사지도 팔지도 않는데 매일 「시장」에 가는 사람은?',a:'시장(市長)',d:['손님','상인','길 잃은 손님'],e:'시청에서 일하는 시장(市長)도 시장이니까.',c:'situation',lv:3},
+  {id:'s033',q:'택배 기사가 상자를 열지도 않고 안에 뭐가 있는지 안다. 어떻게?',a:'송장에 적혀 있어서',d:['흔들어 봐서','냄새를 맡아서','상자를 살짝 흔들어 봐서'],e:'상자 겉 송장에 품목이 적혀 있으니까.',c:'situation',lv:2},
   {id:'s034',q:'엘리베이터에 층 버튼이 하나뿐이다. 왜?',a:'2층 건물이라서',d:['고장 나서','1층만 있어서','비밀 엘리베이터'],e:'1층과 2층뿐이면 버튼 하나로 오르내리니까.',c:'situation',lv:2},
   {id:'s035',q:'기차를 탔는데 창밖 풍경이 안 움직인다. 왜?',a:'기차 카페라서',d:['밤이라서','창문이 그림이라서','너무 빨라서'],e:'멈춘 기차를 카페로 꾸민 곳이니까.',c:'situation',lv:2},
-  {id:'s036',q:'매일 학교에 가는데 학생도 선생님도 아닌 사람은?',a:'학교 경비원',d:['학부모','졸업생','동창'],e:'경비원도 매일 학교에 출근하니까.',c:'situation',lv:2},
+  {id:'s036',q:'매일 학교에 가는데 학생도 선생님도 아닌 사람은?',a:'학교 경비원',d:['학부모','졸업생','방학 중인 졸업생'],e:'경비원도 매일 학교에 출근하니까.',c:'situation',lv:2},
   {id:'s037',q:'차가 고장 나서 걸어왔는데 차보다 먼저 집에 도착했다. 왜?',a:'집이 바로 옆이라서',d:['전속력으로 뛰어서','택시가 밀려서','지름길로 가서'],e:'집이 코앞이면 걷는 게 더 빠르니까.',c:'situation',lv:2},
-  {id:'s038',q:'공원에 벤치가 100개인데 앉을 곳이 없다. 왜?',a:'페인트가 안 말라서',d:['사람이 많아서','벤치가 작아서','공원이 닫혀서'],e:'갓 칠한 벤치엔 앉을 수 없으니까.',c:'situation',lv:2},
-  {id:'s039',q:'매일 수영장에 가는데 수영을 못 하는 사람은?',a:'수영장 청소부',d:['구경꾼','코치','선수'],e:'청소부는 수영 대신 청소를 하니까.',c:'situation',lv:2},
-  {id:'s040',q:'빵집 주인이 빵을 하나도 안 파는데 장사가 잘된다. 왜?',a:'빵 만들기 교실이라서',d:['커피만 팔아서','세일을 해서','위치가 좋아서'],e:'빵 대신 빵 만드는 법을 파니까.',c:'situation',lv:2},
+  {id:'s038',q:'공원에 벤치가 100개인데 앉을 곳이 없다. 왜?',a:'페인트가 안 말라서',d:['사람이 많아서','벤치가 작아서','벤치가 너무 높이 달려서'],e:'갓 칠한 벤치엔 앉을 수 없으니까.',c:'situation',lv:2},
+  {id:'s039',q:'매일 수영장에 가는데 수영을 못 하는 사람은?',a:'수영장 청소부',d:['새로 온 수영 코치','코치','선수'],e:'청소부는 수영 대신 청소를 하니까.',c:'situation',lv:2},
+  {id:'s040',q:'빵집 주인이 빵을 하나도 안 파는데 장사가 잘된다. 왜?',a:'빵 만들기 교실이라서',d:['커피만 팔아서','세일을 해서','빵 냄새만 맡고 돈을 내서'],e:'빵 대신 빵 만드는 법을 파니까.',c:'situation',lv:2},
   {id:'s041',q:'새 신발을 사서 바로 버렸다. 왜?',a:'양쪽 다 왼쪽이라서',d:['색이 마음에 안 들어서','너무 커서','값이 너무 비싸서'],e:'왼쪽 신발 두 짝은 신을 수 없으니까.',c:'situation',lv:2},
-  {id:'s042',q:'책을 100권 읽었는데 글자를 하나도 안 봤다. 어떻게?',a:'오디오북으로 들어서',d:['빨리 읽어서','외국어라서','도서관에서'],e:'귀로 듣는 책이니까.',c:'situation',lv:2},
+  {id:'s042',q:'책을 100권 읽었는데 글자를 하나도 안 봤다. 어떻게?',a:'오디오북으로 들어서',d:['빨리 읽어서','외국어라서','아주 빠르게 넘겨 읽어서'],e:'귀로 듣는 책이니까.',c:'situation',lv:2},
   {id:'s043',q:'시험지를 받자마자 학생들이 모두 웃었다. 왜?',a:'넌센스 퀴즈라서',d:['문제가 없어서','선생님 그림 때문에','시험이 취소돼서'],e:'넌센스 문제는 읽기만 해도 웃기니까.',c:'situation',lv:2},
   {id:'s044',q:'어른 생일 케이크에 촛불이 하나뿐이다. 왜?',a:'숫자 모양 초라서',d:['초를 아껴서','한 살 생일이라서','촛불이 커서'],e:'「40」처럼 숫자 초는 하나로 나이를 보여 주니까.',c:'situation',lv:2},
   {id:'s045',q:'한 번도 결석을 안 했는데 개근상을 못 받았다. 왜?',a:'지각을 많이 해서',d:['상장이 떨어져서','전학을 가서','선생님이 잊어서'],e:'개근상은 지각·조퇴도 없어야 받으니까.',c:'situation',lv:2},
-  {id:'s046',q:'겨울인데 반팔을 입고 땀을 흘린다. 어디?',a:'남반구 나라',d:['눈 오는 산','얼음 위','북극'],e:'남반구는 우리와 계절이 반대니까.',c:'situation',lv:2},
-  {id:'s047',q:'집배원이 주소를 안 보고도 편지를 정확히 배달했다. 어떻게?',a:'집이 한 채뿐인 섬',d:['글을 몰라서','너무 급해서','봉투가 젖어서'],e:'집이 하나면 볼 필요가 없으니까.',c:'situation',lv:2},
+  {id:'s046',q:'겨울인데 반팔을 입고 땀을 흘린다. 어디?',a:'남반구 나라',d:['눈 오는 산','얼음 위','눈 내리는 스키장'],e:'남반구는 우리와 계절이 반대니까.',c:'situation',lv:2},
+  {id:'s047',q:'집배원이 주소를 안 보고도 편지를 정확히 배달했다. 어떻게?',a:'집이 한 채뿐인 섬',d:['글을 몰라서','너무 급해서','편지 냄새를 맡아 봐서'],e:'집이 하나면 볼 필요가 없으니까.',c:'situation',lv:2},
   {id:'s048',q:'교실에서 모두 손을 들었는데 질문은 하나도 없다. 왜?',a:'체조 시간이라서',d:['정답을 알아서','화장실 가려고','선생님이 무서워서'],e:'팔 올리기 체조를 하고 있으니까.',c:'situation',lv:2},
-  {id:'s049',q:'매일 신문 100부를 손에 쥐고도 한 줄도 안 읽는 사람은?',a:'신문 배달원',d:['기자','편집장','독자'],e:'배달원은 나눠 주기 바쁘니까.',c:'situation',lv:2},
-  {id:'s050',q:'배 없이 바다 한가운데서 낚시를 한다. 어떻게?',a:'바다 위 다리에서',d:['헤엄치면서','잠수해서','꿈에서'],e:'바다를 가로지르는 다리 위에서 낚시하니까.',c:'situation',lv:2},
-  {id:'s051',q:'매일 남의 차를 타고 다니는데 요금을 안 내는 사람은?',a:'택시 기사',d:['손님','경찰','정비사'],e:'회사 택시를 몰지만 요금은 손님이 내니까.',c:'situation',lv:2},
+  {id:'s049',q:'매일 신문 100부를 손에 쥐고도 한 줄도 안 읽는 사람은?',a:'신문 배달원',d:['기자','편집장','신문사 편집장'],e:'배달원은 나눠 주기 바쁘니까.',c:'situation',lv:2},
+  {id:'s050',q:'배 없이 바다 한가운데서 낚시를 한다. 어떻게?',a:'바다 위 다리에서',d:['헤엄치면서','잠수해서','튜브를 타고 떠서'],e:'바다를 가로지르는 다리 위에서 낚시하니까.',c:'situation',lv:2},
+  {id:'s051',q:'매일 남의 차를 타고 다니는데 요금을 안 내는 사람은?',a:'택시 기사',d:['손님','경찰','무임승차 손님'],e:'회사 택시를 몰지만 요금은 손님이 내니까.',c:'situation',lv:2},
   {id:'s052',q:'동물원에 갔는데 동물이 한 마리도 없다. 그런데 모두 만족했다. 왜?',a:'식물원이었다',d:['동물이 자고 있어서','야간 개장이라서','입장료가 무료라서'],e:'식물원에는 원래 동물이 없으니까.',c:'situation',lv:1},
   {id:'s053',q:'시계를 보지 않고도 점심시간을 정확히 아는 아이. 비결은?',a:'배꼽시계',d:['해를 보고','친구에게 물어서','그림자로'],e:'배가 고프면 점심시간이니까.',c:'situation',lv:2},
   {id:'s054',q:'농부가 밭에 물을 안 주는데 채소가 잘 자란다. 왜?',a:'비가 자주 와서',d:['채소가 조화라서','땅이 좋아서','밤에 몰래 줘서'],e:'비가 물을 대신 주니까.',c:'situation',lv:2},
-  {id:'s055',q:'매일 20층까지 올라가는데 하나도 힘들지 않다. 왜?',a:'에스컬레이터를 타서',d:['다리가 튼튼해서','천천히 가서','짐이 없어서'],e:'서 있기만 하면 올라가니까.',c:'situation',lv:2},
-  {id:'s056',q:'선생님이 칠판에 아무것도 안 썼는데 학생들이 열심히 적는다. 왜?',a:'받아쓰기 시간이라서',d:['그림 그리기라서','자습 시간이라서','시험 시간이라서'],e:'선생님이 불러 주는 말을 받아 적으니까.',c:'situation',lv:2},
-  {id:'s057',q:'친구와 매일 만나는데 한 번도 얼굴을 못 봤다. 왜?',a:'온라인 친구라서',d:['안경을 안 써서','밤에만 만나서','마스크 때문에'],e:'게임이나 채팅으로만 만나니까.',c:'situation',lv:2},
-  {id:'s058',q:'매일 물고기를 잡아서 다시 놓아주는 사람은?',a:'수족관 관리사',d:['요리사','어부','생선 장수'],e:'수족관 청소 때 물고기를 옮겼다 다시 넣으니까.',c:'situation',lv:2},
+  {id:'s055',q:'매일 20층까지 올라가는데 하나도 힘들지 않다. 왜?',a:'에스컬레이터를 타서',d:['다리가 튼튼해서','천천히 가서','매일 아침 운동을 해서'],e:'서 있기만 하면 올라가니까.',c:'situation',lv:2},
+  {id:'s056',q:'선생님이 칠판에 아무것도 안 썼는데 학생들이 열심히 적는다. 왜?',a:'받아쓰기 시간이라서',d:['그림 그리기라서','자습 시간이라서','칠판 글씨가 너무 작아서'],e:'선생님이 불러 주는 말을 받아 적으니까.',c:'situation',lv:2},
+  {id:'s057',q:'친구와 매일 만나는데 한 번도 얼굴을 못 봤다. 왜?',a:'온라인 친구라서',d:['안경을 안 써서','밤에만 만나서','늘 등을 돌리고 앉아서'],e:'게임이나 채팅으로만 만나니까.',c:'situation',lv:2},
+  {id:'s058',q:'매일 물고기를 잡아서 다시 놓아주는 사람은?',a:'수족관 관리사',d:['요리사','어부','마음 약한 어부'],e:'수족관 청소 때 물고기를 옮겼다 다시 넣으니까.',c:'situation',lv:2},
   {id:'s059',q:'글씨를 거꾸로 새겨야 제대로 읽히게 만드는 사람은?',a:'도장 만드는 사람',d:['시를 쓰는 사람','기사를 쓰는 사람','붓글씨 쓰는 사람'],e:'도장은 찍으면 좌우가 뒤집히니까.',c:'situation',lv:2},
-  {id:'s060',q:'매일 남의 집 벽을 뚫는데 아무도 신고하지 않는 사람은?',a:'인테리어 기사',d:['도둑','마술사','화가'],e:'공사를 하려면 벽을 뚫어야 하니까.',c:'situation',lv:2},
-  {id:'s061',q:'어린이가 버스를 탔는데 요금을 안 냈다. 왜?',a:'만 6세 미만이라서',d:['몰래 타서','기사가 아빠라서','카드가 없어서'],e:'만 6세 미만 어린이는 버스가 무료니까.',c:'situation',lv:2},
+  {id:'s060',q:'매일 남의 집 벽을 뚫는데 아무도 신고하지 않는 사람은?',a:'인테리어 기사',d:['도둑','이웃집 피아니스트','화가'],e:'공사를 하려면 벽을 뚫어야 하니까.',c:'situation',lv:2},
+  {id:'s061',q:'어린이가 버스를 탔는데 요금을 안 냈다. 왜?',a:'만 6세 미만이라서',d:['몰래 타서','기사가 아빠라서','버스 기사가 아빠라서'],e:'만 6세 미만 어린이는 버스가 무료니까.',c:'situation',lv:2},
   {id:'s062',q:'달력을 봤더니 오늘이 어제였다. 왜?',a:'달력을 안 넘겨서',d:['시차 때문에','꿈이라서','달력이 고장 나서'],e:'날짜를 안 넘기면 어제 날짜가 보이니까.',c:'situation',lv:2},
-  {id:'s063',q:'약속 시간에 정확히 왔는데 상대가 30분 기다렸다고 한다. 왜?',a:'상대가 일찍 와서',d:['시계가 늦어서','길이 막혀서','시차 때문에'],e:'상대가 30분 먼저 도착했으니까.',c:'situation',lv:2},
-  {id:'s064',q:'자기 나이를 절대 말하지 않는데 모두가 안다. 왜?',a:'쌍둥이 동생이 말해서',d:['이마에 적어서','목소리로 알아서','키로 알아서'],e:'쌍둥이는 나이가 같으니까.',c:'situation',lv:2},
-  {id:'s065',q:'비행기 창밖으로 손을 흔들었는데 밖의 친구가 봤다. 어떻게?',a:'땅에 서 있는 비행기',d:['망원경으로','하늘이 맑아서','친구도 비행기에'],e:'아직 이륙 전이면 밖에서 보이니까.',c:'situation',lv:2},
-  {id:'s066',q:'종을 100번 쳤는데 소리가 한 번도 안 났다. 왜?',a:'종이(紙)로 만든 종',d:['귀를 막아서','종이 커서','한밤중이라서'],e:'종이 종은 소리가 안 나니까.',c:'situation',lv:3},
+  {id:'s063',q:'약속 시간에 정확히 왔는데 상대가 30분 기다렸다고 한다. 왜?',a:'상대가 일찍 와서',d:['시계가 늦어서','길이 막혀서','시계가 30분 늦게 가서'],e:'상대가 30분 먼저 도착했으니까.',c:'situation',lv:2},
+  {id:'s064',q:'자기 나이를 절대 말하지 않는데 모두가 안다. 왜?',a:'쌍둥이 동생이 말해서',d:['이마에 적어서','목소리로 알아서','이마에 크게 적고 다녀서'],e:'쌍둥이는 나이가 같으니까.',c:'situation',lv:2},
+  {id:'s065',q:'비행기 창밖으로 손을 흔들었는데 밖의 친구가 봤다. 어떻게?',a:'땅에 서 있는 비행기',d:['망원경으로','하늘이 맑아서','망원경으로 계속 지켜봐서'],e:'아직 이륙 전이면 밖에서 보이니까.',c:'situation',lv:2},
+  {id:'s066',q:'종을 100번 쳤는데 소리가 한 번도 안 났다. 왜?',a:'종이(紙)로 만든 종',d:['귀를 막아서','종이 커서','종이 너무 무거워서'],e:'종이 종은 소리가 안 나니까.',c:'situation',lv:3},
 
   /* ── common 상식 비틀기·속담 ── */
   {id:'c001',q:'닭과 달걀 중 국어사전에서 먼저 나오는 것은?',a:'달걀',d:['닭','둘 다 같이','사전에 없다'],e:'받침 ㄹ(달)이 ㄺ(닭)보다 앞이라 달걀이 먼저.',c:'common',lv:3},
@@ -894,12 +903,16 @@ function dailyIndices(no){
   return ten.length < N_Q ? ten.concat(lapOrder(lap + 1, ep).slice(0, N_Q - ten.length)) : ten;   /* 바퀴의 이음매를 넘는 날 */
 }
 /* 자유 모드 10개 — 최근 본 id(seen)를 뺀 풀에서 rng 로 뽑는다. 풀이 모자라면 전체에서. 순수 함수. */
-function freeIndices(rng, seen){
+function freeIndices(rng, seen, cat, must){
+  /* cat = 고른 갈래(빈 값이면 전부) · must = 꼭 넣을 문제(방금 틀린 것). 둘 다 없으면 난수를 당기는 차례까지 예전과 같다. */
+  const keep = (must || []).slice(0, N_Q), need = N_Q - keep.length;
+  const fits = i => (!cat || BANK[i].c === cat) && !keep.includes(i);
   const avoid = new Set(seen || []);
-  let pool = []; for (let i = 0; i < BANK.length; i++) if (!avoid.has(BANK[i].id)) pool.push(i);
-  if (pool.length < N_Q){ pool = []; for (let i = 0; i < BANK.length; i++) pool.push(i); }
+  let pool = []; for (let i = 0; i < BANK.length; i++) if (fits(i) && !avoid.has(BANK[i].id)) pool.push(i);
+  if (pool.length < need){ pool = []; for (let i = 0; i < BANK.length; i++) if (fits(i)) pool.push(i); }
   shuffle(pool, rng);
-  return pool.slice(0, N_Q);
+  const ten = keep.concat(pool.slice(0, need));
+  return keep.length ? shuffle(ten, rng) : ten;
 }
 /* 보기 순서 — 정답 1 + 오답 3 을 rng 로 섞는다. perm[k] = 원래 자리(0=정답, 1..3=오답). 순수 함수. */
 function makePerm(rng){ return shuffle([0, 1, 2, 3], rng); }
@@ -911,8 +924,8 @@ function buildQuestion(idx, perm){
 }
 /* ★이 함수만이 quizRng 를 당긴다 — 뽑는 개수·순서가 곧 일일 도전의 계약이다.
    일일: 문제는 ORDER 로 정해지고 rng 는 보기 순서 10번만 · 자유: 문제 추첨 + 보기 순서. */
-function makeRound(mode, rng, no, seen){
-  const idxs = (mode === 'daily') ? dailyIndices(no) : freeIndices(rng, seen);
+function makeRound(mode, rng, no, seen, cat, must){
+  const idxs = (mode === 'daily') ? dailyIndices(no) : freeIndices(rng, seen, cat, must);
   return idxs.map(i => buildQuestion(i, makePerm(rng)));
 }
 const roundKey = qs => qs.map(q => q.id + ':' + q.perm.join('')).join(',');
@@ -927,6 +940,7 @@ const fxRng = Math.random;
 let seedKeyNow = '', runDay = '', runNo = 0;
 let questions = [], results = [], qi = 0, phase = 'idle';   /* idle | ask | reveal */
 let revealT = 0, elapsed = 0, sinceSave = 0, lastShownSec = -1;
+let freeCat = '';                                         /* 자유 모드에서 고른 갈래 — 이 화면에서만 기억한다(저장 안 함) */
 let best = +localStorage.getItem('nq.best') || 0;
 let lastResult = null;
 /* 판 기록 — '같은 날짜면 같은 문제·같은 보기 순서' 를 기계가 대조하게 남긴다(연출은 안 남긴다). 상한 LOG_MAX. */
@@ -978,7 +992,7 @@ function logRound(){
   roundLog.push({ seedKey: seedKeyNow, mode, no: runNo, key: roundKey(questions) });
   if (roundLog.length > LOG_MAX) roundLog.splice(0, roundLog.length - LOG_MAX);
 }
-function startRun(m){
+function startRun(m, must){
   mode = m;
   /* ★일일: 날짜·번호·seed 를 이 순간의 시계로 한 번에 고정한다 — 이후 endRun 은 시계를 다시 보지 않는다. */
   const t0 = new Date();
@@ -986,7 +1000,7 @@ function startRun(m){
   seedKeyNow = (m === 'daily') ? dailySeedKey(t0) : ('free-' + fxRng().toString(36).slice(2, 10));   /* 자유 seed 는 fxRng 에서 */
   const rng = mulberry32(hashStr(seedKeyNow));
   resetRun();
-  questions = makeRound(m, rng, runNo, (m === 'daily') ? [] : loadSeen());
+  questions = makeRound(m, rng, runNo, (m === 'daily') ? [] : loadSeen(), freeCat, must);
   logRound();
   running = true; phase = 'ask';
   hide('start'); hide('over');
@@ -1059,7 +1073,8 @@ function endRun(){
     clearProgress();                                     /* 완료한 판의 진행은 지운다 */
   }
   pushSeen(questions.map(q => q.id));                    /* 자유·일일 모두 최근 본 문제로 기록 — 일일 직후 자유 판이 같은 문제를 안 내도록(커밋 9) */
-  lastResult = { mode, no: (mode === 'daily' ? runNo : dailyNo()), correct, oks, durS, isNew, streak,
+  lastResult = { wrong: questions.filter((q, i) => !(results[i] && results[i].ok)).map(q => q.id),
+                 mode, no: (mode === 'daily' ? runNo : dailyNo()), correct, oks, durS, isNew, streak,
                  review: questions.map((q, i) => ({ q: q.q, a: q.a, pick: results[i] ? q.opts[results[i].pick].t : '', ok: !!(results[i] && results[i].ok) })) };
   ga('game_over', { game: GA_GAME, score: correct * SCORE_PER, moves: N_Q, duration_s: durS, daily: mode === 'daily' });
   if (correct === N_Q) sPerfect(); else sOver();
@@ -1133,7 +1148,7 @@ function updateHud(){
   $('timeNow').textContent = on ? fmtTime(Math.floor(elapsed / 1000)) : '–';
 }
 function updateSubtitle(){
-  $('subtitle').textContent = !running && !over ? T('subtitle') : (mode === 'daily' ? T('modeDaily', runNo) : T('modeFree'));
+  $('subtitle').textContent = !running && !over ? T('subtitle') : (mode === 'daily' ? T('modeDaily', runNo) : (freeCat ? CAT(freeCat) : T('modeFree')));
 }
 function focusFirstChoice(){ try { const f = choiceEls()[0]; if (f) f.focus({ preventScroll:true }); } catch(e){} }
 
@@ -1199,7 +1214,7 @@ function startDaily(){
     const r = dailyRec(), res = r.result || {};
     const oks = Array.isArray(res.oks) ? res.oks.map(Boolean) : [];
     const ids = Array.isArray(res.ids) ? res.ids : [], picks = Array.isArray(res.picks) ? res.picks : [];
-    lastResult = { mode:'daily', no: r.no || dailyNo(), correct: res.correct | 0, oks, durS: res.duration ?? 0, isNew:false, streak: streakNow(),
+    lastResult = { wrong: ids.filter((id, i) => !oks[i]), mode:'daily', no: r.no || dailyNo(), correct: res.correct | 0, oks, durS: res.duration ?? 0, isNew:false, streak: streakNow(),
                    /* 복습은 저장된 id 로 은행에서 다시 찾는다(은행이 바뀌어 없으면 그 줄만 비운다) */
                    review: ids.map((id, i) => { const k = BANK_BY_ID.get(id); const it = k === undefined ? null : BANK[k];
                      return { q: it ? it.q : '', a: it ? it.a : '', pick: '', ok: !!oks[i] }; }) };
@@ -1226,17 +1241,28 @@ function renderOver(){
     `<li><span class="m ${x.ok ? 'ok' : 'bad'}">${x.ok ? '✓' : '✗'}</span><span><span class="rq">${i + 1}. ${esc(x.q)}</span><br>` +
     `<span class="ra"><b>${esc(x.a)}</b>${(!x.ok && x.pick) ? ` · ${T('myPick')}: ${esc(x.pick)}` : ''}</span></span></li>`).join('');
   $('finalSub').textContent = T('finalSub', best, fmtTime(r.durS));
+  const w = (r.wrong || []).filter(id => BANK_BY_ID.has(id));
+  $('btnRetry').hidden = !w.length; if (w.length) $('btnRetry').textContent = T('retry', w.length);
   show('over');
 }
 
 /* ======================= UI 배선 ======================= */
 $('btnStart').onclick = () => startRun('free');
+/* 갈래 단추 — 누르면 그 갈래로 자유 모드가 고정되고, 다시 누르면 풀린다 */
+function paintCats(){
+  for (const b of document.querySelectorAll('#cats button')) b.setAttribute('aria-pressed', b.dataset.cat === freeCat ? 'true' : 'false');
+  $('btnStart').textContent = freeCat ? T('startCat', CAT(freeCat)) : T('start');
+}
+function labelCats(){ for (const b of document.querySelectorAll('#cats button')) b.textContent = b.dataset.cat ? CAT(b.dataset.cat) : T('catAll'); $('cats').setAttribute('aria-label', T('catPick')); paintCats(); }
+for (const b of document.querySelectorAll('#cats button')) b.onclick = () => { freeCat = b.dataset.cat; paintCats(); };
+/* 방금 틀린 문제를 넣고, 남는 자리는 새 문제로 채워 다시 열 문제 */
+$('btnRetry').onclick = () => startRun('free', ((lastResult && lastResult.wrong) || []).filter(id => BANK_BY_ID.has(id)).map(id => BANK_BY_ID.get(id)));
 $('btnDaily').onclick = () => startDaily();
 $('btnResumeDaily').onclick = () => resumeRun();
 $('btnAgain').onclick = () => startRun('free');
 function toggleLang(){
   lang = lang === 'ko' ? 'en' : 'ko';
-  applyLang();
+  applyLang(); labelCats();
   refreshStart();
   updateSubtitle(); updateHud();
   /* 진행 중이면 문제 본문은 그대로 두고 범주 칩·해설 문안만 다시 쓴다 · 아니면 안내 문구를 새 언어로 */
@@ -1280,7 +1306,7 @@ async function doShare(){
 $('btnShare').onclick = doShare;
 
 /* ======================= 기동 ======================= */
-applyLang();
+applyLang(); labelCats();
 refreshStart();
 renderQuestion(); updateHud(); updateSubtitle();
 if ($('start').classList.contains('show')) show('start');
@@ -1318,7 +1344,7 @@ window.__nq = {
   best: () => best,
   /* 순수 함수 — 전역 상태를 읽지도 쓰지도 않는다(출제 결정론·비반복·자유 회피 시험용) */
   dailyIds: (no) => dailyIndices(Number(no)).map(i => BANK[i].id),
-  round: (m, seedKey, no, seen) => copy(makeRound(m, mulberry32(hashStr(String(seedKey))), Number(no) || 0, seen || [])),
+  round: (m, seedKey, no, seen, cat, must) => copy(makeRound(m, mulberry32(hashStr(String(seedKey))), Number(no) || 0, seen || [], cat, (must || []).map(id => BANK_BY_ID.get(id)))),
   marks: (oks) => marksOf(oks.slice()),
   shareText: (r) => shareText(r, 'https://hanpango.com/nonsense/'),
   shown: (id) => $(id).classList.contains('show'),
